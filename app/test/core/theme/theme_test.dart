@@ -1,7 +1,9 @@
-﻿import 'dart:math' as math;
+﻿import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:vytor_ai/core/constants/app_images.dart';
 import 'package:vytor_ai/core/theme/app_colors.dart';
 import 'package:vytor_ai/core/theme/app_spacing.dart';
 import 'package:vytor_ai/core/theme/app_typography.dart';
@@ -98,6 +100,28 @@ void main() {
         isTrue,
       );
     });
+  });
+
+  test('text on photos stays ≥ 7:1 even over a pure-white photo', () {
+    for (final combo in allThemes) {
+      final c = themeFor(combo.$1, combo.$2).extension<AppColors>()!;
+      // Weakest scrim stop that sits behind text (the 70% stop).
+      final scrimAtText = c.imageScrim.colors[2];
+      final worstCase = Color.alphaBlend(scrimAtText, const Color(0xFFFFFFFF));
+      expect(
+        contrast(c.onImage, worstCase),
+        greaterThanOrEqualTo(7),
+        reason: themeName(combo),
+      );
+    }
+  });
+
+  test('every bundled image asset exists and is ≤ 200 KB', () {
+    for (final path in AppImages.all) {
+      final file = File(path);
+      expect(file.existsSync(), isTrue, reason: path);
+      expect(file.lengthSync(), lessThanOrEqualTo(200 * 1024), reason: path);
+    }
   });
 
   test('AppColors.lerp interpolates between themes', () {

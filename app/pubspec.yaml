@@ -44,3 +44,5 @@ flutter:
     # Sora + Inter are bundled so the app never fetches fonts at runtime (offline-first).
     # google_fonts finds them by file name (Family-Variant.ttf).
     - assets/fonts/
+    # CC0 photos (docs/CREDITS.md). WebP, ≤ 200 KB each.
+    - assets/images/split/

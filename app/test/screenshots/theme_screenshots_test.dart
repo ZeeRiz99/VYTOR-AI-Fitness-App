@@ -17,6 +17,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:vytor_ai/app.dart';
+import 'package:vytor_ai/core/constants/app_images.dart';
 import 'package:vytor_ai/core/constants/env.dart';
 import 'package:vytor_ai/core/network/dio_client.dart';
 import 'package:vytor_ai/core/router/routes.dart';
@@ -93,6 +94,13 @@ void main() {
         ),
       );
       await settleFonts(tester);
+      // Photos decode on real async work; finish it before capturing.
+      final home = tester.element(find.byType(HomeScreen));
+      await tester.runAsync(() async {
+        for (final path in AppImages.all) {
+          await precacheImage(AssetImage(path), home);
+        }
+      });
       await _frames(tester);
       await capture(tester, '$name-home');
 

@@ -2,14 +2,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:vytor_ai/core/constants/app_images.dart';
 import 'package:vytor_ai/core/network/dio_client.dart';
 import 'package:vytor_ai/core/router/routes.dart';
+import 'package:vytor_ai/core/theme/app_spacing.dart';
 import 'package:vytor_ai/core/theme/build_theme.dart';
 import 'package:vytor_ai/core/theme/motion.dart';
 import 'package:vytor_ai/core/theme/theme_controller.dart';
 import 'package:vytor_ai/core/theme/theme_settings.dart';
 import 'package:vytor_ai/core/widgets/v_button.dart';
 import 'package:vytor_ai/core/widgets/v_card.dart';
+import 'package:vytor_ai/core/widgets/v_photo_hero.dart';
 import 'package:vytor_ai/core/widgets/v_screen.dart';
 import 'package:vytor_ai/core/widgets/v_split_toggle.dart';
 import 'package:vytor_ai/core/widgets/v_states.dart';
@@ -57,24 +60,46 @@ class HomeScreen extends ConsumerWidget {
           ],
         ).entrance(context, 0),
         SizedBox(height: s.lg),
-        VCard(
-          gradient: true,
-          padding: EdgeInsets.all(s.lg),
+        VPhotoHero(
+          image: AppImages.hero(split),
+          focus: AppImages.heroFocus(split),
           child: Column(
+            mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(LucideIcons.sparkles, color: c.primary, size: 28),
-              SizedBox(height: s.md),
-              Text(
-                'Train Smarter.\nEat Better.\nBecome Stronger.',
-                style: context.type.display,
+              // Solid pill: its contrast never depends on the photo.
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  color: c.primary,
+                  borderRadius: BorderRadius.circular(AppRadius.pill),
+                ),
+                child: Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: s.sm,
+                    vertical: s.xxs + 2,
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(LucideIcons.sparkles, color: c.onPrimary, size: 14),
+                      SizedBox(width: s.xxs + 2),
+                      Text(
+                        split == SplitMode.men
+                            ? 'Carbon Volt experience'
+                            : 'Coral Bloom experience',
+                        style: context.type.caption.copyWith(
+                          color: c.onPrimary,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ),
               SizedBox(height: s.sm),
               Text(
-                split == SplitMode.men
-                    ? 'Carbon Volt experience'
-                    : 'Coral Bloom experience',
-                style: context.type.bodyStrong.copyWith(color: c.primary),
+                'Train Smarter.\nEat Better.\nBecome Stronger.',
+                style: context.type.display.copyWith(color: c.onImage),
               ),
             ],
           ),

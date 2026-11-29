@@ -88,6 +88,24 @@ class AppColors extends ThemeExtension<AppColors> {
   /// Background of rings, bars and sliders.
   final Color track;
 
+  /// Text and icons placed on photos. Photos look the same in light and dark
+  /// mode, so this is always light; legibility comes from [imageScrim].
+  Color get onImage => const Color(0xFFFFFFFF);
+
+  /// Bottom-up darkening behind text on photos. At the text area (≥ 78%
+  /// black) white text stays above 7:1 even on a pure-white photo.
+  LinearGradient get imageScrim => LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    stops: const [0, 0.35, 0.7, 1],
+    colors: [
+      const Color(0xFF000000).withValues(alpha: 0),
+      const Color(0xFF000000).withValues(alpha: 0.15),
+      const Color(0xFF000000).withValues(alpha: 0.78),
+      const Color(0xFF000000).withValues(alpha: 0.88),
+    ],
+  );
+
   /// Hero gradient: primary → secondary, low opacity over [surface].
   LinearGradient get heroGradient => LinearGradient(
     begin: Alignment.topLeft,

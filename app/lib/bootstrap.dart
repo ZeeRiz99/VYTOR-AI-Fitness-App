@@ -53,4 +53,12 @@ Stream<LicenseEntry> _fontLicenses() async* {
     final text = await rootBundle.loadString('assets/fonts/OFL-$file.txt');
     yield LicenseEntryWithLineBreaks([family], text);
   }
+  // CC0 needs no attribution, but crediting photographers is good practice.
+  yield const LicenseEntryWithLineBreaks(
+    ['Photos (StockSnap, CC0 1.0)'],
+    '''
+Hero and onboarding photos by Bruce Mars, Matt Moloney and Direct Media,
+via StockSnap.io, dedicated to the public domain under CC0 1.0 Universal.
+https://creativecommons.org/publicdomain/zero/1.0/''',
+  );
 }

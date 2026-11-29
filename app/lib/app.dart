@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:vytor_ai/core/constants/app_images.dart';
 import 'package:vytor_ai/core/router/app_router.dart';
 import 'package:vytor_ai/core/theme/build_theme.dart';
 import 'package:vytor_ai/core/theme/motion.dart';
@@ -32,9 +35,37 @@ class VytorApp extends ConsumerWidget {
                     statusBarColor: context.colors.bg.withValues(alpha: 0),
                     systemNavigationBarColor: context.colors.surface,
                   ),
-          child: ThemeRevealHost(child: child ?? const SizedBox.shrink()),
+          child: _PrecacheImages(
+            child: ThemeRevealHost(child: child ?? const SizedBox.shrink()),
+          ),
         );
       },
     );
   }
+}
+
+/// Decodes the Split hero photos once at start-up, so switching Men/Women
+/// never shows an empty frame while a photo loads.
+class _PrecacheImages extends StatefulWidget {
+  const _PrecacheImages({required this.child});
+
+  final Widget child;
+
+  @override
+  State<_PrecacheImages> createState() => _PrecacheImagesState();
+}
+
+class _PrecacheImagesState extends State<_PrecacheImages> {
+  bool _done = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_done) return;
+    _done = true;
+    unawaited(AppImages.precacheHeroes(context));
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }

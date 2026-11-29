@@ -14,8 +14,8 @@ abstract final class AppImages {
 
   /// Where the subject's face sits, so `BoxFit.cover` crops keep it in view.
   static Alignment heroFocus(SplitMode m) => switch (m) {
-    SplitMode.men => const Alignment(0.05, -0.45),
-    SplitMode.women => const Alignment(0.15, -0.55),
+    SplitMode.men => const Alignment(0.3, 0),
+    SplitMode.women => const Alignment(0.9, 0),
   };
 
   static const all = [

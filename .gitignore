@@ -50,3 +50,6 @@ desktop.ini
 # Local artifacts
 *.log
 /screenshots/raw/
+
+# Unlicensed style references (never commit or ship)
+docs/reference-photos/

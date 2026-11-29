@@ -24,9 +24,12 @@ attribution; the photographers are credited here and on the in-app licence page 
 
 | File | Photo | Author | Source | Licence | Export |
 |---|---|---|---|---|---|
-| `women_hero.webp` | Woman Workout | Bruce Mars | [stocksnap.io/photo/woman-workout-MO8FFFHRSS](https://stocksnap.io/photo/woman-workout-MO8FFFHRSS) | CC0 1.0 | 960×640, 31 KB |
+| `women_hero.webp` | Girl Woman | Scott Webb | [stocksnap.io/photo/girl-woman-373LUTBH99](https://stocksnap.io/photo/girl-woman-373LUTBH99) | CC0 1.0 | 960×638, 16 KB |
 | `women_card.webp` | Female Fitness | Matt Moloney | [stocksnap.io/photo/female-fitness-TPBSQU6SHW](https://stocksnap.io/photo/female-fitness-TPBSQU6SHW) | CC0 1.0 | 800×1200, 83 KB |
-| `men_hero.webp` | Male Fitness | Direct Media | [stocksnap.io/photo/male-fitness-AN1YTW9AJX](https://stocksnap.io/photo/male-fitness-AN1YTW9AJX) | CC0 1.0 | 960×640, 34 KB |
+| `men_hero.webp` | Man Workout | Bruce Mars | [stocksnap.io/photo/man-workout-KZROPA98J8](https://stocksnap.io/photo/man-workout-KZROPA98J8) | CC0 1.0 | 960×640, 19 KB |
+
+Hero photos were chosen to match the mood of style-reference images supplied during design
+(kept locally in `docs/reference-photos/`, git-ignored, never shipped: they are unlicensed).
 | `men_card.webp` | Man Fitness | Direct Media | [stocksnap.io/photo/man-fitness-IKSZJJIT0B](https://stocksnap.io/photo/man-fitness-IKSZJJIT0B) | CC0 1.0 | 800×1200, 131 KB |
 
 ## Illustrations, Lottie

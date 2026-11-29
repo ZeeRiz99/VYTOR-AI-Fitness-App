@@ -57,7 +57,7 @@ Stream<LicenseEntry> _fontLicenses() async* {
   yield const LicenseEntryWithLineBreaks(
     ['Photos (StockSnap, CC0 1.0)'],
     '''
-Hero and onboarding photos by Bruce Mars, Matt Moloney and Direct Media,
+Hero and onboarding photos by Bruce Mars, Scott Webb, Matt Moloney and Direct Media,
 via StockSnap.io, dedicated to the public domain under CC0 1.0 Universal.
 https://creativecommons.org/publicdomain/zero/1.0/''',
   );

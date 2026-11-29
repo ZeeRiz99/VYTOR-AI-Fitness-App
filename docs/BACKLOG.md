@@ -12,15 +12,18 @@ the last build phase (Phase 12), per the owner's working rule.
 | 4 | P2 | Exercise demo media: no ready-made open library matches the design | Phase 6: vector illustrations / openly licensed images, credited in `docs/CREDITS.md` |
 | 5 | P2 | AI assistant is online-only | MVP shows an honest "arrives with online mode" screen; deterministic swaps work offline |
 | 6 | P2 | iOS cannot be built on Windows | Phase 12: written instructions for a Mac/CI build |
-| 7 | P3 | Not yet run on a real device: phone not connected, emulator needs ~2 GB RAM that wasn't free | Run on the owner's phone at the start of Phase 4; check the reveal animation's frame rate there |
 | 8 | P3 | Native Android launch screen is the default (white/black) before Flutter draws | Phase 12: branded native splash in both brightness modes (or Phase 4 with the animated splash) |
 | 9 | P3 | Debug APK is 169 MB (all CPU types + debug runtime) | Normal for debug; release build per-ABI/AAB in Phase 12 should be far smaller (target < 40 MB) |
 | 10 | P3 | First Android build takes ~20 min (Gradle installed NDK + CMake for SQLite) | One-time; later builds use the cache |
 | 11 | P3 | CI workflow written but not run yet (no GitHub remote) | Runs once the repo is pushed to GitHub (owner decides when) |
+| 12 | P3 | Owner wants an easy way to try the app without USB | Options agreed for later: slim release APK shared via Drive/WhatsApp (real device), and a web preview link for portfolio/client demos (around Phase 5–7) |
 
 ## Post-MVP (section 13 of the brief)
 Health Connect / Apple Health, wearables, push notifications, barcode scanning, food photo
 recognition, exercise videos, opt-in cycle-aware insights, home-screen widgets, English/Urdu.
 
 ## Closed
-_(none yet)_
+| # | Limit | Resolution |
+|---|---|---|
+| 7 | Not yet run on a real device | 2026-11-30: owner installed the slim release APK on their phone; light/dark and the Women palette confirmed good |
+| 12 (part) | Easy way to try the app without USB | Slim release APK via `flutter build apk --release --split-per-abi --flavor dev -t lib/main_dev.dart` (arm64 20.8 MB), copied to `D:\Projects\Releases\VYTOR-AI\`. Web preview link still planned for Phase 5–7 |

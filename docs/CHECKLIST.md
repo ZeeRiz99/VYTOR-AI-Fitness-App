@@ -24,7 +24,7 @@ Each phase ends with a session report and the owner's go-ahead before the next p
 - [x] Git repo initialised, `.gitignore`, README
 - [ ] Owner approves companion packages (`docs/ARCHITECTURE.md` §8) (start of Phase 3)
 
-## Phase 3: Project setup ✅ (2026-11-30), except running on the phone
+## Phase 3: Project setup ✅ (2026-11-30)
 - [x] `flutter create` in `app/` (app id `com.vytor.ai`, Android + iOS only). Flutter 3.50 template uses `material_ui` (`flutter/material.dart` is deprecated since 3.47)
 - [x] Flavors dev/prod: Android productFlavors (`com.vytor.ai.dev` "VYTOR AI Dev" / `com.vytor.ai` "VYTOR AI"), `main_dev.dart` / `main_prod.dart`, `--dart-define=API_BASE_URL`
 - [x] `very_good_analysis` 11 lints; `flutter analyze` = **No issues found**
@@ -44,7 +44,7 @@ Each phase ends with a session report and the owner's go-ahead before the next p
 - [x] Screenshot tool (`test/screenshots`, opt-in) → `docs/screenshots/phase3/` (12 images, 4 themes)
 - [x] CI workflow: format + analyze + test + debug APK artifact + contrast check
 - [x] Debug APK builds (`app-dev-debug.apk`)
-- [ ] Runs on the physical phone (owner to connect phone with USB debugging)
+- [x] Runs on the physical phone: owner installed the slim release APK (20.8 MB, arm64) on 2026-11-30 and confirmed both themes and the Women palette look good
 
 ## Phase 4: Onboarding
 - [ ] Splash + Welcome

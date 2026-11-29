@@ -7,7 +7,7 @@ weekly workout program and diet plan, tracks progress, and gives AI-assisted gui
 signature feature is **Split Mode**: two tailored experiences, Men ("Carbon Volt") and Women
 ("Coral Bloom"), each in dark and light, with a circular colour-reveal transition.
 
-> Status: **Phase 2 of 12 complete** (design and architecture). See [docs/CHECKLIST.md](docs/CHECKLIST.md).
+> Status: **Phase 3 of 12 complete** (project setup and 4-theme system). See [docs/CHECKLIST.md](docs/CHECKLIST.md).
 
 ## Highlights
 - **4 hand-tuned themes** (Men/Women × Dark/Light), all WCAG AA (68/68 contrast checks pass)
@@ -56,7 +56,26 @@ flutter doctor -v                    # Android toolchain must be green
 python scripts\contrast_check.py     # verifies the 4 palettes meet WCAG AA
 ```
 
-App run and build commands are added in Phase 3.
+### Run the app
+```powershell
+# from D:\Projects\Fitness App\app
+flutter pub get
+dart run build_runner build                          # Riverpod, Drift, freezed code generation
+flutter run --flavor dev -t lib/main_dev.dart        # dev build ("VYTOR AI Dev", com.vytor.ai.dev)
+flutter run --flavor prod -t lib/main_prod.dart      # prod build ("VYTOR AI", com.vytor.ai)
+```
+In VS Code, use the **VYTOR AI (dev)** / **VYTOR AI (prod)** launch configurations.
+On a physical phone, pass the laptop's LAN address once the backend exists:
+`--dart-define=API_BASE_URL=http://192.168.x.x:8000`.
+
+### Quality checks (also run in CI)
+```powershell
+# from D:\Projects\Fitness App\app
+dart format --output=none --set-exit-if-changed lib test
+flutter analyze                                      # must report "No issues found!"
+flutter test                                         # unit + widget tests (all 4 themes)
+flutter build apk --debug --flavor dev -t lib/main_dev.dart
+```
 
 ## Disclaimer
 VYTOR AI provides general fitness and nutrition information. It is not medical advice and does

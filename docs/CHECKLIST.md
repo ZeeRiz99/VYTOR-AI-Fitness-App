@@ -24,24 +24,27 @@ Each phase ends with a session report and the owner's go-ahead before the next p
 - [x] Git repo initialised, `.gitignore`, README
 - [ ] Owner approves companion packages (`docs/ARCHITECTURE.md` §8) (start of Phase 3)
 
-## Phase 3: Project setup
-- [ ] `flutter create` in `app/` (org `com.vytor.ai`, Android + iOS only)
-- [ ] Flavors dev/prod (Android productFlavors, `main_dev.dart` / `main_prod.dart`, `--dart-define`)
-- [ ] `very_good_analysis` lints; `flutter analyze` = 0 issues
-- [ ] Packages added at pinned versions; `build_runner` works
-- [ ] Bundled fonts (Sora, Inter) with OFL licences
-- [ ] Theme system: `AppColors` / `AppSpacing` / `AppRadius` / `AppTypography` extensions; `buildTheme(SplitMode, Brightness)`
-- [ ] Split toggle with circular reveal (450 ms) + reduce-motion fallback + haptic
-- [ ] Theme toggle Dark/Light/System with sun/moon morph
-- [ ] Split + theme persisted (Drift `user_settings`), verified across restarts
-- [ ] go_router with `StatefulShellRoute` (5 tabs) + redirect guard
-- [ ] Drift database + migrations scaffold; seed importer skeleton
-- [ ] dio client + interceptors (auth placeholder off until Phase 8, retry, timeout, redacted logging)
-- [ ] Core widgets: VCard, VButton, VChip, VProgressRing, VEmptyState, VSkeleton, VErrorState
-- [ ] Theme gallery dev screen showing all components in the current theme
-- [ ] Widget test: the gallery renders in all 4 themes
-- [ ] CI: analyze + test + debug APK artifact + contrast check
-- [ ] Runs on the physical phone
+## Phase 3: Project setup ✅ (2026-11-30), except running on the phone
+- [x] `flutter create` in `app/` (app id `com.vytor.ai`, Android + iOS only). Flutter 3.50 template uses `material_ui` (`flutter/material.dart` is deprecated since 3.47)
+- [x] Flavors dev/prod: Android productFlavors (`com.vytor.ai.dev` "VYTOR AI Dev" / `com.vytor.ai` "VYTOR AI"), `main_dev.dart` / `main_prod.dart`, `--dart-define=API_BASE_URL`
+- [x] `very_good_analysis` 11 lints; `flutter analyze` = **No issues found**
+- [x] Packages added (only what Phase 3 uses); `build_runner` generates Riverpod + Drift code
+- [x] Bundled fonts (Sora 600/700, Inter 400–700), SHA-256 verified, OFL licences in the app's licence page
+- [x] Theme system: `AppColors` / `AppSpacing` / `AppTypography` ThemeExtensions + `AppRadius`; `buildTheme(SplitMode, Brightness)` (cached)
+- [x] Split toggle with circular reveal (450 ms, easeInOutCubic) + reduce-motion cross-fade + haptic
+- [x] Theme controls: header sun/moon morph button + Light/Dark/System selector in Profile
+- [x] Split + theme persisted in Drift `user_settings`; restart verified by test
+- [x] go_router `StatefulShellRoute` (5 tabs, fade-through, each tab keeps its stack) + shared-axis push transition
+- [ ] Onboarding redirect guard (→ Phase 4, needs a profile)
+- [x] Drift database with migration strategy + sync columns (seed importer → Phase 6 with the first seed data)
+- [x] dio client: retry with backoff/jitter (idempotent only), timeouts, redacted dev logging (auth interceptor → Phase 8)
+- [x] Core widgets: VCard, VButton, VChip, VSegmented, VProgressRing, VEmptyState, VSkeleton, VErrorState, VSplitToggle, VThemeButton/Selector, VScreen
+- [x] Dev-only design gallery (hidden in prod builds; test verifies)
+- [x] Tests: **40 passing**. Gallery in 4 themes × 3 sizes (360 / 390 / 820 dp), WCAG AA on real theme objects, 48 dp tap targets + labels, persistence across restart, retry rules, tab navigation, tab overlap regression, Split switch end-to-end
+- [x] Screenshot tool (`test/screenshots`, opt-in) → `docs/screenshots/phase3/` (12 images, 4 themes)
+- [x] CI workflow: format + analyze + test + debug APK artifact + contrast check
+- [x] Debug APK builds (`app-dev-debug.apk`)
+- [ ] Runs on the physical phone (owner to connect phone with USB debugging)
 
 ## Phase 4: Onboarding
 - [ ] Splash + Welcome

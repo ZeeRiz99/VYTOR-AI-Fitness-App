@@ -1,0 +1,63 @@
+plugins {
+    id("com.android.application")
+    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
+    id("dev.flutter.flutter-gradle-plugin")
+}
+
+android {
+    namespace = "com.vytor.ai"
+    compileSdk = flutter.compileSdkVersion
+    ndkVersion = flutter.ndkVersion
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    defaultConfig {
+        applicationId = "com.vytor.ai"
+        minSdk = maxOf(24, flutter.minSdkVersion)
+        targetSdk = flutter.targetSdkVersion
+        versionCode = flutter.versionCode
+        versionName = flutter.versionName
+    }
+
+    // AGP 9 disables resValue by default; the flavors use it for the app name.
+    buildFeatures {
+        resValues = true
+    }
+
+    // dev and prod builds install side by side (different application ids and names).
+    // Run with: flutter run --flavor dev -t lib/main_dev.dart
+    flavorDimensions += "env"
+    productFlavors {
+        create("dev") {
+            dimension = "env"
+            applicationIdSuffix = ".dev"
+            versionNameSuffix = "-dev"
+            resValue("string", "app_name", "VYTOR AI Dev")
+        }
+        create("prod") {
+            dimension = "env"
+            resValue("string", "app_name", "VYTOR AI")
+        }
+    }
+
+    buildTypes {
+        release {
+            // Release signing is configured in Phase 12 (key kept outside the repo).
+            // Until then release builds use the debug key so `flutter run --release` works.
+            signingConfig = signingConfigs.getByName("debug")
+        }
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+    }
+}
+
+flutter {
+    source = "../.."
+}

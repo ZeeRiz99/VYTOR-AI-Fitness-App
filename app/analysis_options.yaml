@@ -1,0 +1,23 @@
+include: package:very_good_analysis/analysis_options.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+  errors:
+    # Warnings fail CI (flutter analyze exits non-zero on any issue).
+    deprecated_member_use: warning
+
+linter:
+  rules:
+    # Public API docs are not useful inside an app (not a published package).
+    public_member_api_docs: false
+    # Short single-line lambdas read better without braces in widget trees.
+    prefer_expression_function_bodies: false
+    # Dart 3.14's `const new(...)` shorthand is valid, but the classic
+    # `const ClassName(...)` form is what most Flutter developers read
+    # fluently and what generated code (freezed, drift, riverpod) uses.
+    unnecessary_type_name_in_constructor: false

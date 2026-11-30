@@ -181,6 +181,7 @@ class PlanSummaryScreen extends ConsumerWidget {
 
   void _finish(BuildContext context, WidgetRef ref) {
     ref.read(onboardingStatusProvider.notifier).markComplete();
+    ref.read(planEditingProvider.notifier).finish();
     context.go(Routes.home);
   }
 }

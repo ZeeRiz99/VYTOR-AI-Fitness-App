@@ -6,6 +6,7 @@ import 'package:vytor_ai/core/network/dio_client.dart';
 import 'package:vytor_ai/core/router/app_shell.dart';
 import 'package:vytor_ai/core/router/routes.dart';
 import 'package:vytor_ai/core/theme/motion.dart';
+import 'package:vytor_ai/features/assistant/presentation/assistant_screen.dart';
 import 'package:vytor_ai/features/home/presentation/screens/home_screen.dart';
 import 'package:vytor_ai/features/home/presentation/screens/upcoming_tab_screen.dart';
 import 'package:vytor_ai/features/onboarding/application/onboarding_status.dart';
@@ -14,8 +15,11 @@ import 'package:vytor_ai/features/onboarding/presentation/screens/onboarding_ste
 import 'package:vytor_ai/features/onboarding/presentation/screens/plan_summary_screen.dart';
 import 'package:vytor_ai/features/onboarding/presentation/screens/splash_screen.dart';
 import 'package:vytor_ai/features/onboarding/presentation/screens/welcome_screen.dart';
+import 'package:vytor_ai/features/profile/presentation/screens/consents_screen.dart';
+import 'package:vytor_ai/features/profile/presentation/screens/info_screens.dart';
 import 'package:vytor_ai/features/profile/presentation/screens/profile_screen.dart';
 import 'package:vytor_ai/features/settings/presentation/screens/gallery_screen.dart';
+import 'package:vytor_ai/features/tracking/presentation/progress_screen.dart';
 
 part 'app_router.g.dart';
 
@@ -76,11 +80,19 @@ String initialRoute(Ref ref) => Routes.splash;
 String? onboardingRedirect({
   required String location,
   required bool onboarded,
+  bool editing = false,
 }) {
-  if (location == Routes.splash || location == Routes.gallery) return null;
+  if (location == Routes.splash ||
+      location == Routes.gallery ||
+      location == Routes.assistant) {
+    return null;
+  }
   final inOnboarding = Routes.isOnboarding(location);
   if (!onboarded && !inOnboarding) return Routes.welcome;
-  if (onboarded && inOnboarding) return Routes.home;
+  // "Edit plan" re-uses steps 2–7, generation and the summary.
+  if (onboarded && inOnboarding && !(editing && location != Routes.welcome)) {
+    return Routes.home;
+  }
   return null;
 }
 
@@ -89,17 +101,21 @@ GoRouter appRouter(Ref ref) {
   final isDev = ref.watch(envProvider).isDev;
   // Listen instead of watch: the router must not be rebuilt, only refreshed.
   final onboarded = ValueNotifier<bool>(ref.read(onboardingStatusProvider));
+  final editing = ValueNotifier<bool>(ref.read(planEditingProvider));
   ref
     ..listen(onboardingStatusProvider, (_, next) => onboarded.value = next)
-    ..onDispose(onboarded.dispose);
+    ..listen(planEditingProvider, (_, next) => editing.value = next)
+    ..onDispose(onboarded.dispose)
+    ..onDispose(editing.dispose);
 
   return GoRouter(
     navigatorKey: rootNavigatorKey,
     initialLocation: ref.read(initialRouteProvider),
-    refreshListenable: onboarded,
+    refreshListenable: Listenable.merge([onboarded, editing]),
     redirect: (context, state) => onboardingRedirect(
       location: state.matchedLocation,
       onboarded: onboarded.value,
+      editing: editing.value,
     ),
     routes: [
       GoRoute(
@@ -183,16 +199,7 @@ GoRouter appRouter(Ref ref) {
             routes: [
               GoRoute(
                 path: Routes.progress,
-                pageBuilder: (c, s) => _tab(
-                  s,
-                  const UpcomingTabScreen(
-                    title: 'Progress',
-                    icon: LucideIcons.chartLine,
-                    message:
-                        'Weight, strength and consistency charts appear here '
-                        'as you log workouts and weigh-ins.',
-                  ),
-                ),
+                pageBuilder: (c, s) => _tab(s, const ProgressScreen()),
               ),
             ],
           ),
@@ -201,10 +208,41 @@ GoRouter appRouter(Ref ref) {
               GoRoute(
                 path: Routes.profile,
                 pageBuilder: (c, s) => _tab(s, const ProfileScreen()),
+                routes: [
+                  GoRoute(
+                    path: 'consents',
+                    parentNavigatorKey: rootNavigatorKey,
+                    pageBuilder: (c, s) =>
+                        sharedAxisPage(s, const ConsentsScreen()),
+                  ),
+                  GoRoute(
+                    path: 'about',
+                    parentNavigatorKey: rootNavigatorKey,
+                    pageBuilder: (c, s) =>
+                        sharedAxisPage(s, const AboutScreen()),
+                  ),
+                  GoRoute(
+                    path: 'credits',
+                    parentNavigatorKey: rootNavigatorKey,
+                    pageBuilder: (c, s) =>
+                        sharedAxisPage(s, const CreditsScreen()),
+                  ),
+                  GoRoute(
+                    path: 'disclaimer',
+                    parentNavigatorKey: rootNavigatorKey,
+                    pageBuilder: (c, s) =>
+                        sharedAxisPage(s, const DisclaimerScreen()),
+                  ),
+                ],
               ),
             ],
           ),
         ],
+      ),
+      GoRoute(
+        path: Routes.assistant,
+        parentNavigatorKey: rootNavigatorKey,
+        pageBuilder: (c, s) => sharedAxisPage(s, const AssistantScreen()),
       ),
       if (isDev)
         GoRoute(

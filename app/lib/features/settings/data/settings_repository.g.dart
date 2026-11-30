@@ -56,3 +56,44 @@ final class SettingsRepositoryProvider
 
 String _$settingsRepositoryHash() =>
     r'2de17899c89cd144d3e134172002d79d8b2f2dfd';
+
+@ProviderFor(units)
+final unitsProvider = UnitsProvider._();
+
+final class UnitsProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<(WeightUnit, LengthUnit)>,
+          (WeightUnit, LengthUnit),
+          Stream<(WeightUnit, LengthUnit)>
+        >
+    with
+        $FutureModifier<(WeightUnit, LengthUnit)>,
+        $StreamProvider<(WeightUnit, LengthUnit)> {
+  UnitsProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'unitsProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$unitsHash();
+
+  @$internal
+  @override
+  $StreamProviderElement<(WeightUnit, LengthUnit)> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<(WeightUnit, LengthUnit)> create(Ref ref) {
+    return units(ref);
+  }
+}
+
+String _$unitsHash() => r'3caff4e47322e2be8b94a2033bcbbaabfb1f6303';

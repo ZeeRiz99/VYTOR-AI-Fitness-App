@@ -14,21 +14,19 @@ import '../../helpers/onboarding_fixtures.dart';
 
 void main() {
   group('Schema migration', () {
-    test(
-      'v1 database (Phase 3 install) upgrades to v2 and keeps settings',
-      () async {
-        final dir = Directory.systemTemp.createTempSync('vytor_mig');
-        addTearDown(() => dir.deleteSync(recursive: true));
-        final file = File('${dir.path}/vytor.sqlite');
+    test('v1 database (Phase 3 install) upgrades and keeps settings', () async {
+      final dir = Directory.systemTemp.createTempSync('vytor_mig');
+      addTearDown(() => dir.deleteSync(recursive: true));
+      final file = File('${dir.path}/vytor.sqlite');
 
-        // Recreate exactly what a Phase 3 install has on disk: schema v1 with
-        // a saved Women + dark choice.
-        final v1 = NativeDatabase(
-          file,
-          setup: (raw) {
-            if (raw.userVersion != 0) return;
-            raw
-              ..execute('''
+      // Recreate exactly what a Phase 3 install has on disk: schema v1 with
+      // a saved Women + dark choice.
+      final v1 = NativeDatabase(
+        file,
+        setup: (raw) {
+          if (raw.userVersion != 0) return;
+          raw
+            ..execute('''
 CREATE TABLE user_settings (
   created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%f', 'now')),
   updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%f', 'now')),
@@ -41,33 +39,40 @@ CREATE TABLE user_settings (
   length_unit TEXT NOT NULL DEFAULT 'cm',
   locale TEXT NOT NULL DEFAULT 'en'
 )''')
-              ..execute(
-                'INSERT INTO user_settings (id, split_mode, theme_mode) '
-                "VALUES ('u1', 'women', 'dark')",
-              )
-              ..userVersion = 1;
-          },
-        );
+            ..execute(
+              'INSERT INTO user_settings (id, split_mode, theme_mode) '
+              "VALUES ('u1', 'women', 'dark')",
+            )
+            ..userVersion = 1;
+        },
+      );
 
-        final db = AppDatabase(v1);
-        addTearDown(db.close);
+      final db = AppDatabase(v1);
+      addTearDown(db.close);
 
-        final settings = await SettingsRepository(db).loadThemeSettings();
-        expect(settings.split, SplitMode.women);
-        expect(settings.pref, ThemePref.dark);
+      final settings = await SettingsRepository(db).loadThemeSettings();
+      expect(settings.split, SplitMode.women);
+      expect(settings.pref, ThemePref.dark);
 
-        // New tables exist and work.
-        final repo = ProfileRepository(db);
-        expect(await repo.isOnboarded(), isFalse);
-        await repo.saveOnboarding(j1, deficitPct: 15);
-        expect(await repo.isOnboarded(), isTrue);
+      // New tables exist and work.
+      final repo = ProfileRepository(db);
+      expect(await repo.isOnboarded(), isFalse);
+      await repo.saveOnboarding(j1, deficitPct: 15);
+      expect(await repo.isOnboarded(), isTrue);
 
-        final version = await db
-            .customSelect('PRAGMA user_version')
-            .getSingle();
-        expect(version.data.values.single, 2);
-      },
-    );
+      final version = await db.customSelect('PRAGMA user_version').getSingle();
+      expect(version.data.values.single, db.schemaVersion);
+      // Phase 5 tables exist after the upgrade too.
+      await db
+          .into(db.waterLogs)
+          .insert(
+            WaterLogsCompanion.insert(
+              id: 'w1',
+              loggedAt: DateTime(2026),
+              ml: 250,
+            ),
+          );
+    });
   });
 
   group('ProfileRepository', () {

@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:vytor_ai/core/router/routes.dart';
 import 'package:vytor_ai/core/theme/build_theme.dart';
 import 'package:vytor_ai/core/theme/motion.dart';
 import 'package:vytor_ai/core/utils/haptics.dart';
@@ -25,8 +28,24 @@ class AppShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    // APP-6: assistant on Home, Workout and Nutrition.
+    final showAssistant = shell.currentIndex <= 2;
     return Scaffold(
       body: _FadeThroughStack(index: shell.currentIndex, children: children),
+      floatingActionButton: showAssistant
+          ? FloatingActionButton(
+              tooltip: 'AI assistant',
+              backgroundColor: c.primary,
+              foregroundColor: c.onPrimary,
+              shape: const CircleBorder(),
+              elevation: 2,
+              onPressed: () {
+                Haptics.toggle();
+                unawaited(context.push<void>(Routes.assistant));
+              },
+              child: const Icon(LucideIcons.sparkles),
+            )
+          : null,
       bottomNavigationBar: DecoratedBox(
         decoration: BoxDecoration(
           border: Border(top: BorderSide(color: c.border)),

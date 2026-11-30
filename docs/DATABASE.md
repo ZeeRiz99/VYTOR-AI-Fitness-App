@@ -301,3 +301,4 @@ Nutrition, allergens and diet flags are **derived** from `recipe_items` (compute
 |---|---|---|
 | 1 | 3 | `user_settings` |
 | 2 | 4 | `user_profiles`, `fitness_goals`, `fitness_preferences`, `dietary_preferences`, `physical_limitations`, `consents`. `TEXT[]` columns are stored as JSON arrays in SQLite. Migration tested from a real v1 file (`test/core/storage/profile_storage_test.dart`). |
+| 3 | 5 | `water_logs`, `body_measurements` (weight only for now; `measured_on` stored as `yyyy-mm-dd`). |

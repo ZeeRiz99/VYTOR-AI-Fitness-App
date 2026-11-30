@@ -73,7 +73,7 @@ void main() {
         ..devicePixelRatio = 3;
       addTearDown(tester.view.reset);
       final db = AppDatabase(NativeDatabase.memory());
-      addTearDown(db.close);
+      addTearDown(() => closeDb(tester, db));
       final theme = ThemeSettings(
         split: combo.$1,
         pref: combo.$2 == Brightness.dark ? ThemePref.dark : ThemePref.light,

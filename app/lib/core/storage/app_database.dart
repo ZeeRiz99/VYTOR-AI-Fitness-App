@@ -16,6 +16,8 @@ part 'app_database.g.dart';
     DietaryPreferences,
     PhysicalLimitations,
     Consents,
+    WaterLogs,
+    BodyMeasurements,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -25,8 +27,9 @@ class AppDatabase extends _$AppDatabase {
   /// History:
   /// 1. `user_settings` (Phase 3).
   /// 2. Profile, goals, preferences, limitations, consents (Phase 4).
+  /// 3. Water and weight logs (Phase 5).
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -39,6 +42,10 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(dietaryPreferences);
         await m.createTable(physicalLimitations);
         await m.createTable(consents);
+      }
+      if (from < 3) {
+        await m.createTable(waterLogs);
+        await m.createTable(bodyMeasurements);
       }
     },
     beforeOpen: (details) async {

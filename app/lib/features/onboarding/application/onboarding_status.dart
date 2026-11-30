@@ -15,4 +15,18 @@ class OnboardingStatus extends _$OnboardingStatus {
 
   /// Called after the profile is saved and the user leaves the summary.
   void markComplete() => state = true;
+
+  /// After "Delete my data": back to a first-run state.
+  void reset() => state = false;
+}
+
+/// True while an onboarded user re-runs the steps from "Edit plan"
+/// (SET-1). Lets the guard allow onboarding routes until the summary.
+@Riverpod(keepAlive: true)
+class PlanEditing extends _$PlanEditing {
+  @override
+  bool build() => false;
+
+  void start() => state = true;
+  void finish() => state = false;
 }

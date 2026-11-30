@@ -57,13 +57,14 @@ Each phase ends with a session report and the owner's go-ahead before the next p
 - [x] Screenshots: `docs/screenshots/phase4/` (52 images, 4 themes)
 
 ## Phase 5: Home and navigation
-- [ ] Bottom nav (5 tabs) + assistant FAB (honest "coming with online mode" screen until Phase 9)
-- [ ] Home: greeting, Split toggle, daily ring, today's workout card, calories/protein/macros, water, weekly goal, streak, next meal, rule-based insight
-- [ ] Empty / loading / error states with real data only
-- [ ] Profile + settings: edit profile, Split, theme, units, BMR formula, consents screen, disclaimer, about, licences
-- [ ] Local data export (JSON via share sheet) + local delete (wipe)
-- [ ] Weight log (feeds Home + Progress)
-- [ ] Widget tests in all 4 themes
+- [x] Bottom nav (5 tabs) + assistant button on Home/Workout/Nutrition (honest "arrives with online mode" screen until Phase 9)
+- [x] Home: greeting with name, Split toggle, daily ring (only parts with real data count), water tracker (tap +250 ml, long-press undo), targets + macros, next meal, training plan card, this week + rule-based insight, log weight
+- [x] Empty / loading / error states with real data only (static placeholders: local reads take ms)
+- [x] Profile + settings: name, edit goals and plan (re-runs steps 2–7 pre-filled, with confirmation), Split, theme, units, BMR formula, consents, disclaimer, about, licences, image credits
+- [x] Local data export (JSON via share sheet) + local delete (wipe → Welcome)
+- [x] Weight log (one per day; newest updates the profile, so targets follow) + Progress tab with trend chart and history
+- [x] Widget tests in all 4 themes (Home, Progress, Profile at 360 dp, 1.3× text). **99 tests passing**
+- [x] Screenshots: `docs/screenshots/phase5/` (20 images)
 
 ## Phase 6: Workout engine
 - [ ] Seed: ≥ 120 exercises (instructions, mistakes, safety, contraindications, alternatives)

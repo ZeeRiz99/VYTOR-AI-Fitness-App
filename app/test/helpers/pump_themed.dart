@@ -5,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:vytor_ai/core/router/app_router.dart';
 import 'package:vytor_ai/core/router/routes.dart';
+import 'package:vytor_ai/core/storage/app_database.dart';
 import 'package:vytor_ai/core/theme/build_theme.dart';
 import 'package:vytor_ai/core/theme/theme_settings.dart';
 import 'package:vytor_ai/features/onboarding/application/onboarding_status.dart';
@@ -59,3 +60,13 @@ final List<Override> returningUser = [
   initialRouteProvider.overrideWithValue(Routes.home),
   initialOnboardedProvider.overrideWithValue(true),
 ];
+
+/// Closes a Drift database at the end of a widget test: unmount the app,
+/// let Drift's stream-query cleanup timers run, then close in real async.
+/// A plain `db.close()` under the fake test clock waits forever once the
+/// UI has live query streams.
+Future<void> closeDb(WidgetTester tester, AppDatabase db) async {
+  await tester.pumpWidget(const SizedBox());
+  await tester.pump(const Duration(seconds: 1));
+  await tester.runAsync(db.close);
+}

@@ -56,14 +56,50 @@ final class ProfileRepositoryProvider
 
 String _$profileRepositoryHash() => r'0f5f97ef9d40d8079c3c0c7e4fadb6764100ce66';
 
-/// Today's estimated targets from the saved profile (null before
-/// onboarding). Recomputed when onboarding completes.
+@ProviderFor(savedPlan)
+final savedPlanProvider = SavedPlanProvider._();
+
+final class SavedPlanProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<SavedPlan?>,
+          SavedPlan?,
+          FutureOr<SavedPlan?>
+        >
+    with $FutureModifier<SavedPlan?>, $FutureProvider<SavedPlan?> {
+  SavedPlanProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'savedPlanProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$savedPlanHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<SavedPlan?> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<SavedPlan?> create(Ref ref) {
+    return savedPlan(ref);
+  }
+}
+
+String _$savedPlanHash() => r'20bb9ab9814f2d45ee95fd45c53076de7686ac57';
+
+/// Today's estimated targets (null before onboarding).
 
 @ProviderFor(currentTargets)
 final currentTargetsProvider = CurrentTargetsProvider._();
 
-/// Today's estimated targets from the saved profile (null before
-/// onboarding). Recomputed when onboarding completes.
+/// Today's estimated targets (null before onboarding).
 
 final class CurrentTargetsProvider
     extends
@@ -73,8 +109,7 @@ final class CurrentTargetsProvider
           FutureOr<EnergyTargets?>
         >
     with $FutureModifier<EnergyTargets?>, $FutureProvider<EnergyTargets?> {
-  /// Today's estimated targets from the saved profile (null before
-  /// onboarding). Recomputed when onboarding completes.
+  /// Today's estimated targets (null before onboarding).
   CurrentTargetsProvider._()
     : super(
         from: null,
@@ -101,4 +136,4 @@ final class CurrentTargetsProvider
   }
 }
 
-String _$currentTargetsHash() => r'eae8446ee128e05fb6f47dd34ba07d5d76e0a1c6';
+String _$currentTargetsHash() => r'163b12def027dc73166f55e10aa16b8676031a70';

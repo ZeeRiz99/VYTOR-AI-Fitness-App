@@ -209,3 +209,32 @@ class Consents extends Table with SyncColumns {
   @override
   Set<Column> get primaryKey => {id};
 }
+
+/// `water_logs`: one row per tap (250 ml by default).
+@DataClassName('WaterLogRow')
+class WaterLogs extends Table with SyncColumns {
+  TextColumn get id => text()();
+  DateTimeColumn get loggedAt => dateTime()();
+  IntColumn get ml => integer().check(ml.isBetweenValues(50, 2000))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// `body_measurements`: weigh-ins (other measurements arrive later).
+/// One row per day; logging again the same day replaces it.
+@DataClassName('BodyMeasurementRow')
+class BodyMeasurements extends Table with SyncColumns {
+  TextColumn get id => text()();
+
+  /// Local calendar date, stored as `yyyy-mm-dd`.
+  TextColumn get measuredOn => text()();
+  RealColumn get weightKg =>
+      real().nullable().check(weightKg.isBetweenValues(30, 300))();
+  TextColumn get source => text()
+      .withDefault(const Constant('manual'))
+      .check(source.isIn(const ['manual', 'health_connect', 'apple_health']))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}

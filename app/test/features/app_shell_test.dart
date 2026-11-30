@@ -28,7 +28,7 @@ void main() {
         const Size(390, 844) * tester.view.devicePixelRatio;
     addTearDown(tester.view.reset);
     db = AppDatabase(NativeDatabase.memory());
-    addTearDown(db.close);
+    addTearDown(() => closeDb(tester, db));
     const initial = ThemeSettings(split: SplitMode.men, pref: ThemePref.dark);
     await tester.runAsync(
       () => SettingsRepository(db).saveThemeSettings(initial),

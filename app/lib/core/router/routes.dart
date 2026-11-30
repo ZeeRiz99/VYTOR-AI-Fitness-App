@@ -11,6 +11,11 @@ abstract final class Routes {
   static const progress = '/progress';
   static const profile = '/profile';
   static const gallery = '/dev/gallery';
+  static const assistant = '/assistant';
+  static const consents = '/profile/consents';
+  static const about = '/profile/about';
+  static const credits = '/profile/credits';
+  static const disclaimer = '/profile/disclaimer';
 
   /// Number of question steps (the plan-generation step comes after).
   static const onboardingSteps = 7;

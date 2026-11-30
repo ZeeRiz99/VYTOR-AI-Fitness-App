@@ -29,11 +29,12 @@ import 'package:vytor_ai/features/home/presentation/screens/home_screen.dart';
 import 'package:vytor_ai/features/profile/data/profile_repository.dart';
 import 'package:vytor_ai/features/profile/domain/profile_options.dart';
 import 'package:vytor_ai/features/settings/data/settings_repository.dart';
+import 'package:vytor_ai/features/tracking/data/tracking_repository.dart';
 
 import '../helpers/onboarding_fixtures.dart';
 import '../helpers/pump_themed.dart';
 
-const _phase = String.fromEnvironment('SHOT_PHASE', defaultValue: 'phase4');
+const _phase = String.fromEnvironment('SHOT_PHASE', defaultValue: 'phase5');
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -75,7 +76,7 @@ void main() {
         ..devicePixelRatio = 3;
       addTearDown(tester.view.reset);
       final db = AppDatabase(NativeDatabase.memory());
-      addTearDown(db.close);
+      addTearDown(() => closeDb(tester, db));
       // A returning user with a saved plan, so Home shows real targets.
       await tester.runAsync(() async {
         await SettingsRepository(db).loadThemeSettings();
@@ -95,6 +96,22 @@ void main() {
               : j1,
           deficitPct: 15,
         );
+        // Realistic logs: 4 glasses today and two weeks of weigh-ins.
+        final tracking = TrackingRepository(db);
+        final today = DateTime.now();
+        for (var g = 0; g < 4; g++) {
+          await tracking.addWater(
+            at: DateTime(today.year, today.month, today.day, 8 + g),
+          );
+        }
+        final start = combo.$1 == SplitMode.men ? 77.2 : 69.1;
+        final step = combo.$1 == SplitMode.men ? 0.12 : -0.11;
+        for (var d = 14; d >= 0; d -= 2) {
+          await tracking.logWeight(
+            double.parse((start + step * (14 - d)).toStringAsFixed(1)),
+            day: today.subtract(Duration(days: d)),
+          );
+        }
       });
 
       await tester.pumpWidget(
@@ -126,8 +143,18 @@ void main() {
           await precacheImage(AssetImage(path), home);
         }
       });
+      await tester.runAsync(() => Future<void>.delayed(Duration.zero));
       await _frames(tester);
       await capture(tester, '$name-home');
+      // The dashboard cards below the photo.
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, -560));
+      await _frames(tester);
+      await capture(tester, '$name-home-dashboard');
+
+      await tester.tap(find.text('Progress').last);
+      await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+      await _frames(tester);
+      await capture(tester, '$name-progress');
 
       await tester.tap(find.text('Profile').last);
       await _frames(tester);

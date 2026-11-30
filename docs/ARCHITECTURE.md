@@ -111,6 +111,11 @@ week's logs + ratings.
 3. The highest score wins; ties break on template `priority`. The user can pick any other
    template from the plan screen.
 
+> **As built (Phase 6):** score = goal fit × 3 + secondary-goal fit + experience fit × 2 +
+> preferred day count. Split Mode is a **tie-breaker after priority** that only reorders the
+> program list, so it can never change which programs are available or override journey J1
+> (beginner fat loss → Full-Body Strength).
+
 ### 2.3 Weekly layout
 Training days are placed on fixed spacing patterns, with Sunday a rest day by default:
 

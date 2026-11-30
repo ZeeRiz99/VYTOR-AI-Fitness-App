@@ -20,6 +20,11 @@ import 'package:vytor_ai/features/profile/presentation/screens/info_screens.dart
 import 'package:vytor_ai/features/profile/presentation/screens/profile_screen.dart';
 import 'package:vytor_ai/features/settings/presentation/screens/gallery_screen.dart';
 import 'package:vytor_ai/features/tracking/presentation/progress_screen.dart';
+import 'package:vytor_ai/features/workout/presentation/screens/active_workout_screen.dart';
+import 'package:vytor_ai/features/workout/presentation/screens/day_detail_screen.dart';
+import 'package:vytor_ai/features/workout/presentation/screens/exercise_screens.dart';
+import 'package:vytor_ai/features/workout/presentation/screens/summary_history_screens.dart';
+import 'package:vytor_ai/features/workout/presentation/screens/workout_screen.dart';
 
 part 'app_router.g.dart';
 
@@ -165,16 +170,29 @@ GoRouter appRouter(Ref ref) {
             routes: [
               GoRoute(
                 path: Routes.workout,
-                pageBuilder: (c, s) => _tab(
-                  s,
-                  const UpcomingTabScreen(
-                    title: 'Workout',
-                    icon: LucideIcons.dumbbell,
-                    message:
-                        'Your weekly program, exercise library and live '
-                        'workout tracking are built in Phase 6.',
+                pageBuilder: (c, s) => _tab(s, const WorkoutScreen()),
+                routes: [
+                  GoRoute(
+                    path: 'library',
+                    parentNavigatorKey: rootNavigatorKey,
+                    pageBuilder: (c, s) =>
+                        sharedAxisPage(s, const ExerciseLibraryScreen()),
                   ),
-                ),
+                  GoRoute(
+                    path: 'history',
+                    parentNavigatorKey: rootNavigatorKey,
+                    pageBuilder: (c, s) =>
+                        sharedAxisPage(s, const WorkoutHistoryScreen()),
+                  ),
+                  GoRoute(
+                    path: 'day/:dayId',
+                    parentNavigatorKey: rootNavigatorKey,
+                    pageBuilder: (c, s) => sharedAxisPage(
+                      s,
+                      DayDetailScreen(dayId: s.pathParameters['dayId']!),
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
@@ -236,6 +254,32 @@ GoRouter appRouter(Ref ref) {
                 ],
               ),
             ],
+          ),
+        ],
+      ),
+      GoRoute(
+        path: '/exercise/:id',
+        parentNavigatorKey: rootNavigatorKey,
+        pageBuilder: (c, s) => sharedAxisPage(
+          s,
+          ExerciseDetailScreen(exerciseId: s.pathParameters['id']!),
+        ),
+      ),
+      GoRoute(
+        path: '/session/:id',
+        parentNavigatorKey: rootNavigatorKey,
+        pageBuilder: (c, s) => sharedAxisPage(
+          s,
+          ActiveWorkoutScreen(sessionId: s.pathParameters['id']!),
+        ),
+        routes: [
+          GoRoute(
+            path: 'summary',
+            parentNavigatorKey: rootNavigatorKey,
+            pageBuilder: (c, s) => fadePage(
+              s,
+              WorkoutSummaryScreen(sessionId: s.pathParameters['id']!),
+            ),
           ),
         ],
       ),

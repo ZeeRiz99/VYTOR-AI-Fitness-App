@@ -140,7 +140,7 @@ class HomeScreen extends ConsumerWidget {
             SizedBox(height: s.md),
             NextMealCard(plan: p, now: clock).entrance(context, i++),
             SizedBox(height: s.md),
-            PlanCard(plan: p).entrance(context, i++),
+            PlanCard(plan: p, now: clock).entrance(context, i++),
             SizedBox(height: s.md),
             WeekCard(plan: p, now: clock).entrance(context, i++),
           ],

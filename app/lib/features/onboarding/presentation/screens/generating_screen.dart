@@ -14,6 +14,7 @@ import 'package:vytor_ai/features/nutrition/domain/energy_targets.dart';
 import 'package:vytor_ai/features/onboarding/application/onboarding_controller.dart';
 import 'package:vytor_ai/features/onboarding/domain/onboarding_validation.dart';
 import 'package:vytor_ai/features/profile/data/profile_repository.dart';
+import 'package:vytor_ai/features/workout/data/workout_repository.dart';
 
 /// Step 8 (ONB-9): builds the plan in real steps (targets → split → meals →
 /// safety checks + save). Each step does its actual work; the short pause
@@ -98,6 +99,8 @@ class _GeneratingScreenState extends ConsumerState<GeneratingScreen> {
             d,
             deficitPct: d.primaryGoal!.isLoss ? t.deficitPct.round() : null,
           );
+      // Build (or, after "Edit plan", rebuild) this week's workouts.
+      await ref.read(workoutRepositoryProvider).regenerateCurrent();
       await _complete(
         3,
         '${checks.length} of ${checks.length} checks passed',

@@ -12,6 +12,12 @@ abstract final class Routes {
   static const profile = '/profile';
   static const gallery = '/dev/gallery';
   static const assistant = '/assistant';
+  static const exerciseLibrary = '/workout/library';
+  static const workoutHistory = '/workout/history';
+  static String workoutDay(String id) => '/workout/day/$id';
+  static String exerciseDetail(String id) => '/exercise/$id';
+  static String workoutSession(String id) => '/session/$id';
+  static String workoutSummary(String id) => '/session/$id/summary';
   static const consents = '/profile/consents';
   static const about = '/profile/about';
   static const credits = '/profile/credits';

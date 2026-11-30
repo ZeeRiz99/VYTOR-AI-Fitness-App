@@ -67,17 +67,19 @@ Each phase ends with a session report and the owner's go-ahead before the next p
 - [x] Screenshots: `docs/screenshots/phase5/` (20 images)
 
 ## Phase 6: Workout engine
-- [ ] Seed: ≥ 120 exercises (instructions, mistakes, safety, contraindications, alternatives)
-- [ ] Seed: 8 program templates × variants (gym/home/bodyweight) × 2–6 days
-- [ ] Exercise library: search + filters + detail
-- [ ] Program generator (selection, layout, validator, slot fill, prescription, duration fit)
-- [ ] Weekly plan: day selector, rest styling, mark complete, drag reschedule
-- [ ] Workout detail + swap exercise
-- [ ] Active workout: timer, set logging, rest ring, prev/next, pause/resume, pain flow, state restore after app kill
-- [ ] Summary: duration, sets, volume, PRs, rating
-- [ ] Progressive overload at week rollover
-- [ ] History + PRs
-- [ ] Unit tests: generator (all day counts × environments), consecutive-muscle validator, limitation exclusion, duration fit, overload rules, PR detection
+- [x] Seed: **140 exercises** (instructions, mistakes, safety, contraindication tags; alternatives computed from pattern + muscles)
+- [x] Seed: 8 program templates; each is a rotation of day types, so every template serves gym / home / bodyweight × its 2–6 day range
+- [x] Exercise library: search + muscle / equipment / difficulty filters + detail
+- [x] Program generator: template scoring, weekly layout, consecutive-muscle validator, slot fill (equipment ⊆ available, limitation exclusion, difficulty ≤ level + 1, stable hash), prescription table, duration fit
+- [x] Weekly plan: Mon–Sun selector, rest-day styling, mark complete, drag to reschedule (Rearrange week sheet), change program
+- [x] Workout detail + swap exercise
+- [x] Active workout: timer, set logging (weight/reps steppers), rest ring, prev/next, pause/resume, pain flow (stop + alternative), resume after leaving or app kill (state in Drift)
+- [x] Summary: duration, exercises, sets, volume, new PRs, rating
+- [x] Progressive overload at week rollover (from logs + rating)
+- [x] History + PRs (Epley e1RM labelled as an estimate; timed exercises record the longest hold)
+- [x] Home: today's workout + Start workout, sessions this week, daily ring counts the workout
+- [x] Unit tests: generator (every day count × 5 environments × 8 goals × 3 levels), consecutive-muscle validator, limitation exclusion, duration fit, overload rules, PR detection, repository + live-stream regression. **136 tests passing**
+- [x] Screenshots: `docs/screenshots/phase6/` (40 images)
 
 ## Phase 7: Nutrition engine
 - [ ] Seed: ≥ 150 foods (incl. South Asian) with source ids; ≥ 60 recipes

@@ -238,3 +238,116 @@ class BodyMeasurements extends Table with SyncColumns {
   @override
   Set<Column> get primaryKey => {id};
 }
+
+/// `workout_plans`: one per week (Monday `week_start`, `yyyy-mm-dd`).
+@DataClassName('WorkoutPlanRow')
+class WorkoutPlans extends Table with SyncColumns {
+  TextColumn get id => text()();
+  TextColumn get templateId => text()();
+  TextColumn get weekStart => text()();
+  IntColumn get weekIndex => integer()();
+  TextColumn get status => text()
+      .withDefault(const Constant('active'))
+      .check(status.isIn(const ['active', 'completed', 'archived']))();
+  TextColumn get generatorVersion => text()();
+
+  /// Why slots were dropped or changed.
+  TextColumn get notes => text().map(const StringListConverter())();
+
+  /// True when the user picked this program instead of the recommended one.
+  BoolColumn get userChoseTemplate =>
+      boolean().withDefault(const Constant(false))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('WorkoutDayRow')
+class WorkoutDays extends Table with SyncColumns {
+  TextColumn get id => text()();
+  TextColumn get planId => text()();
+  IntColumn get weekday => integer().check(weekday.isBetweenValues(1, 7))();
+  TextColumn get kind =>
+      text().check(kind.isIn(const ['training', 'rest', 'recovery']))();
+  TextColumn get focus => text()();
+  IntColumn get estMinutes => integer()();
+  DateTimeColumn get completedAt => dateTime().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('WorkoutExerciseRow')
+class WorkoutExercises extends Table with SyncColumns {
+  TextColumn get id => text()();
+  TextColumn get dayId => text()();
+  TextColumn get exerciseId => text()();
+  TextColumn get slotId => text()();
+  IntColumn get orderIndex => integer()();
+  IntColumn get priority => integer()();
+  IntColumn get sets => integer()();
+  IntColumn get repsMin => integer()();
+  IntColumn get repsMax => integer()();
+  RealColumn get targetWeightKg => real().nullable()();
+  IntColumn get restS => integer()();
+  IntColumn get missedWeeks => integer().withDefault(const Constant(0))();
+  TextColumn get swappedFromExerciseId => text().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// A workout in progress or finished. `ended_at` null = in progress (it is
+/// restored after the app is killed).
+@DataClassName('WorkoutSessionRow')
+class WorkoutSessions extends Table with SyncColumns {
+  TextColumn get id => text()();
+  TextColumn get dayId => text().nullable()();
+  TextColumn get title => text()();
+  DateTimeColumn get startedAt => dateTime()();
+  DateTimeColumn get endedAt => dateTime().nullable()();
+  IntColumn get pausedSeconds => integer().withDefault(const Constant(0))();
+  DateTimeColumn get pausedAt => dateTime().nullable()();
+  IntColumn get currentIndex => integer().withDefault(const Constant(0))();
+  IntColumn get totalSets => integer().withDefault(const Constant(0))();
+  RealColumn get totalVolumeKg => real().withDefault(const Constant(0))();
+  TextColumn get rating =>
+      text().nullable().check(rating.isIn(const ['easy', 'right', 'hard']))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('SetLogRow')
+class SetLogs extends Table with SyncColumns {
+  TextColumn get id => text()();
+  TextColumn get sessionId => text()();
+  TextColumn get exerciseId => text()();
+
+  /// The planned exercise row (for overload), when logged from a plan.
+  TextColumn get workoutExerciseId => text().nullable()();
+  IntColumn get setIndex => integer()();
+  IntColumn get reps => integer()();
+  RealColumn get weightKg => real().nullable()();
+  BoolColumn get completed => boolean().withDefault(const Constant(true))();
+  BoolColumn get painFlag => boolean().withDefault(const Constant(false))();
+  DateTimeColumn get loggedAt => dateTime()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('PersonalRecordRow')
+class PersonalRecords extends Table with SyncColumns {
+  TextColumn get id => text()();
+  TextColumn get exerciseId => text()();
+  TextColumn get type => text().check(
+    type.isIn(const ['max_weight', 'max_reps', 'est_1rm', 'max_volume']),
+  )();
+  RealColumn get value => real()();
+  TextColumn get sessionId => text().nullable()();
+  DateTimeColumn get achievedAt => dateTime()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}

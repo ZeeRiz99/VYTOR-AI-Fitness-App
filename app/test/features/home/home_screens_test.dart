@@ -63,7 +63,12 @@ void main() {
     expect(find.text("Today's targets"), findsOneWidget);
     expect(find.text('1,650'), findsOneWidget);
     await tester.scrollUntilVisible(find.byType(PlanCard), 300);
-    expect(find.text('Full-Body Strength (home, 3-day)'), findsOneWidget);
+    // Today's session or a rest day, depending on the weekday.
+    expect(
+      find.text("Today's workout").evaluate().length +
+          find.text('Rest day').evaluate().length,
+      1,
+    );
     expect(find.textContaining('Next meal'), findsOneWidget);
   });
 

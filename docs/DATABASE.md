@@ -302,3 +302,4 @@ Nutrition, allergens and diet flags are **derived** from `recipe_items` (compute
 | 1 | 3 | `user_settings` |
 | 2 | 4 | `user_profiles`, `fitness_goals`, `fitness_preferences`, `dietary_preferences`, `physical_limitations`, `consents`. `TEXT[]` columns are stored as JSON arrays in SQLite. Migration tested from a real v1 file (`test/core/storage/profile_storage_test.dart`). |
 | 3 | 5 | `water_logs`, `body_measurements` (weight only for now; `measured_on` stored as `yyyy-mm-dd`). |
+| 4 | 6 | `workout_plans`, `workout_days`, `workout_exercises`, `workout_sessions` (+ `title`, `paused_at`, `current_index` for resume after an app kill), `set_logs` (+ `workout_exercise_id` for overload), `personal_records` (`session_id` instead of `set_log_id`). Training content (`exercises`, `exercise_alternatives`, `program_templates`) ships as typed Dart data in `features/workout/data/`; alternatives are computed from pattern + primary muscles. |

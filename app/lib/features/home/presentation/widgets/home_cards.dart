@@ -1,9 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:vytor_ai/core/router/routes.dart';
 import 'package:vytor_ai/core/theme/app_spacing.dart';
 import 'package:vytor_ai/core/theme/build_theme.dart';
 import 'package:vytor_ai/core/theme/motion.dart';
@@ -17,6 +19,8 @@ import 'package:vytor_ai/features/profile/data/profile_repository.dart';
 import 'package:vytor_ai/features/settings/data/settings_repository.dart';
 import 'package:vytor_ai/features/tracking/data/tracking_repository.dart';
 import 'package:vytor_ai/features/tracking/presentation/log_weight_sheet.dart';
+import 'package:vytor_ai/features/workout/data/exercise_seed.dart';
+import 'package:vytor_ai/features/workout/data/workout_repository.dart';
 
 String _litres(int ml) => (ml / 1000).toStringAsFixed(1);
 
@@ -55,7 +59,15 @@ class DailyRingCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final water = ref.watch(waterTodayProvider).value ?? 0;
     final target = plan.targets.waterMl;
-    final progress = dailyProgress(water: water / target);
+    // Today's workout counts on training days; rest days leave it out.
+    final today = ref
+        .watch(currentPlanProvider)
+        .value
+        ?.day(DateTime.now().weekday);
+    final workout = today == null || !today.isTraining
+        ? null
+        : (today.isDone ? 1.0 : 0.0);
+    final progress = dailyProgress(water: water / target, workout: workout);
     final pct = (progress * 100).round();
     final s = context.spacing;
 
@@ -82,7 +94,10 @@ class DailyRingCard extends ConsumerWidget {
                 ),
                 SizedBox(height: s.xxs),
                 Text(
-                  'Workouts and meals count here once you log them.',
+                  workout == null
+                      ? 'Rest day: water only. Meals join once you log them.'
+                      : "Today's workout ${workout == 1 ? 'done' : 'to do'}. "
+                            'Meals join once you log them.',
                   style: context.type.caption,
                 ),
               ],
@@ -272,33 +287,88 @@ class TargetsCard extends StatelessWidget {
 
 /// HOME-3: the training plan. Session details and "Start Workout" arrive
 /// with the workout engine.
-class PlanCard extends StatelessWidget {
-  const PlanCard({required this.plan, super.key});
+class PlanCard extends ConsumerWidget {
+  const PlanCard({required this.plan, required this.now, super.key});
 
   final SavedPlan plan;
+  final DateTime now;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final s = context.spacing;
-    final split = plan.split;
+    final c = context.colors;
+    final week = ref.watch(currentPlanProvider).value;
+    final today = week?.day(now.weekday);
+    final repo = ref.read(workoutRepositoryProvider);
+
+    if (today == null || !today.isTraining) {
+      return VCard(
+        child: Row(
+          children: [
+            Icon(LucideIcons.moon, color: c.primary),
+            SizedBox(width: s.md),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Rest day', style: context.type.title),
+                  Text(
+                    'Recovery is part of the plan. An easy walk or light '
+                    'stretching helps.',
+                    style: context.type.caption,
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    final names = today.exercises
+        .take(3)
+        .map((e) => exerciseById[e.exerciseId]!.name)
+        .join(', ');
     return VCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const _CardTitle('Your training plan', icon: LucideIcons.dumbbell),
+          _CardTitle(
+            "Today's workout",
+            icon: LucideIcons.dumbbell,
+            trailing: '~${today.row.estMinutes} min',
+          ),
           SizedBox(height: s.sm),
-          Text(split.title, style: context.type.bodyStrong),
+          Text(today.row.focus, style: context.type.bodyStrong),
           SizedBox(height: s.xxs),
           Text(
-            '${split.daysPerWeek} sessions a week · '
-            '${split.sessionMinutes} min each',
-            style: context.type.body.copyWith(color: context.colors.muted),
+            '${today.exercises.length} exercises: $names'
+            '${today.exercises.length > 3 ? '…' : ''}',
+            style: context.type.body.copyWith(color: c.muted),
           ),
-          SizedBox(height: s.sm),
-          Text(
-            "Today's session will appear here, ready to start.",
-            style: context.type.caption,
-          ),
+          SizedBox(height: s.md),
+          if (today.isDone)
+            Row(
+              children: [
+                Icon(LucideIcons.circleCheck, color: c.success),
+                SizedBox(width: s.xs),
+                Text('Done for today', style: context.type.bodyStrong),
+              ],
+            )
+          else
+            VButton(
+              label: 'Start workout',
+              icon: LucideIcons.play,
+              onPressed: () async {
+                final id = await repo.startSession(
+                  dayId: today.row.id,
+                  title: today.row.focus,
+                );
+                if (context.mounted) {
+                  unawaited(context.push<void>(Routes.workoutSession(id)));
+                }
+              },
+            ),
         ],
       ),
     );
@@ -364,8 +434,7 @@ class WeekCard extends ConsumerWidget {
     final weighIns = ref.watch(weighInsProvider).value ?? const [];
     final unit = ref.watch(unitsProvider).value?.$1 ?? WeightUnit.kg;
     final goal = plan.split.daysPerWeek;
-    // Workout logging arrives in Phase 6; until then no session is logged.
-    const done = 0;
+    final done = ref.watch(sessionsThisWeekProvider).value ?? 0;
 
     final insight = dashboardInsight(
       now: now,
@@ -384,7 +453,7 @@ class WeekCard extends ConsumerWidget {
           ClipRRect(
             borderRadius: BorderRadius.circular(AppRadius.pill),
             child: LinearProgressIndicator(
-              value: done / goal,
+              value: (done / goal).clamp(0, 1).toDouble(),
               minHeight: 8,
               color: c.primary,
               backgroundColor: c.track,

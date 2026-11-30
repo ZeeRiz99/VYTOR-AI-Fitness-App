@@ -20,13 +20,16 @@ the last build phase (Phase 12), per the owner's working rule.
 
 | 13 | P4 | "Foods to avoid" (ONB-7) has no picker yet: `avoid_food_ids` needs the food catalogue | Phase 7: food search picker in onboarding and settings |
 | 14 | P4 | Onboarding answers live in memory until the last step; if Android kills the app mid-onboarding, the user starts again at Welcome | Phase 5: persist the draft to Drift (or accept: the flow takes ~3 min) |
-| 15 | P4 | Preferred training days not asked (DB column exists). Name: done in Phase 5 | Phase 6: pick training days with the weekly program |
+| 15 | P4 | Preferred training days aren't asked up front (the weekly plan can be rearranged by drag since Phase 6) | Optional: ask in onboarding later |
 | 17 | P4 | Screenshot tests hang if both files run in parallel | Always run them with `--concurrency=1` (documented in both test files) |
 | 18 | P4 | Free CC0 hero photos are only 960 px wide, slightly soft in the Home photo box on 3× phones | Owner may supply higher-res Pexels/Unsplash photos (≥ 1200 × 1350); swap takes minutes |
-| 19 | P5 | Daily ring counts water only; "This week" shows 0 sessions and Home has no "Start Workout" yet, because workout and food logging don't exist yet | Phase 6 (workouts) and Phase 7 (meals) plug into `dailyProgress` and the week card |
+| 19 | P5 | Daily ring has no meal part yet (workouts joined in Phase 6) | Phase 7 adds calories eaten to `dailyProgress` |
 | 20 | P5 | Export is local JSON only; delete is a local wipe | Phase 8: server export and account deletion |
 | 21 | P5 | Consents are recorded but nothing uses them yet | Enforced when the features arrive (photos, Health Connect, AI) |
 | 22 | P5 | Widget tests that open a Drift database must close it with `closeDb(tester, db)` (plain `db.close()` hangs under the fake clock once live queries exist) | Helper in `test/helpers/pump_themed.dart`; keep using it |
+| 23 | P6 | Bodyweight overload adds +2 reps (capped at 30); switching to a harder progression variant after 20 reps isn't automatic yet | Phase 11 (polish): use the "harder" alternative as the next variant |
+| 24 | P6 | The rest countdown restarts from zero after the app is killed (the session, sets and timer are restored) | Accept, or persist the rest end time in Phase 11 |
+| 25 | P6 | Exercise and program content ships as typed Dart data (content_version 1), not Drift tables | Phase 8 can sync content versions from the server if needed |
 
 ## Post-MVP (section 13 of the brief)
 Health Connect / Apple Health, wearables, push notifications, barcode scanning, food photo

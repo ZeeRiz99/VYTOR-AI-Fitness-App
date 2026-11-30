@@ -34,7 +34,7 @@ import 'package:vytor_ai/features/tracking/data/tracking_repository.dart';
 import '../helpers/onboarding_fixtures.dart';
 import '../helpers/pump_themed.dart';
 
-const _phase = String.fromEnvironment('SHOT_PHASE', defaultValue: 'phase5');
+const _phase = String.fromEnvironment('SHOT_PHASE', defaultValue: 'phase6');
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

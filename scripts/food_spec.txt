@@ -1,0 +1,167 @@
+# slug|name|category|regex or #fdc_id|serving g|serving label|allergens|kind|intolerances|cost|purchase unit:grams
+# kind: plant, dairy, egg, meat, fish, honey (drives vegan/vegetarian)
+white_rice|White rice, cooked|grain|^Rice, white, long-grain, regular, enriched, cooked|150|1 cup||plant||low|kg:1000
+brown_rice|Brown rice, cooked|grain|^Rice, brown, long-grain, cooked|150|1 cup||plant||low|kg:1000
+oats|Rolled oats (dry)|grain|^Cereals, oats, regular and quick, not fortified, dry|40|½ cup dry|gluten|plant|gluten|low|kg:1000
+atta|Whole-wheat flour (atta)|grain|#168893|30|¼ cup|gluten|plant|gluten|low|kg:1000
+chapati|Chapati / roti|grain|#174075|40|1 roti|gluten|plant|gluten|low|count:40
+naan|Naan|grain|^Bread, naan, plain|90|1 naan|gluten dairy|dairy|gluten lactose|medium|count:90
+wholewheat_bread|Whole-wheat bread|grain|^Bread, whole-wheat, commercially prepared$|32|1 slice|gluten|plant|gluten|low|count:32
+white_bread|White bread|grain|^Bread, white, commercially prepared \(includes soft bread crumbs\)$|28|1 slice|gluten|plant|gluten|low|count:28
+pasta|Pasta, cooked|grain|^Pasta, cooked, enriched, without added salt|140|1 cup|gluten|plant|gluten|low|kg:1000
+wholewheat_pasta|Whole-wheat pasta, cooked|grain|^Pasta, whole-wheat, cooked|140|1 cup|gluten|plant|gluten|low|kg:1000
+quinoa|Quinoa, cooked|grain|^Quinoa, cooked|185|1 cup||plant||high|kg:1000
+couscous|Couscous, cooked|grain|^Couscous, cooked|157|1 cup|gluten|plant|gluten|medium|kg:1000
+potato|Potato, boiled|grain|^Potatoes, boiled, cooked without skin, flesh, without salt|150|1 medium||plant||low|kg:1000
+sweet_potato|Sweet potato, baked|grain|^Sweet potato, cooked, baked in skin, flesh, without salt|130|1 medium||plant||low|kg:1000
+semolina|Semolina (suji)|grain|^Semolina, enriched|40|¼ cup dry|gluten|plant|gluten|low|kg:1000
+barley|Barley, cooked|grain|^Barley, pearled, cooked|157|1 cup|gluten|plant|gluten|low|kg:1000
+bulgur|Bulgur, cooked|grain|^Bulgur, cooked|182|1 cup|gluten|plant|gluten|low|kg:1000
+millet|Millet, cooked|grain|^Millet, cooked|174|1 cup||plant||low|kg:1000
+granola|Granola|grain|^Cereals ready-to-eat, granola, homemade|60|½ cup|tree_nut gluten|plant|gluten|medium|kg:1000
+rye_bread|Rye bread|grain|^Bread, rye|32|1 slice|gluten|plant|gluten|medium|count:32
+pita|Pita bread|grain|^Bread, pita, white, enriched|60|1 pita|gluten|plant|gluten|low|count:60
+wholewheat_pita|Whole-wheat pita|grain|^Bread, pita, whole-wheat|64|1 pita|gluten|plant|gluten|low|count:64
+rice_noodles|Rice noodles, cooked|grain|^Rice noodles, cooked|176|1 cup||plant||low|kg:1000
+egg_noodles|Egg noodles, cooked|grain|^Noodles, egg, cooked, enriched|160|1 cup|gluten egg|egg|gluten|low|kg:1000
+corn_tortilla|Corn tortilla|grain|^Tortillas, ready-to-bake or -fry, corn|26|1 tortilla||plant||low|count:26
+flour_tortilla|Flour tortilla|grain|^Tortillas, ready-to-bake or -fry, flour, refrigerated|45|1 tortilla|gluten|plant|gluten|low|count:45
+wholewheat_crackers|Whole-wheat crackers|snack|^Crackers, whole-wheat|28|6 crackers|gluten|plant|gluten|medium|
+chicken_breast|Chicken breast, cooked|protein|^Chicken, broilers or fryers, breast, meat only, cooked, roasted|120|1 fillet||meat||medium|kg:1000
+chicken_thigh|Chicken thigh, cooked|protein|^Chicken, broilers or fryers, thigh, meat only, cooked, roasted|100|1 thigh||meat||medium|kg:1000
+lean_beef|Lean ground beef, cooked|protein|^Beef, ground, 90% lean meat / 10% fat, patty, cooked, broiled|100|1 patty||meat||high|kg:1000
+sirloin|Sirloin steak, cooked|protein|^Beef, top sirloin, steak, separable lean only, trimmed to 1/8" fat, choice, cooked, broiled|120|1 steak||meat||high|kg:1000
+lamb_mince|Lamb mince, cooked|protein|^Lamb, ground, cooked, broiled|100|100 g||meat||high|kg:1000
+goat|Goat (mutton), cooked|protein|goat, cooked, roasted|100|100 g||meat||high|kg:1000
+salmon|Salmon, cooked|protein|^Fish, salmon, Atlantic, farmed, cooked, dry heat|120|1 fillet|fish|fish||high|kg:1000
+tuna|Tuna in water, drained|protein|^Fish, tuna, light, canned in water, drained solids|100|1 small can|fish|fish||medium|count:100
+cod|Cod, cooked|protein|^Fish, cod, Atlantic, cooked, dry heat|120|1 fillet|fish|fish||medium|kg:1000
+shrimp|Shrimp, cooked|protein|^Crustaceans, shrimp, cooked|100|100 g|shellfish|fish||high|kg:1000
+tilapia|Tilapia, cooked|protein|^Fish, tilapia, cooked, dry heat|120|1 fillet|fish|fish||medium|kg:1000
+sardines|Sardines in oil, drained|protein|^Fish, sardine, Atlantic, canned in oil, drained solids with bone|90|1 can|fish|fish||low|count:90
+mackerel|Mackerel, cooked|protein|^Fish, mackerel, Atlantic, cooked, dry heat|120|1 fillet|fish|fish||medium|kg:1000
+egg|Egg, boiled|protein|^Egg, whole, cooked, hard-boiled|50|1 egg|egg|egg||low|count:50
+egg_white|Egg white|protein|^Egg, white, raw, fresh|33|1 white|egg|egg||low|count:33
+tofu|Tofu, firm|protein|^Tofu, raw, firm, prepared with calcium sulfate|120|½ block|soy|plant||low|kg:1000
+tempeh|Tempeh|protein|^Tempeh$|100|100 g|soy|plant||medium|kg:1000
+milk|Whole milk|dairy|^Milk, whole, 3.25% milkfat, with added vitamin D|244|1 cup|dairy|dairy|lactose|low|L:1030
+lowfat_milk|Low-fat milk (1%)|dairy|^Milk, lowfat, fluid, 1% milkfat, with added vitamin A and vitamin D|244|1 cup|dairy|dairy|lactose|low|L:1030
+greek_yogurt|Greek yogurt, nonfat|dairy|^Yogurt, Greek, plain, nonfat|170|1 pot|dairy|dairy|lactose|medium|kg:1000
+yogurt|Plain yogurt (dahi)|dairy|^Yogurt, plain, whole milk|150|¾ cup|dairy|dairy|lactose|low|kg:1000
+cheddar|Cheddar cheese|dairy|#173414|28|1 slice|dairy|dairy|lactose|medium|kg:1000
+mozzarella|Mozzarella, part skim|dairy|^Cheese, mozzarella, part skim milk|28|1 slice|dairy|dairy|lactose|medium|kg:1000
+cottage_cheese|Cottage cheese, low-fat|dairy|^Cheese, cottage, lowfat, 2% milkfat$|113|½ cup|dairy|dairy|lactose|medium|kg:1000
+butter|Butter|fat|^Butter, without salt|10|1 tsp|dairy|dairy|lactose|medium|kg:1000
+ghee|Ghee|fat|^Butter oil, anhydrous|10|1 tsp|dairy|dairy||medium|kg:1000
+cream|Heavy cream|dairy|^Cream, fluid, heavy whipping|15|1 tbsp|dairy|dairy|lactose|medium|L:1000
+buttermilk|Buttermilk (chaas)|dairy|^Milk, buttermilk, fluid, cultured, lowfat|245|1 glass|dairy|dairy|lactose|low|L:1030
+kefir|Kefir, low-fat|dairy|^Kefir, lowfat, plain|243|1 cup|dairy|dairy|lactose|medium|L:1030
+parmesan|Parmesan, grated|dairy|^Cheese, parmesan, grated|5|1 tbsp|dairy|dairy||high|kg:1000
+feta|Feta cheese|dairy|^Cheese, feta|28|30 g|dairy|dairy|lactose|medium|kg:1000
+cream_cheese|Cream cheese|dairy|^Cheese, cream|15|1 tbsp|dairy|dairy|lactose|medium|kg:1000
+ice_cream|Vanilla ice cream|snack|^Ice creams, vanilla$|66|½ cup|dairy|dairy|lactose|medium|
+lentils|Lentils (masoor), cooked|legume|^Lentils, mature seeds, cooked, boiled, without salt|200|1 cup||plant||low|kg:1000
+chickpeas|Chickpeas (chana), cooked|legume|^Chickpeas \(garbanzo beans, bengal gram\), mature seeds, cooked, boiled, without salt|165|1 cup||plant||low|kg:1000
+kidney_beans|Kidney beans (rajma), cooked|legume|^Beans, kidney, all types, mature seeds, cooked, boiled, without salt|177|1 cup||plant||low|kg:1000
+black_beans|Black beans, cooked|legume|^Beans, black, mature seeds, cooked, boiled, without salt|172|1 cup||plant||low|kg:1000
+mung_beans|Mung beans (moong), cooked|legume|^Mung beans, mature seeds, cooked, boiled, without salt|202|1 cup||plant||low|kg:1000
+split_peas|Split peas, cooked|legume|^Peas, split, mature seeds, cooked, boiled, without salt|196|1 cup||plant||low|kg:1000
+black_eyed_peas|Black-eyed peas (lobia), cooked|legume|^Cowpeas, common \(blackeyes, crowder, southern\), mature seeds, cooked, boiled, without salt|171|1 cup||plant||low|kg:1000
+pinto_beans|Pinto beans, cooked|legume|^Beans, pinto, mature seeds, cooked, boiled, without salt|171|1 cup||plant||low|kg:1000
+soybeans|Soybeans, cooked|legume|^Soybeans, mature cooked, boiled, without salt|172|1 cup|soy|plant||low|kg:1000
+edamame|Edamame|legume|^Edamame, frozen, prepared|155|1 cup|soy|plant||medium|kg:1000
+peanut_butter|Peanut butter|fat|^Peanut butter, smooth style, without salt|32|2 tbsp|peanut|plant||medium|kg:1000
+hummus|Hummus|legume|^Hummus, commercial|30|2 tbsp|sesame|plant||medium|kg:1000
+soy_milk|Soy milk|beverage|^Soymilk, original and vanilla, unfortified|243|1 cup|soy|plant||medium|L:1000
+spinach|Spinach, cooked|vegetable|^Spinach, cooked, boiled, drained, without salt|90|½ cup||plant||low|kg:1000
+spinach_raw|Spinach, raw|vegetable|^Spinach, raw|30|1 cup||plant||low|kg:1000
+onion|Onion|vegetable|^Onions, raw|110|1 medium||plant||low|kg:1000
+tomato|Tomato|vegetable|^Tomatoes, red, ripe, raw, year round average|123|1 medium||plant||low|kg:1000
+cucumber|Cucumber|vegetable|^Cucumber, with peel, raw|100|½ cucumber||plant||low|kg:1000
+carrot|Carrot|vegetable|^Carrots, raw|61|1 medium||plant||low|kg:1000
+broccoli|Broccoli, cooked|vegetable|^Broccoli, cooked, boiled, drained, without salt|90|1 cup||plant||low|kg:1000
+cauliflower|Cauliflower (gobi), cooked|vegetable|^Cauliflower, cooked, boiled, drained, without salt|124|1 cup||plant||low|kg:1000
+cabbage|Cabbage|vegetable|^Cabbage, raw|89|1 cup||plant||low|kg:1000
+bell_pepper|Red bell pepper|vegetable|^Peppers, sweet, red, raw|119|1 pepper||plant||medium|kg:1000
+green_peas|Green peas (matar), cooked|vegetable|^Peas, green, frozen, cooked, boiled, drained, without salt|80|½ cup||plant||low|kg:1000
+okra|Okra (bhindi), cooked|vegetable|^Okra, cooked, boiled, drained, without salt|80|½ cup||plant||low|kg:1000
+eggplant|Eggplant (baingan), cooked|vegetable|^Eggplant, cooked, boiled, drained, without salt|99|1 cup||plant||low|kg:1000
+mushrooms|Mushrooms|vegetable|^Mushrooms, white, raw|70|1 cup||plant||medium|kg:1000
+lettuce|Romaine lettuce|vegetable|^Lettuce, cos or romaine, raw|47|1 cup||plant||low|kg:1000
+garlic|Garlic|vegetable|^Garlic, raw|3|1 clove||plant||low|kg:1000
+ginger|Ginger|vegetable|^Ginger root, raw|5|1 tsp||plant||low|kg:1000
+green_chili|Green chili|vegetable|^Peppers, hot chili, green, raw|5|1 chili||plant||low|kg:1000
+cilantro|Coriander leaves|vegetable|^Coriander \(cilantro\) leaves, raw|4|1 tbsp||plant||low|kg:1000
+zucchini|Zucchini, cooked|vegetable|^Squash, summer, zucchini, includes skin, cooked, boiled, drained, without salt|90|½ cup||plant||low|kg:1000
+green_beans|Green beans, cooked|vegetable|^Beans, snap, green, cooked, boiled, drained, without salt|125|1 cup||plant||low|kg:1000
+beets|Beetroot, cooked|vegetable|^Beets, cooked, boiled, drained|85|½ cup||plant||low|kg:1000
+kale|Kale|vegetable|^Kale, raw|21|1 cup||plant||medium|kg:1000
+sweet_corn|Sweet corn, cooked|vegetable|^Corn, sweet, yellow, frozen, kernels cut off cob, boiled, drained, without salt|82|½ cup||plant||low|kg:1000
+radish|Radish (mooli)|vegetable|^Radishes, raw|58|½ cup||plant||low|kg:1000
+bottle_gourd|Bottle gourd (lauki), cooked|vegetable|^Gourd, white-flowered \(calabash\), cooked|146|1 cup||plant||low|kg:1000
+bitter_gourd|Bitter gourd (karela), cooked|vegetable|^Balsam-pear \(bitter gourd\), pods, cooked|62|½ cup||plant||low|kg:1000
+mint|Mint leaves|vegetable|^Spearmint, fresh|2|1 tbsp||plant||low|kg:1000
+spring_onion|Spring onion|vegetable|^Onions, spring or scallions|15|1 stalk||plant||low|kg:1000
+celery|Celery|vegetable|^Celery, raw|40|1 stalk||plant||low|kg:1000
+pumpkin|Pumpkin, cooked|vegetable|^Pumpkin, cooked, boiled, drained, without salt|122|½ cup||plant||low|kg:1000
+asparagus|Asparagus, cooked|vegetable|^Asparagus, cooked, boiled, drained|90|6 spears||plant||high|kg:1000
+iceberg|Iceberg lettuce|vegetable|^Lettuce, iceberg|72|1 cup||plant||low|kg:1000
+banana|Banana|fruit|^Bananas, raw|118|1 medium||plant||low|count:118
+apple|Apple|fruit|^Apples, raw, with skin|182|1 medium||plant|fructose|low|count:182
+orange|Orange|fruit|^Oranges, raw, all commercial varieties|131|1 medium||plant||low|count:131
+mango|Mango|fruit|^Mangos, raw|165|1 cup||plant|fructose|medium|count:300
+grapes|Grapes|fruit|^Grapes, red or green|92|1 cup||plant||medium|kg:1000
+strawberries|Strawberries|fruit|^Strawberries, raw|144|1 cup||plant||high|kg:1000
+blueberries|Blueberries|fruit|^Blueberries, raw|148|1 cup||plant||high|kg:1000
+papaya|Papaya|fruit|^Papayas, raw|145|1 cup||plant||low|kg:1000
+guava|Guava|fruit|^Guavas, common, raw|55|1 fruit||plant||low|count:55
+pomegranate|Pomegranate seeds|fruit|^Pomegranates, raw|87|½ cup||plant||medium|count:280
+watermelon|Watermelon|fruit|^Watermelon, raw|152|1 cup||plant|fructose|low|kg:1000
+dates|Dates (medjool)|fruit|^Dates, medjool|24|1 date||plant|fructose|medium|count:24
+pear|Pear|fruit|^Pears, raw|178|1 medium||plant|fructose|medium|count:178
+pineapple|Pineapple|fruit|^Pineapple, raw, all varieties|165|1 cup||plant||medium|kg:1000
+lemon_juice|Lemon juice|condiment|^Lemon juice, raw|15|1 tbsp||plant||low|
+kiwi|Kiwi|fruit|^Kiwifruit, green, raw|69|1 fruit||plant||medium|count:69
+lychee|Lychee|fruit|^Litchis, raw|100|10 fruits||plant||medium|kg:1000
+chikoo|Chikoo (sapodilla)|fruit|^Sapodilla, raw|170|1 fruit||plant||low|count:170
+peach|Peach|fruit|^Peaches, yellow, raw|150|1 medium||plant||medium|count:150
+plum|Plum|fruit|^Plums, raw|66|1 fruit||plant||medium|count:66
+olive_oil|Olive oil|fat|^Oil, olive, salad or cooking|5|1 tsp||plant||medium|L:920
+canola_oil|Vegetable (canola) oil|fat|^Oil, canola|5|1 tsp||plant||low|L:920
+almonds|Almonds|fat|^Nuts, almonds$|28|23 almonds|tree_nut|plant||high|kg:1000
+walnuts|Walnuts|fat|^Nuts, walnuts, english|28|7 halves|tree_nut|plant||high|kg:1000
+cashews|Cashews|fat|^Nuts, cashew nuts, raw|28|18 cashews|tree_nut|plant||high|kg:1000
+peanuts|Peanuts|fat|^Peanuts, all types, raw|28|small handful|peanut|plant||low|kg:1000
+chia|Chia seeds|fat|^Seeds, chia seeds, dried|12|1 tbsp||plant||high|kg:1000
+flaxseed|Flaxseed|fat|^Seeds, flaxseed|10|1 tbsp||plant||medium|kg:1000
+sesame|Sesame seeds|fat|^Seeds, sesame seeds, whole, dried|9|1 tbsp|sesame|plant||low|kg:1000
+avocado|Avocado|fat|^Avocados, raw, all commercial varieties|68|½ avocado||plant||high|count:136
+pistachios|Pistachios|fat|^Nuts, pistachio nuts, raw|28|49 kernels|tree_nut|plant||high|kg:1000
+pumpkin_seeds|Pumpkin seeds|fat|^Seeds, pumpkin and squash seed kernels, dried|28|¼ cup||plant||medium|kg:1000
+sunflower_seeds|Sunflower seeds|fat|^Seeds, sunflower seed kernels, dried|28|¼ cup||plant||low|kg:1000
+coconut|Desiccated coconut|fat|^Nuts, coconut meat, dried \(desiccated\), not sweetened|10|1 tbsp|tree_nut|plant||low|kg:1000
+tea|Black tea, brewed|beverage|^Beverages, tea, black, brewed, prepared with tap water|240|1 cup||plant|caffeine|low|
+coffee|Coffee, brewed|beverage|^Beverages, coffee, brewed, prepared with tap water|240|1 cup||plant|caffeine|low|
+orange_juice|Orange juice|beverage|^Orange juice, raw|248|1 glass||plant||medium|L:1040
+coconut_water|Coconut water|beverage|^Nuts, coconut water|240|1 glass||plant||medium|L:1020
+dark_chocolate|Dark chocolate (70–85%)|snack|^Chocolate, dark, 70-85% cacao solids|20|2 squares|dairy|dairy|caffeine|medium|
+rice_cakes|Rice cakes|snack|^Snacks, rice cakes, brown rice, plain|9|1 cake||plant||medium|count:9
+popcorn|Popcorn, air-popped|snack|^Snacks, popcorn, air-popped|8|1 cup||plant||low|kg:1000
+honey|Honey|condiment|^Honey$|21|1 tbsp||honey|fructose|medium|kg:1000
+sugar|Sugar|condiment|^Sugars, granulated|4|1 tsp||plant||low|kg:1000
+jam|Jam|condiment|^Jams and preserves|20|1 tbsp||plant|fructose|low|kg:1000
+soy_sauce|Soy sauce|condiment|^Soy sauce made from soy and wheat \(shoyu\)|16|1 tbsp|soy gluten|plant|gluten|low|L:1150
+cumin|Cumin|condiment|^Spices, cumin seed|2|1 tsp||plant||low|kg:1000
+turmeric|Turmeric|condiment|^Spices, turmeric, ground|2|1 tsp||plant||low|kg:1000
+curry_powder|Curry powder / garam masala|condiment|^Spices, curry powder|2|1 tsp||plant||low|kg:1000
+coriander_powder|Coriander powder|condiment|^Spices, coriander seed|2|1 tsp||plant||low|kg:1000
+chili_powder|Chili powder|condiment|^Spices, chili powder|2|1 tsp||plant||low|kg:1000
+black_pepper|Black pepper|condiment|^Spices, pepper, black|1|a pinch||plant||low|kg:1000
+salt|Salt|condiment|^Salt, table|1|a pinch||plant||low|kg:1000
+mustard|Mustard|condiment|^Mustard, prepared, yellow|5|1 tsp|mustard|plant||low|kg:1000
+tamarind|Tamarind (imli)|condiment|^Tamarinds, raw|15|1 tbsp||plant||low|kg:1000
+mayonnaise|Mayonnaise|condiment|^Salad dressing, mayonnaise, regular|14|1 tbsp|egg|egg||medium|kg:1000
+tahini|Tahini|condiment|^Seeds, sesame butter, tahini|15|1 tbsp|sesame|plant||medium|kg:1000
+cider_vinegar|Cider vinegar|condiment|^Vinegar, cider|15|1 tbsp||plant||low|
+salsa|Salsa|condiment|^Sauce, salsa, ready-to-serve|30|2 tbsp||plant||low|kg:1000
+tomato_sauce|Tomato sauce (canned)|condiment|^Tomato products, canned, sauce|60|¼ cup||plant||low|kg:1000

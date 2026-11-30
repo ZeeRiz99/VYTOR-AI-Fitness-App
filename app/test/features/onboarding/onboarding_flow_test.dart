@@ -274,7 +274,7 @@ void main() {
     await tester.runAsync(() => Future<void>.delayed(Duration.zero));
     await tester.pumpAndSettle();
     expect(find.text("Today's targets"), findsOneWidget);
-    expect(find.text('1,650'), findsOneWidget);
+    expect(find.text('of 1,650 kcal'), findsOneWidget);
   });
 
   testWidgets('a "yes" on the safety screen shows the referral and keeps '

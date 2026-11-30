@@ -1,5 +1,4 @@
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:vytor_ai/core/network/dio_client.dart';
@@ -8,7 +7,8 @@ import 'package:vytor_ai/core/router/routes.dart';
 import 'package:vytor_ai/core/theme/motion.dart';
 import 'package:vytor_ai/features/assistant/presentation/assistant_screen.dart';
 import 'package:vytor_ai/features/home/presentation/screens/home_screen.dart';
-import 'package:vytor_ai/features/home/presentation/screens/upcoming_tab_screen.dart';
+import 'package:vytor_ai/features/nutrition/presentation/screens/meal_grocery_screens.dart';
+import 'package:vytor_ai/features/nutrition/presentation/screens/nutrition_screen.dart';
 import 'package:vytor_ai/features/onboarding/application/onboarding_status.dart';
 import 'package:vytor_ai/features/onboarding/presentation/screens/generating_screen.dart';
 import 'package:vytor_ai/features/onboarding/presentation/screens/onboarding_step_screen.dart';
@@ -200,16 +200,15 @@ GoRouter appRouter(Ref ref) {
             routes: [
               GoRoute(
                 path: Routes.nutrition,
-                pageBuilder: (c, s) => _tab(
-                  s,
-                  const UpcomingTabScreen(
-                    title: 'Nutrition',
-                    icon: LucideIcons.salad,
-                    message:
-                        'Daily targets, meal plans, swaps and your grocery '
-                        'list are built in Phase 7.',
+                pageBuilder: (c, s) => _tab(s, const NutritionScreen()),
+                routes: [
+                  GoRoute(
+                    path: 'grocery',
+                    parentNavigatorKey: rootNavigatorKey,
+                    pageBuilder: (c, s) =>
+                        sharedAxisPage(s, const GroceryScreen()),
                   ),
-                ),
+                ],
               ),
             ],
           ),
@@ -256,6 +255,14 @@ GoRouter appRouter(Ref ref) {
             ],
           ),
         ],
+      ),
+      GoRoute(
+        path: '/meal/:id',
+        parentNavigatorKey: rootNavigatorKey,
+        pageBuilder: (c, s) => sharedAxisPage(
+          s,
+          MealDetailScreen(mealId: s.pathParameters['id']!),
+        ),
       ),
       GoRoute(
         path: '/exercise/:id',

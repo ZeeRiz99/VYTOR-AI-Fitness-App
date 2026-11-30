@@ -351,3 +351,90 @@ class PersonalRecords extends Table with SyncColumns {
   @override
   Set<Column> get primaryKey => {id};
 }
+
+/// `nutrition_plans`: one per week, with the targets it was built for.
+@DataClassName('NutritionPlanRow')
+class NutritionPlans extends Table with SyncColumns {
+  TextColumn get id => text()();
+  TextColumn get weekStart => text()();
+  IntColumn get targetKcal => integer()();
+  IntColumn get proteinG => integer()();
+  IntColumn get mealsPerDay => integer()();
+  TextColumn get generatorVersion => text()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// `meals`: a recipe at a scale for one slot of one day. Ingredients are
+/// derived from recipe × scale (deterministic), so they aren't stored.
+@DataClassName('MealRow')
+class Meals extends Table with SyncColumns {
+  TextColumn get id => text()();
+  TextColumn get planId => text()();
+  TextColumn get dayDate => text()();
+  TextColumn get slot => text().check(
+    slot.isIn(const [
+      'breakfast',
+      'morning_snack',
+      'lunch',
+      'evening_snack',
+      'dinner',
+    ]),
+  )();
+  TextColumn get recipeId => text()();
+  RealColumn get scale => real()();
+  RealColumn get kcal => real()();
+  RealColumn get proteinG => real()();
+  RealColumn get carbsG => real()();
+  RealColumn get fatG => real()();
+  TextColumn get swappedFromRecipeId => text().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// `food_logs`: what was eaten. Nutrition is a snapshot at log time.
+@DataClassName('FoodLogRow')
+class FoodLogs extends Table with SyncColumns {
+  TextColumn get id => text()();
+  TextColumn get loggedOn => text()();
+  TextColumn get slot => text().nullable()();
+  TextColumn get mealId => text().nullable()();
+  TextColumn get foodId => text().nullable()();
+  TextColumn get name => text()();
+  RealColumn get grams => real()();
+  RealColumn get kcal => real()();
+  RealColumn get proteinG => real()();
+  RealColumn get carbsG => real()();
+  RealColumn get fatG => real()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// User-created foods (per 100 g), `foods` rows with a user.
+@DataClassName('CustomFoodRow')
+class CustomFoods extends Table with SyncColumns {
+  TextColumn get id => text()();
+  TextColumn get name => text().check(name.length.isBetweenValues(1, 60))();
+  RealColumn get kcal => real().check(kcal.isBetweenValues(0, 900))();
+  RealColumn get proteinG => real().check(proteinG.isBetweenValues(0, 100))();
+  RealColumn get carbsG => real().check(carbsG.isBetweenValues(0, 100))();
+  RealColumn get fatG => real().check(fatG.isBetweenValues(0, 100))();
+  RealColumn get servingG => real().withDefault(const Constant(100))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// Grocery checkboxes, per week and food.
+@DataClassName('GroceryCheckRow')
+class GroceryChecks extends Table with SyncColumns {
+  TextColumn get weekStart => text()();
+  TextColumn get foodId => text()();
+  BoolColumn get checked => boolean().withDefault(const Constant(true))();
+
+  @override
+  Set<Column> get primaryKey => {weekStart, foodId};
+}

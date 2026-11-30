@@ -8,7 +8,6 @@ the last build phase (Phase 12), per the owner's working rule.
 |---|---|---|---|
 | 1 | P1 | Laptop has 7.8 GB RAM; emulator + VS Code + Docker together is tight | Test on the physical phone; start Docker only in Phase 8 |
 | 2 | P1 | Local Python is 3.14 (very new) | Backend runs Python 3.12 in Docker |
-| 3 | P2 | Food values must come from USDA FDC or similar; curating ≥ 150 foods with source ids is manual work | Phase 7: curate with source ids, sanity-check kcal vs macros in CI |
 | 4 | P2 | Exercise demo media: no ready-made open library matches the design | Phase 6: vector illustrations / openly licensed images, credited in `docs/CREDITS.md` |
 | 5 | P2 | AI assistant is online-only | MVP shows an honest "arrives with online mode" screen; deterministic swaps work offline |
 | 6 | P2 | iOS cannot be built on Windows | Phase 12: written instructions for a Mac/CI build |
@@ -18,18 +17,21 @@ the last build phase (Phase 12), per the owner's working rule.
 | 11 | P3 | CI workflow written but not run yet (no GitHub remote) | Runs once the repo is pushed to GitHub (owner decides when) |
 | 12 | P3 | Owner wants an easy way to try the app without USB | Options agreed for later: slim release APK shared via Drive/WhatsApp (real device), and a web preview link for portfolio/client demos (around Phase 5–7) |
 
-| 13 | P4 | "Foods to avoid" (ONB-7) has no picker yet: `avoid_food_ids` needs the food catalogue | Phase 7: food search picker in onboarding and settings |
+| 13 | P4 | "Foods to avoid" (ONB-7) picker not built yet; the engine already honours `avoid_food_ids` | Phase 11: food search picker in onboarding and settings |
 | 14 | P4 | Onboarding answers live in memory until the last step; if Android kills the app mid-onboarding, the user starts again at Welcome | Phase 5: persist the draft to Drift (or accept: the flow takes ~3 min) |
 | 15 | P4 | Preferred training days aren't asked up front (the weekly plan can be rearranged by drag since Phase 6) | Optional: ask in onboarding later |
 | 17 | P4 | Screenshot tests hang if both files run in parallel | Always run them with `--concurrency=1` (documented in both test files) |
 | 18 | P4 | Free CC0 hero photos are only 960 px wide, slightly soft in the Home photo box on 3× phones | Owner may supply higher-res Pexels/Unsplash photos (≥ 1200 × 1350); swap takes minutes |
-| 19 | P5 | Daily ring has no meal part yet (workouts joined in Phase 6) | Phase 7 adds calories eaten to `dailyProgress` |
 | 20 | P5 | Export is local JSON only; delete is a local wipe | Phase 8: server export and account deletion |
 | 21 | P5 | Consents are recorded but nothing uses them yet | Enforced when the features arrive (photos, Health Connect, AI) |
 | 22 | P5 | Widget tests that open a Drift database must close it with `closeDb(tester, db)` (plain `db.close()` hangs under the fake clock once live queries exist) | Helper in `test/helpers/pump_themed.dart`; keep using it |
 | 23 | P6 | Bodyweight overload adds +2 reps (capped at 30); switching to a harder progression variant after 20 reps isn't automatic yet | Phase 11 (polish): use the "harder" alternative as the next variant |
 | 24 | P6 | The rest countdown restarts from zero after the app is killed (the session, sets and timer are restored) | Accept, or persist the rest end time in Phase 11 |
 | 25 | P6 | Exercise and program content ships as typed Dart data (content_version 1), not Drift tables | Phase 8 can sync content versions from the server if needed |
+| 26 | P7 | Paneer isn't in USDA SR Legacy, so no paneer dishes yet (no substitute under a false name) | Add from a documented source (e.g. IFCT 2017) with source id |
+| 27 | P7 | The week's meal plan keeps the targets it was built with; a new weigh-in updates targets from the next week (Edit plan rebuilds immediately) | Option to rebuild the rest of the week after a big target change |
+| 28 | P7 | Custom foods are diary-only and never auto-planned (so user-entered allergen data never affects safety filters) | By design; revisit if users ask to plan with them |
+| 29 | P7 | Some days land just outside ±5 % kcal because whole units (rotis, eggs) round; tests require ≥ 90 % of days within 5 % | Finer portion steps or a balancing side item |
 
 ## Post-MVP (section 13 of the brief)
 Health Connect / Apple Health, wearables, push notifications, barcode scanning, food photo
@@ -38,6 +40,8 @@ recognition, exercise videos, opt-in cycle-aware insights, home-screen widgets, 
 ## Closed
 | # | Limit | Resolution |
 |---|---|---|
+| 3 | Food values from USDA FDC with source ids | Phase 7: 165 foods generated from SR Legacy with FDC ids; energy sanity test in CI |
+| 19 | Daily ring without meals | Phase 7: calories eaten count in `dailyProgress` |
 | 16 | Editing the profile not reachable from the UI | Phase 5: Profile → Edit goals and plan |
 | 7 | Not yet run on a real device | 2026-11-30: owner installed the slim release APK on their phone; light/dark and the Women palette confirmed good |
 | 12 (part) | Easy way to try the app without USB | Slim release APK via `flutter build apk --release --split-per-abi --flavor dev -t lib/main_dev.dart` (arm64 20.8 MB), copied to `D:\Projects\Releases\VYTOR-AI\`. Web preview link still planned for Phase 5–7 |

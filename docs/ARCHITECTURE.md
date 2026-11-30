@@ -196,6 +196,12 @@ Macros:
 
 All results are rounded (kcal to 10, grams to 1) and labelled as **estimates**.
 
+> **As built (Phase 4/7):** the shipped calculator follows acceptance journey J1 in
+> REQUIREMENTS §5 (≈ 1,650 kcal, 120 g protein, 2.4 L), which conflicts with a few numbers
+> above: protein 1.8 g/kg for loss/muscle/strength goals and 1.4 otherwise (BMI > 30 → weight
+> at BMI 27), fat 28 % (25 % if carbs would fall under 50 g), water 35 ml/kg rounded to 100 ml.
+> Deficit: 15 % fat loss, 20 % weight loss, always capped at 20 % and 1 %/week, floors as above.
+
 ### 3.2 Food data
 `foods.json` holds per-100 g values (kcal, protein, carbs, fat, fibre), allergen tags, diet
 flags (vegan, vegetarian, …), category (for grocery grouping), cost tier and

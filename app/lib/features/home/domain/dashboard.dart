@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:intl/intl.dart';
 import 'package:vytor_ai/features/nutrition/domain/energy_targets.dart';
+import 'package:vytor_ai/features/nutrition/domain/food_models.dart';
+import 'package:vytor_ai/features/nutrition/domain/meal_engine.dart';
 
 /// Pure dashboard rules (docs/REQUIREMENTS.md §2.3). No widgets, no I/O.
 
@@ -26,32 +28,36 @@ double dailyProgress({
 /// Grams of each macro for a calorie target.
 typedef MacroTargets = ({int proteinG, int carbsG, int fatG});
 
-/// Protein from the targets, fat at 28 % of calories, carbs the rest.
+/// Protein from the targets, fat at 28 % of calories, carbs the rest. If
+/// carbs would fall under 50 g, fat drops to 25 % first (ARCHITECTURE §3.1).
 MacroTargets macroTargets(EnergyTargets t) {
-  final fat = (t.calories * 0.28 / 9).round();
-  final carbs = math.max(
-    0,
-    ((t.calories - t.proteinG * 4 - fat * 9) / 4).round(),
-  );
+  int carbsFor(int fat) =>
+      math.max(0, ((t.calories - t.proteinG * 4 - fat * 9) / 4).round());
+  var fat = (t.calories * 0.28 / 9).round();
+  var carbs = carbsFor(fat);
+  if (carbs < 50) {
+    fat = (t.calories * 0.25 / 9).round();
+    carbs = carbsFor(fat);
+  }
   return (proteinG: t.proteinG, carbsG: carbs, fatG: fat);
 }
 
-typedef MealSlot = ({String name, int hour, int minute});
+/// Default time for each meal slot.
+({int hour, int minute}) slotTime(MealSlot s) => switch (s) {
+  MealSlot.breakfast => (hour: 8, minute: 0),
+  MealSlot.morningSnack => (hour: 10, minute: 30),
+  MealSlot.lunch => (hour: 13, minute: 0),
+  MealSlot.eveningSnack => (hour: 16, minute: 0),
+  MealSlot.dinner => (hour: 19, minute: 30),
+};
 
-/// Default meal times for 3–5 meals a day.
-List<MealSlot> mealSlots(int mealsPerDay) => [
-  (name: 'Breakfast', hour: 8, minute: 0),
-  if (mealsPerDay >= 5) (name: 'Morning snack', hour: 10, minute: 30),
-  (name: 'Lunch', hour: 13, minute: 0),
-  if (mealsPerDay >= 4) (name: 'Afternoon snack', hour: 16, minute: 0),
-  (name: 'Dinner', hour: 19, minute: 30),
-];
-
-/// The next meal after [now] (HOME-6), or tomorrow's breakfast after dinner.
+/// The next meal after [now] (HOME-6), or tomorrow's breakfast after
+/// dinner. Uses the same slots as the meal planner.
 ({MealSlot slot, bool tomorrow}) nextMeal(DateTime now, int mealsPerDay) {
-  final slots = mealSlots(mealsPerDay);
+  final slots = slotSplit(mealsPerDay).keys.toList();
   for (final s in slots) {
-    if (now.hour < s.hour || (now.hour == s.hour && now.minute < s.minute)) {
+    final t = slotTime(s);
+    if (now.hour < t.hour || (now.hour == t.hour && now.minute < t.minute)) {
       return (slot: s, tomorrow: false);
     }
   }

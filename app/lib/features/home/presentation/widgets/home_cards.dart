@@ -15,6 +15,7 @@ import 'package:vytor_ai/core/widgets/v_button.dart';
 import 'package:vytor_ai/core/widgets/v_card.dart';
 import 'package:vytor_ai/core/widgets/v_progress_ring.dart';
 import 'package:vytor_ai/features/home/domain/dashboard.dart';
+import 'package:vytor_ai/features/nutrition/data/nutrition_repository.dart';
 import 'package:vytor_ai/features/profile/data/profile_repository.dart';
 import 'package:vytor_ai/features/settings/data/settings_repository.dart';
 import 'package:vytor_ai/features/tracking/data/tracking_repository.dart';
@@ -67,7 +68,14 @@ class DailyRingCard extends ConsumerWidget {
     final workout = today == null || !today.isTraining
         ? null
         : (today.isDone ? 1.0 : 0.0);
-    final progress = dailyProgress(water: water / target, workout: workout);
+    final eaten =
+        (ref.watch(foodLogsProvider(dateKey(DateTime.now()))).value ?? const [])
+            .fold<double>(0, (a, l) => a + l.kcal);
+    final progress = dailyProgress(
+      water: water / target,
+      workout: workout,
+      calories: eaten / plan.targets.calories,
+    );
     final pct = (progress * 100).round();
     final s = context.spacing;
 
@@ -94,10 +102,12 @@ class DailyRingCard extends ConsumerWidget {
                 ),
                 SizedBox(height: s.xxs),
                 Text(
-                  workout == null
-                      ? 'Rest day: water only. Meals join once you log them.'
-                      : "Today's workout ${workout == 1 ? 'done' : 'to do'}. "
-                            'Meals join once you log them.',
+                  '${eaten.round()} of ${plan.targets.calories} kcal eaten'
+                  ' · ${switch (workout) {
+                    null => 'rest day',
+                    1.0 => 'workout done',
+                    _ => 'workout to do',
+                  }}',
                   style: context.type.caption,
                 ),
               ],
@@ -206,16 +216,19 @@ class WaterCard extends ConsumerWidget {
   }
 }
 
-/// HOME-4: calorie, protein and macro targets (estimates). "Eaten" values
-/// appear with food logging; until then only real targets are shown.
-class TargetsCard extends StatelessWidget {
+/// HOME-4: calories eaten vs target, protein and macro targets (estimates).
+class TargetsCard extends ConsumerWidget {
   const TargetsCard({required this.plan, super.key});
 
   final SavedPlan plan;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final t = plan.targets;
+    final logs =
+        ref.watch(foodLogsProvider(dateKey(DateTime.now()))).value ?? const [];
+    final eatenKcal = logs.fold<double>(0, (a, l) => a + l.kcal);
+    final eatenProtein = logs.fold<double>(0, (a, l) => a + l.proteinG);
     final m = macroTargets(t);
     final s = context.spacing;
     final n = NumberFormat.decimalPattern();
@@ -257,8 +270,11 @@ class TargetsCard extends StatelessWidget {
           SizedBox(height: s.md),
           Row(
             children: [
-              metric(n.format(t.calories), 'kcal'),
-              metric('${t.proteinG}', 'g protein'),
+              metric(
+                n.format(eatenKcal.round()),
+                'of ${n.format(t.calories)} kcal',
+              ),
+              metric('${eatenProtein.round()}', 'of ${t.proteinG} g protein'),
               metric(_litres(t.waterMl), 'L water'),
             ],
           ),
@@ -376,23 +392,30 @@ class PlanCard extends ConsumerWidget {
 }
 
 /// HOME-6: next meal with its calorie share.
-class NextMealCard extends StatelessWidget {
+class NextMealCard extends ConsumerWidget {
   const NextMealCard({required this.plan, required this.now, super.key});
 
   final SavedPlan plan;
   final DateTime now;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final meals = plan.draft.mealsPerDay;
     final next = nextMeal(now, meals);
-    final at = TimeOfDay(
-      hour: next.slot.hour,
-      minute: next.slot.minute,
-    ).format(context);
-    final kcal = kcalPerMeal(plan.targets.calories, meals);
+    final time = slotTime(next.slot);
+    final at = TimeOfDay(hour: time.hour, minute: time.minute).format(context);
+    final day = next.tomorrow ? now.add(const Duration(days: 1)) : now;
+    final planned = ref
+        .watch(currentMealPlanProvider)
+        .value
+        ?.day(day)
+        .where((m) => m.slot == next.slot)
+        .firstOrNull;
+    final kcal =
+        planned?.row.kcal.round() ?? kcalPerMeal(plan.targets.calories, meals);
     final s = context.spacing;
     return VCard(
+      onTap: () => context.go(Routes.nutrition),
       child: Row(
         children: [
           Icon(LucideIcons.utensils, color: context.colors.primary),
@@ -406,9 +429,14 @@ class NextMealCard extends StatelessWidget {
                   style: context.type.caption,
                 ),
                 Text(
-                  '${next.slot.name} at $at',
+                  planned?.recipe.name ?? '${next.slot.label} at $at',
                   style: context.type.bodyStrong,
                 ),
+                if (planned != null)
+                  Text(
+                    '${next.slot.label} at $at',
+                    style: context.type.caption,
+                  ),
               ],
             ),
           ),

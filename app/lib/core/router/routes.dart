@@ -14,6 +14,8 @@ abstract final class Routes {
   static const assistant = '/assistant';
   static const exerciseLibrary = '/workout/library';
   static const workoutHistory = '/workout/history';
+  static const grocery = '/nutrition/grocery';
+  static String mealDetail(String id) => '/meal/$id';
   static String workoutDay(String id) => '/workout/day/$id';
   static String exerciseDetail(String id) => '/exercise/$id';
   static String workoutSession(String id) => '/session/$id';

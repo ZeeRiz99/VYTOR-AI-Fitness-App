@@ -10,6 +10,7 @@ import 'package:vytor_ai/core/router/routes.dart';
 import 'package:vytor_ai/core/theme/build_theme.dart';
 import 'package:vytor_ai/core/theme/motion.dart';
 import 'package:vytor_ai/core/widgets/v_states.dart';
+import 'package:vytor_ai/features/nutrition/data/nutrition_repository.dart';
 import 'package:vytor_ai/features/nutrition/domain/energy_targets.dart';
 import 'package:vytor_ai/features/onboarding/application/onboarding_controller.dart';
 import 'package:vytor_ai/features/onboarding/domain/onboarding_validation.dart';
@@ -101,6 +102,7 @@ class _GeneratingScreenState extends ConsumerState<GeneratingScreen> {
           );
       // Build (or, after "Edit plan", rebuild) this week's workouts.
       await ref.read(workoutRepositoryProvider).regenerateCurrent();
+      await ref.read(nutritionRepositoryProvider).regenerateCurrent();
       await _complete(
         3,
         '${checks.length} of ${checks.length} checks passed',

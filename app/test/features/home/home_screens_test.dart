@@ -61,7 +61,7 @@ void main() {
     await pumpApp(tester);
     expect(find.byType(HomeScreen), findsOneWidget);
     expect(find.text("Today's targets"), findsOneWidget);
-    expect(find.text('1,650'), findsOneWidget);
+    expect(find.text('of 1,650 kcal'), findsOneWidget);
     await tester.scrollUntilVisible(find.byType(PlanCard), 300);
     // Today's session or a rest day, depending on the weekday.
     expect(

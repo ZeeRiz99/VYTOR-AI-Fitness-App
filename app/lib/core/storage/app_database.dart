@@ -24,6 +24,11 @@ part 'app_database.g.dart';
     WorkoutSessions,
     SetLogs,
     PersonalRecords,
+    NutritionPlans,
+    Meals,
+    FoodLogs,
+    CustomFoods,
+    GroceryChecks,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -35,8 +40,9 @@ class AppDatabase extends _$AppDatabase {
   /// 2. Profile, goals, preferences, limitations, consents (Phase 4).
   /// 3. Water and weight logs (Phase 5).
   /// 4. Workout plans, sessions, set logs, personal records (Phase 6).
+  /// 5. Nutrition plans, meals, food logs, custom foods, grocery (Phase 7).
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -61,6 +67,13 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(workoutSessions);
         await m.createTable(setLogs);
         await m.createTable(personalRecords);
+      }
+      if (from < 5) {
+        await m.createTable(nutritionPlans);
+        await m.createTable(meals);
+        await m.createTable(foodLogs);
+        await m.createTable(customFoods);
+        await m.createTable(groceryChecks);
       }
     },
     beforeOpen: (details) async {

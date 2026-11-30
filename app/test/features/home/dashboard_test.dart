@@ -5,6 +5,7 @@ import 'package:vytor_ai/core/router/routes.dart';
 import 'package:vytor_ai/core/storage/app_database.dart';
 import 'package:vytor_ai/features/home/domain/dashboard.dart';
 import 'package:vytor_ai/features/nutrition/domain/energy_targets.dart';
+import 'package:vytor_ai/features/nutrition/domain/food_models.dart';
 import 'package:vytor_ai/features/profile/data/profile_repository.dart';
 import 'package:vytor_ai/features/settings/data/data_repository.dart';
 import 'package:vytor_ai/features/settings/data/settings_repository.dart';
@@ -40,18 +41,39 @@ void main() {
     expect(m.proteinG * 4 + m.carbsG * 4 + m.fatG * 9, closeTo(1650, 10));
   });
 
+  test('low-carb remainder lowers fat to 25 % first', () {
+    const t = EnergyTargets(
+      bmr: 1300,
+      tdee: 1500,
+      calories: 1200,
+      proteinG: 170,
+      waterMl: 2000,
+      deficitPct: 20,
+      floorKcal: 1200,
+      conservative: false,
+      notes: [],
+    );
+    final m = macroTargets(t);
+    expect(m.fatG, 33); // 25 % of 1200 / 9
+    expect(m.carbsG, greaterThanOrEqualTo(50));
+  });
+
   group('next meal (HOME-6)', () {
     test('picks the next slot, or tomorrow after dinner', () {
-      expect(nextMeal(DateTime(2026, 11, 30, 7), 4).slot.name, 'Breakfast');
+      expect(nextMeal(DateTime(2026, 11, 30, 7), 4).slot, MealSlot.breakfast);
       expect(
-        nextMeal(DateTime(2026, 11, 30, 14), 4).slot.name,
-        'Afternoon snack',
+        nextMeal(DateTime(2026, 11, 30, 10), 4).slot,
+        MealSlot.morningSnack,
       );
-      expect(nextMeal(DateTime(2026, 11, 30, 14), 3).slot.name, 'Dinner');
+      // 4 meals: breakfast, morning snack, lunch, dinner (planner slots).
+      expect(nextMeal(DateTime(2026, 11, 30, 14), 4).slot, MealSlot.dinner);
+      expect(
+        nextMeal(DateTime(2026, 11, 30, 14), 5).slot,
+        MealSlot.eveningSnack,
+      );
       final late = nextMeal(DateTime(2026, 11, 30, 21), 3);
-      expect(late.slot.name, 'Breakfast');
+      expect(late.slot, MealSlot.breakfast);
       expect(late.tomorrow, isTrue);
-      expect(mealSlots(5), hasLength(5));
       expect(kcalPerMeal(1650, 4), 410);
     });
   });

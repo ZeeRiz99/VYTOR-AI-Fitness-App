@@ -31,7 +31,10 @@ class VChip extends StatelessWidget {
       excludeSemantics: true,
       child: SizedBox(
         height: AppSizes.minTap,
+        // widthFactor 1: hug the chip; a plain Center fills the whole line
+        // inside a Wrap.
         child: Center(
+          widthFactor: 1,
           child: AnimatedContainer(
             duration: context.reduceMotion ? Duration.zero : Motion.quick,
             height: 36,

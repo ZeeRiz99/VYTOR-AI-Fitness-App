@@ -39,6 +39,7 @@ void main() {
           envProvider.overrideWithValue(env),
           appDatabaseProvider.overrideWithValue(db),
           initialThemeSettingsProvider.overrideWithValue(initial),
+          ...returningUser,
         ],
         child: const VytorApp(),
       ),

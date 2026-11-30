@@ -8,6 +8,12 @@ import 'package:vytor_ai/core/router/routes.dart';
 import 'package:vytor_ai/core/theme/motion.dart';
 import 'package:vytor_ai/features/home/presentation/screens/home_screen.dart';
 import 'package:vytor_ai/features/home/presentation/screens/upcoming_tab_screen.dart';
+import 'package:vytor_ai/features/onboarding/application/onboarding_status.dart';
+import 'package:vytor_ai/features/onboarding/presentation/screens/generating_screen.dart';
+import 'package:vytor_ai/features/onboarding/presentation/screens/onboarding_step_screen.dart';
+import 'package:vytor_ai/features/onboarding/presentation/screens/plan_summary_screen.dart';
+import 'package:vytor_ai/features/onboarding/presentation/screens/splash_screen.dart';
+import 'package:vytor_ai/features/onboarding/presentation/screens/welcome_screen.dart';
 import 'package:vytor_ai/features/profile/presentation/screens/profile_screen.dart';
 import 'package:vytor_ai/features/settings/presentation/screens/gallery_screen.dart';
 
@@ -44,17 +50,88 @@ CustomTransitionPage<void> sharedAxisPage(GoRouterState state, Widget child) {
   );
 }
 
+/// Plain cross-fade, for screens that replace the whole context.
+CustomTransitionPage<void> fadePage(GoRouterState state, Widget child) {
+  return CustomTransitionPage<void>(
+    key: state.pageKey,
+    child: child,
+    transitionDuration: Motion.entrance,
+    transitionsBuilder: (context, animation, secondary, child) =>
+        MediaQuery.disableAnimationsOf(context)
+        ? child
+        : FadeTransition(opacity: animation, child: child),
+  );
+}
+
 NoTransitionPage<void> _tab(GoRouterState state, Widget child) =>
     NoTransitionPage<void>(key: state.pageKey, child: child);
+
+/// First route on launch. Tests override it to skip the splash.
+@Riverpod(keepAlive: true)
+String initialRoute(Ref ref) => Routes.splash;
+
+/// Onboarding guard: without a completed profile every route except the
+/// splash (and the dev gallery) leads to /welcome; once onboarded, the
+/// onboarding routes lead to Home.
+String? onboardingRedirect({
+  required String location,
+  required bool onboarded,
+}) {
+  if (location == Routes.splash || location == Routes.gallery) return null;
+  final inOnboarding = Routes.isOnboarding(location);
+  if (!onboarded && !inOnboarding) return Routes.welcome;
+  if (onboarded && inOnboarding) return Routes.home;
+  return null;
+}
 
 @Riverpod(keepAlive: true)
 GoRouter appRouter(Ref ref) {
   final isDev = ref.watch(envProvider).isDev;
+  // Listen instead of watch: the router must not be rebuilt, only refreshed.
+  final onboarded = ValueNotifier<bool>(ref.read(onboardingStatusProvider));
+  ref
+    ..listen(onboardingStatusProvider, (_, next) => onboarded.value = next)
+    ..onDispose(onboarded.dispose);
+
   return GoRouter(
     navigatorKey: rootNavigatorKey,
-    initialLocation: Routes.home,
-    // Onboarding redirect guard (no profile → /welcome) arrives in Phase 4.
+    initialLocation: ref.read(initialRouteProvider),
+    refreshListenable: onboarded,
+    redirect: (context, state) => onboardingRedirect(
+      location: state.matchedLocation,
+      onboarded: onboarded.value,
+    ),
     routes: [
+      GoRoute(
+        path: Routes.splash,
+        pageBuilder: (c, s) =>
+            NoTransitionPage<void>(key: s.pageKey, child: const SplashScreen()),
+      ),
+      GoRoute(
+        path: Routes.welcome,
+        pageBuilder: (c, s) => fadePage(s, const WelcomeScreen()),
+      ),
+      GoRoute(
+        path: Routes.generating,
+        pageBuilder: (c, s) => fadePage(s, const GeneratingScreen()),
+      ),
+      GoRoute(
+        path: Routes.summary,
+        pageBuilder: (c, s) => fadePage(s, const PlanSummaryScreen()),
+      ),
+      GoRoute(
+        path: '${Routes.onboarding}/:step',
+        redirect: (c, s) {
+          final step = int.tryParse(s.pathParameters['step'] ?? '');
+          final valid =
+              step != null && step >= 1 && step <= Routes.onboardingSteps;
+          return valid ? null : Routes.onboardingStep(1);
+        },
+        pageBuilder: (c, s) => sharedAxisPage(
+          s,
+          OnboardingStepScreen(step: int.parse(s.pathParameters['step']!)),
+        ),
+      ),
       StatefulShellRoute(
         builder: (context, state, shell) => shell,
         navigatorContainerBuilder: (context, shell, children) =>

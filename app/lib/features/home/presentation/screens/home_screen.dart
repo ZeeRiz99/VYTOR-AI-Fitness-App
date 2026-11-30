@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:vytor_ai/core/constants/app_images.dart';
@@ -17,6 +18,7 @@ import 'package:vytor_ai/core/widgets/v_screen.dart';
 import 'package:vytor_ai/core/widgets/v_split_toggle.dart';
 import 'package:vytor_ai/core/widgets/v_states.dart';
 import 'package:vytor_ai/core/widgets/v_theme_toggle.dart';
+import 'package:vytor_ai/features/profile/data/profile_repository.dart';
 
 /// Home header + hero. The dashboard (rings, macros, water…) is built in
 /// Phase 5 from real user data; until then this screen shows no stats.
@@ -105,15 +107,7 @@ class HomeScreen extends ConsumerWidget {
           ),
         ).entrance(context, 1),
         SizedBox(height: s.lg),
-        const VCard(
-          child: VEmptyState(
-            icon: LucideIcons.clipboardList,
-            title: 'Your plan starts with onboarding',
-            message:
-                'Your daily ring, workout, calories and water appear here '
-                'once your personal plan is set up.',
-          ),
-        ).entrance(context, 2),
+        const _TargetsCard().entrance(context, 2),
         if (isDev) ...[
           SizedBox(height: s.lg),
           VButton.secondary(
@@ -123,6 +117,97 @@ class HomeScreen extends ConsumerWidget {
           ).entrance(context, 3),
         ],
       ],
+    );
+  }
+}
+
+/// Today's estimated targets from the saved profile. The full dashboard
+/// (rings, logging, today's workout) is built in Phase 5.
+class _TargetsCard extends ConsumerWidget {
+  const _TargetsCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final targets = ref.watch(currentTargetsProvider);
+    final s = context.spacing;
+    final c = context.colors;
+
+    return switch (targets) {
+      AsyncData(value: final t?) => VCard(
+        gradient: true,
+        semanticLabel:
+            "Today's targets, estimates: ${t.calories} kilocalories, "
+            '${t.proteinG} grams of protein, '
+            '${(t.waterMl / 1000).toStringAsFixed(1)} litres of water',
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text("Today's targets", style: context.type.title),
+                ),
+                Text('Estimates', style: context.type.caption),
+              ],
+            ),
+            SizedBox(height: s.md),
+            Row(
+              children: [
+                _HomeMetric(
+                  value: NumberFormat.decimalPattern().format(t.calories),
+                  unit: 'kcal',
+                ),
+                _HomeMetric(value: '${t.proteinG}', unit: 'g protein'),
+                _HomeMetric(
+                  value: (t.waterMl / 1000).toStringAsFixed(1),
+                  unit: 'L water',
+                ),
+              ],
+            ),
+            if (t.conservative) ...[
+              SizedBox(height: s.sm),
+              Text(
+                'Maintenance plan. Check it with your doctor or dietitian.',
+                style: context.type.caption.copyWith(color: c.text),
+              ),
+            ],
+          ],
+        ),
+      ),
+      AsyncLoading() => const VSkeleton(height: 132),
+      _ => const VCard(
+        child: VEmptyState(
+          icon: LucideIcons.clipboardList,
+          title: 'Your plan starts with onboarding',
+          message:
+              'Your daily targets appear here once your personal plan is '
+              'set up.',
+        ),
+      ),
+    };
+  }
+}
+
+class _HomeMetric extends StatelessWidget {
+  const _HomeMetric({required this.value, required this.unit});
+
+  final String value;
+  final String unit;
+
+  @override
+  Widget build(BuildContext context) {
+    return Expanded(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Text(value, style: context.type.metric),
+          ),
+          Text(unit, style: context.type.caption),
+        ],
+      ),
     );
   }
 }

@@ -12,6 +12,8 @@ import 'package:vytor_ai/core/storage/app_database.dart';
 import 'package:vytor_ai/core/storage/database_provider.dart';
 import 'package:vytor_ai/core/theme/theme_controller.dart';
 import 'package:vytor_ai/core/theme/theme_settings.dart';
+import 'package:vytor_ai/features/onboarding/application/onboarding_status.dart';
+import 'package:vytor_ai/features/profile/data/profile_repository.dart';
 import 'package:vytor_ai/features/settings/data/settings_repository.dart';
 
 /// Shared start-up for every flavor.
@@ -25,8 +27,11 @@ Future<void> bootstrap(Env env) async {
   final db = AppDatabase();
   // Read the theme before the first frame so it never flashes the wrong one.
   var settings = ThemeSettings.defaults;
+  var onboarded = false;
   try {
     settings = await SettingsRepository(db).loadThemeSettings();
+    // Same idea for the router guard: no flash of Welcome for returning users.
+    onboarded = await ProfileRepository(db).isOnboarded();
   } on Exception catch (e, s) {
     developer.log(
       'Settings load failed',
@@ -42,6 +47,7 @@ Future<void> bootstrap(Env env) async {
         envProvider.overrideWithValue(env),
         appDatabaseProvider.overrideWithValue(db),
         initialThemeSettingsProvider.overrideWithValue(settings),
+        initialOnboardedProvider.overrideWithValue(onboarded),
       ],
       child: const VytorApp(),
     ),

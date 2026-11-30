@@ -1,7 +1,7 @@
 ﻿// Renders real-app screenshots of key screens in all 4 themes.
 //
 // Off by default (normal `flutter test` and CI skip it). To generate:
-//   $env:VYTOR_SCREENSHOTS = '1'; flutter test test/screenshots
+//   $env:VYTOR_SCREENSHOTS = '1'; flutter test --concurrency=1 test/screenshots
 // Output: ../docs/screenshots/<phase>/<theme>-<screen>.png (1170 Ã— 2532).
 @Tags(['screenshots'])
 library;
@@ -26,10 +26,14 @@ import 'package:vytor_ai/core/storage/database_provider.dart';
 import 'package:vytor_ai/core/theme/theme_controller.dart';
 import 'package:vytor_ai/core/theme/theme_settings.dart';
 import 'package:vytor_ai/features/home/presentation/screens/home_screen.dart';
+import 'package:vytor_ai/features/profile/data/profile_repository.dart';
+import 'package:vytor_ai/features/profile/domain/profile_options.dart';
+import 'package:vytor_ai/features/settings/data/settings_repository.dart';
 
+import '../helpers/onboarding_fixtures.dart';
 import '../helpers/pump_themed.dart';
 
-const _phase = String.fromEnvironment('SHOT_PHASE', defaultValue: 'phase3');
+const _phase = String.fromEnvironment('SHOT_PHASE', defaultValue: 'phase4');
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -72,12 +76,33 @@ void main() {
       addTearDown(tester.view.reset);
       final db = AppDatabase(NativeDatabase.memory());
       addTearDown(db.close);
+      // A returning user with a saved plan, so Home shows real targets.
+      await tester.runAsync(() async {
+        await SettingsRepository(db).loadThemeSettings();
+        await ProfileRepository(db).saveOnboarding(
+          combo.$1 == SplitMode.men
+              ? j1.copyWith(
+                  primaryGoal: Goal.muscleBuilding,
+                  secondaryGoal: Goal.strength,
+                  bmrFormula: BmrFormula.male,
+                  age: 31,
+                  heightCm: 180,
+                  weightKg: 78,
+                  targetWeightKg: 82,
+                  activity: ActivityLevel.moderate,
+                  experience: Experience.intermediate,
+                )
+              : j1,
+          deficitPct: 15,
+        );
+      });
 
       await tester.pumpWidget(
         RepaintBoundary(
           key: shotKey,
           child: ProviderScope(
             overrides: [
+              ...returningUser,
               envProvider.overrideWithValue(Env.dev()),
               appDatabaseProvider.overrideWithValue(db),
               initialThemeSettingsProvider.overrideWithValue(

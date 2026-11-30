@@ -3,8 +3,11 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:vytor_ai/core/router/app_router.dart';
+import 'package:vytor_ai/core/router/routes.dart';
 import 'package:vytor_ai/core/theme/build_theme.dart';
 import 'package:vytor_ai/core/theme/theme_settings.dart';
+import 'package:vytor_ai/features/onboarding/application/onboarding_status.dart';
 
 /// The 4 theme combinations, for `for (final combo in allThemes)` loops.
 const List<(SplitMode, Brightness)> allThemes = [
@@ -49,3 +52,10 @@ Future<void> pumpThemed(
   );
   await settleFonts(tester);
 }
+
+/// Overrides for tests that start the full app as a returning user:
+/// onboarding done, splash skipped, so it opens straight on Home.
+final List<Override> returningUser = [
+  initialRouteProvider.overrideWithValue(Routes.home),
+  initialOnboardedProvider.overrideWithValue(true),
+];

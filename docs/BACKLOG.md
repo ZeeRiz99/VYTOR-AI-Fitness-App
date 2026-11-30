@@ -12,11 +12,18 @@ the last build phase (Phase 12), per the owner's working rule.
 | 4 | P2 | Exercise demo media: no ready-made open library matches the design | Phase 6: vector illustrations / openly licensed images, credited in `docs/CREDITS.md` |
 | 5 | P2 | AI assistant is online-only | MVP shows an honest "arrives with online mode" screen; deterministic swaps work offline |
 | 6 | P2 | iOS cannot be built on Windows | Phase 12: written instructions for a Mac/CI build |
-| 8 | P3 | Native Android launch screen is the default (white/black) before Flutter draws | Phase 12: branded native splash in both brightness modes (or Phase 4 with the animated splash) |
+| 8 | P3 | Native Android launch screen is the default (white/black) before Flutter draws. Phase 4 added the animated Flutter splash, but the brief moment before Flutter starts is still the default | Phase 12: branded native splash in both brightness modes (needs `flutter_native_splash`, not in the approved package list → ask the owner first) |
 | 9 | P3 | Debug APK is 169 MB (all CPU types + debug runtime) | Normal for debug; release build per-ABI/AAB in Phase 12 should be far smaller (target < 40 MB) |
 | 10 | P3 | First Android build takes ~20 min (Gradle installed NDK + CMake for SQLite) | One-time; later builds use the cache |
 | 11 | P3 | CI workflow written but not run yet (no GitHub remote) | Runs once the repo is pushed to GitHub (owner decides when) |
 | 12 | P3 | Owner wants an easy way to try the app without USB | Options agreed for later: slim release APK shared via Drive/WhatsApp (real device), and a web preview link for portfolio/client demos (around Phase 5–7) |
+
+| 13 | P4 | "Foods to avoid" (ONB-7) has no picker yet: `avoid_food_ids` needs the food catalogue | Phase 7: food search picker in onboarding and settings |
+| 14 | P4 | Onboarding answers live in memory until the last step; if Android kills the app mid-onboarding, the user starts again at Welcome | Phase 5: persist the draft to Drift (or accept: the flow takes ~3 min) |
+| 15 | P4 | No display name or preferred training days asked (DB columns exist) | Phase 5: profile edit screen (HOME-1 greeting with name) |
+| 16 | P4 | Re-running onboarding / editing the profile isn't reachable from the UI yet (the repository already replaces old answers safely) | Phase 5: profile + settings screens |
+| 17 | P4 | Screenshot tests hang if both files run in parallel | Always run them with `--concurrency=1` (documented in both test files) |
+| 18 | P4 | Free CC0 hero photos are only 960 px wide, slightly soft in the Home photo box on 3× phones | Owner may supply higher-res Pexels/Unsplash photos (≥ 1200 × 1350); swap takes minutes |
 
 ## Post-MVP (section 13 of the brief)
 Health Connect / Apple Health, wearables, push notifications, barcode scanning, food photo

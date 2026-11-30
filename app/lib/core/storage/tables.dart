@@ -3,8 +3,22 @@
 // at runtime.
 // ignore_for_file: recursive_getters
 
+import 'dart:convert';
+
 import 'package:drift/drift.dart';
 import 'package:vytor_ai/core/theme/theme_settings.dart';
+
+/// Stores a `TEXT[]` column (docs/DATABASE.md) as a JSON array in SQLite.
+class StringListConverter extends TypeConverter<List<String>, String> {
+  const StringListConverter();
+
+  @override
+  List<String> fromSql(String fromDb) =>
+      (jsonDecode(fromDb) as List<dynamic>).cast<String>();
+
+  @override
+  String toSql(List<String> value) => jsonEncode(value);
+}
 
 /// Sync bookkeeping shared by every user-owned table (docs/ARCHITECTURE.md
 /// §1.3): soft delete + dirty flag for last-write-wins sync in Phase 8.
@@ -30,6 +44,167 @@ class UserSettings extends Table with SyncColumns {
       .withDefault(const Constant('cm'))
       .check(lengthUnit.isIn(const ['cm', 'ft_in']))();
   TextColumn get locale => text().withDefault(const Constant('en'))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// `user_profiles` (docs/DATABASE.md §1). The single local user.
+@DataClassName('UserProfileRow')
+class UserProfiles extends Table with SyncColumns {
+  TextColumn get id => text()();
+  TextColumn get displayName =>
+      text().nullable().check(displayName.length.isSmallerOrEqualValue(40))();
+
+  /// Age is derived; the exact birth date is never stored.
+  IntColumn get birthYear =>
+      integer().check(birthYear.isBetweenValues(1900, 2100))();
+  RealColumn get heightCm => real().check(heightCm.isBetweenValues(100, 250))();
+  RealColumn get weightKg => real().check(weightKg.isBetweenValues(30, 300))();
+  RealColumn get targetWeightKg =>
+      real().nullable().check(targetWeightKg.isBetweenValues(30, 300))();
+  TextColumn get activityLevel => text().check(
+    activityLevel.isIn(const [
+      'sedentary',
+      'light',
+      'moderate',
+      'very',
+      'extra',
+    ]),
+  )();
+  TextColumn get experienceLevel => text().check(
+    experienceLevel.isIn(const ['beginner', 'intermediate', 'advanced']),
+  )();
+  TextColumn get bmrFormula =>
+      text().check(bmrFormula.isIn(const ['male', 'female']))();
+
+  /// Safety screen result only, never the answers.
+  BoolColumn get conservativeMode =>
+      boolean().withDefault(const Constant(false))();
+  DateTimeColumn get onboardingCompletedAt => dateTime().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// `fitness_goals`: one active primary and at most one active secondary.
+@DataClassName('FitnessGoalRow')
+class FitnessGoals extends Table with SyncColumns {
+  TextColumn get id => text()();
+  TextColumn get goal => text().check(
+    goal.isIn(const [
+      'weight_loss',
+      'fat_loss',
+      'muscle_building',
+      'strength',
+      'general_fitness',
+      'endurance',
+      'flexibility',
+      'healthy_lifestyle',
+    ]),
+  )();
+  TextColumn get priority =>
+      text().check(priority.isIn(const ['primary', 'secondary']))();
+  IntColumn get deficitPct =>
+      integer().nullable().check(deficitPct.isBetweenValues(0, 20))();
+  BoolColumn get active => boolean().withDefault(const Constant(true))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('FitnessPreferencesRow')
+class FitnessPreferences extends Table with SyncColumns {
+  TextColumn get id => text()();
+  TextColumn get environment => text().check(
+    environment.isIn(const [
+      'gym',
+      'home',
+      'bodyweight',
+      'dumbbells',
+      'bands',
+      'mixed',
+    ]),
+  )();
+  TextColumn get equipment => text().map(const StringListConverter())();
+  IntColumn get daysPerWeek =>
+      integer().check(daysPerWeek.isBetweenValues(2, 6))();
+  IntColumn get sessionMinutes =>
+      integer().check(sessionMinutes.isIn(const [20, 30, 45, 60]))();
+  TextColumn get preferredDays =>
+      text().map(const StringListConverter()).nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('DietaryPreferencesRow')
+class DietaryPreferences extends Table with SyncColumns {
+  TextColumn get id => text()();
+  TextColumn get dietType => text().check(
+    dietType.isIn(const [
+      'balanced',
+      'vegetarian',
+      'vegan',
+      'high_protein',
+      'mediterranean',
+    ]),
+  )();
+  TextColumn get allergies => text().map(const StringListConverter())();
+  TextColumn get intolerances => text().map(const StringListConverter())();
+  TextColumn get avoidFoodIds => text().map(const StringListConverter())();
+  IntColumn get mealsPerDay =>
+      integer().check(mealsPerDay.isBetweenValues(3, 5))();
+  TextColumn get budget =>
+      text().check(budget.isIn(const ['low', 'medium', 'high']))();
+  IntColumn get maxCookMinutes =>
+      integer().check(maxCookMinutes.isIn(const [10, 20, 30, 45, 60]))();
+  TextColumn get cuisines => text().map(const StringListConverter())();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// No free-text medical notes are stored (privacy by design).
+@DataClassName('PhysicalLimitationRow')
+class PhysicalLimitations extends Table with SyncColumns {
+  TextColumn get id => text()();
+  TextColumn get area => text().check(
+    area.isIn(const [
+      'knee',
+      'lower_back',
+      'shoulder',
+      'wrist',
+      'hip',
+      'neck',
+      'ankle',
+      'elbow',
+    ]),
+  )();
+  TextColumn get severity => text()
+      .withDefault(const Constant('avoid'))
+      .check(severity.isIn(const ['mild', 'avoid']))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('ConsentRow')
+class Consents extends Table with SyncColumns {
+  TextColumn get id => text()();
+  TextColumn get type => text().check(
+    type.isIn(const [
+      'terms',
+      'progress_photos',
+      'cycle_insights',
+      'health_connect',
+      'ai_profile_use',
+      'cloud_photo_upload',
+    ]),
+  )();
+  TextColumn get version => text()();
+  DateTimeColumn get grantedAt => dateTime()();
+  DateTimeColumn get revokedAt => dateTime().nullable()();
 
   @override
   Set<Column> get primaryKey => {id};

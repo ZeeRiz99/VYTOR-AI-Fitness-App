@@ -83,8 +83,12 @@ class ThemeRevealHostState extends State<ThemeRevealHost>
     } on TickerCanceled {
       // Widget disposed mid-animation; cleanup below still runs.
     }
-    if (mounted) setState(() => _snapshot = null);
-    image.dispose();
+    // If the host was disposed mid-animation, dispose() already released
+    // the snapshot; releasing it again would be a double dispose.
+    if (mounted) {
+      setState(() => _snapshot = null);
+      image.dispose();
+    }
   }
 
   @override

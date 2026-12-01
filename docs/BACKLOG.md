@@ -36,6 +36,10 @@ the last build phase (Phase 12), per the owner's working rule.
 | 32 | P8 | Server-side plan generation, grocery, progress summary and photo routes from API.md aren't built; the device generates plans and syncs them | Build where the AI needs them (Phase 9) or with analytics (Phase 10) |
 | 33 | P8 | Signing into a different account on the same phone merges that account with the local data | Ask "keep or replace local data" on account switch (Phase 11) |
 | 34 | P8 | Docker Compose stack not run locally (RAM); the same API + Postgres 16 is verified with portable Postgres and in CI | Run `docker compose up` once at deploy time |
+| 35 | P9 | AI `meal-substitutions`, `weekly-summary` and `schedule-adjust` routes not built; the app UI uses chat only (meal ideas, alternatives and explain exist as API routes) | Wire into meal/exercise screens in Phase 10, or after the owner tries chat |
+| 36 | P9 | Real Gemini not yet called: no API key on this machine. Demo provider answers are labelled "Demo AI" | Owner adds `GEMINI_API_KEY` to `backend/.env`; run one live chat and the e2e test |
+| 37 | P9 | Chat history is per app session on the phone (server keeps every thread); no thread list screen yet | Add a history sheet using `GET /ai/conversations` |
+| 38 | P9 | Text safety filters are keyword based (banned advice, daily kcal below floor, symptom words) | Review wording against real Gemini output; add cases as found |
 
 ## Post-MVP (section 13 of the brief)
 Health Connect / Apple Health, wearables, push notifications, barcode scanning, food photo

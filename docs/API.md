@@ -115,6 +115,17 @@ When the AI is unavailable or its output fails validation after a retry, the rou
 `503 ai_unavailable` with a friendly `message`, and the app shows the deterministic alternative
 (e.g. engine-picked swaps).
 
+> **As built (Phase 9):** `/ai/chat`, `GET /ai/conversations`, `GET`/`DELETE /ai/conversations/{id}`,
+> `/ai/meal-ideas` (`{slot}`), `/ai/exercise-alternatives` (`{exercise_id, reason}`) and
+> `/ai/exercise-explain`. Each response carries `provider`, `demo`, `fallback`, `estimate: true`
+> and `removed` (what validation dropped). Instead of a 503 on model failure, routes return
+> `200` with `fallback: true` and the deterministic answer (library recipes scaled to the slot,
+> engine-style swaps, the exercise's own instructions, or a fixed chat message), so the app
+> never shows an empty screen. `503 ai_unavailable` is used only in prod when no Gemini key is
+> set. Calls: one retry after a provider error or timeout (30 s), one corrective retry after
+> invalid JSON, then fallback. `meal-substitutions`, `weekly-summary` and `schedule-adjust` are
+> in the backlog (#35).
+
 ## Sync (`sync`), Phase 8
 | Method | Path | Description |
 |---|---|---|

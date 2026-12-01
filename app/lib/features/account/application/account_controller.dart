@@ -84,6 +84,9 @@ class AccountController extends _$AccountController {
     }
   }
 
+  /// An API client for other features (the coach).
+  Future<ApiClient> apiClient() => _client();
+
   Future<ApiClient> _client() async {
     final override = await _store.serverUrl();
     final base = (override?.isNotEmpty ?? false)

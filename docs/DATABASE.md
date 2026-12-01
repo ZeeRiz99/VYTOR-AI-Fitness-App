@@ -311,6 +311,8 @@ Nutrition, allergens and diet flags are **derived** from `recipe_items` (compute
 | `users` | id, email (unique, lower-case), argon2id `password_hash`, status (`active` / `pending_deletion`), `sync_seq` (per-user change counter) |
 | `refresh_tokens` | SHA-256 of each refresh token, `family_id` for rotation and reuse detection, expiry, revocation |
 | `password_resets` | SHA-256 of reset tokens, 30-min expiry, single use |
+| `ai_conversations` | (Phase 9) coach threads: user, title (first message, 80 chars), timestamps. Deleted with the account; included in the export |
+| `ai_messages` | (Phase 9) role, text, `meta` (provider, demo/fallback flags, count of removed items). The prompt and profile context are never stored |
 | `sync_records` | One row per synced device row: `(user_id, table_name, record_id)` unique, `data` JSONB (validated by the table's schema in `app/sync_schemas.py`), client `updated_at` for last-write-wins, `deleted` tombstone flag, `seq` for pull cursors |
 
 The device tables (sections 1–5, marked **D**) are therefore mirrored on the server as validated

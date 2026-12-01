@@ -15,7 +15,7 @@ from app.config import get_settings
 from app.db import get_engine
 from app.errors import ApiError, install_error_handlers
 from app.logging_setup import setup_logging
-from app.routers import account, auth, content, sync
+from app.routers import account, ai, auth, content, sync
 from app.services import account_service
 
 log = logging.getLogger("api")
@@ -89,6 +89,7 @@ def create_app() -> FastAPI:
     v1.include_router(account.profiles)
     v1.include_router(sync.router)
     v1.include_router(content.router)
+    v1.include_router(ai.router)
     app.include_router(v1)
     return app
 

@@ -106,12 +106,15 @@ Each phase ends with a session report and the owner's go-ahead before the next p
 - [x] Screenshots: `docs/screenshots/phase8/` (8)
 
 ## Phase 9: Gemini AI
-- [ ] Provider interface + Gemini provider (model configurable)
-- [ ] System guardrails + task prompts; Pydantic output schemas
-- [ ] Validation pipeline (allergens, floors, limitations; nutrition recomputed by code)
-- [ ] Timeouts, retries, per-user rate limit, fallback
-- [ ] Assistant chat UI + suggested prompts + "AI-generated: estimates" badge
-- [ ] Tests: invalid JSON, allergen violation, timeout, rate limit, offline
+- [x] Provider interface + Gemini provider (REST, key in a header, model configurable) + labelled demo provider for dev/test
+- [x] System guardrails + task prompts; Pydantic output schemas; context = approved profile fields only (no name, email, safety answers)
+- [x] Validation pipeline: allergens, intolerances, diet, avoided foods, limitations, equipment, known ids only, banned advice (detox, crash diets, fat burners...), daily calories below the floor, pain/symptom referral; nutrition recomputed from the food DB
+- [x] Timeout (30 s), one transient retry, one corrective retry, 30/hour per-user limit, deterministic fallbacks; `ai_profile_use` consent required
+- [x] Routes: chat + conversations (list/read/delete), meal ideas, exercise alternatives, exercise explain; migration 2 (`ai_conversations`, `ai_messages`), in export and account purge
+- [x] Coach chat UI: sign-in and consent steps, starter questions, follow-up chips, "AI-generated · estimates" / "Demo AI" / "Built-in answer" badges, offline and rate-limit messages, syncs and retries when consent isn't on the server yet
+- [x] Tests: invalid JSON, allergen violation, unknown ids, timeout, rate limit, consent, unsafe output, floor, referral, fallbacks, prod without key (18 backend); 9 app widget tests; live e2e (app client → real API)
+- [ ] Real Gemini answers verified (needs the owner's API key; the provider is built and unit-shaped but not yet called live)
+- [x] Screenshots: `docs/screenshots/phase9/` (12 images)
 
 ## Phase 10: Progress analytics, notifications, integrations
 - [ ] Charts: weight, measurements, frequency, strength per exercise, training time, adherence

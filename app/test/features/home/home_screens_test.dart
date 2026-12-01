@@ -87,11 +87,13 @@ void main() {
     expect(saved, 250);
   });
 
-  testWidgets('assistant button opens the honest placeholder', (tester) async {
+  testWidgets('assistant button opens the coach (sign-in first)', (
+    tester,
+  ) async {
     await pumpApp(tester);
     await tester.tap(find.byTooltip('AI assistant'));
     await tester.pumpAndSettle();
-    expect(find.text('Arrives with online mode'), findsOneWidget);
+    expect(find.text('Sign in to use the coach'), findsOneWidget);
   });
 
   group('no overflow at 360 dp with 1.3× text', () {

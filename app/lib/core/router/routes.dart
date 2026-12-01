@@ -21,6 +21,7 @@ abstract final class Routes {
   static String workoutSession(String id) => '/session/$id';
   static String workoutSummary(String id) => '/session/$id/summary';
   static const consents = '/profile/consents';
+  static const account = '/profile/account';
   static const about = '/profile/about';
   static const credits = '/profile/credits';
   static const disclaimer = '/profile/disclaimer';

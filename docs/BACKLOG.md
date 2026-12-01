@@ -14,7 +14,7 @@ the last build phase (Phase 12), per the owner's working rule.
 | 8 | P3 | Native Android launch screen is the default (white/black) before Flutter draws. Phase 4 added the animated Flutter splash, but the brief moment before Flutter starts is still the default | Phase 12: branded native splash in both brightness modes (needs `flutter_native_splash`, not in the approved package list → ask the owner first) |
 | 9 | P3 | Debug APK is 169 MB (all CPU types + debug runtime) | Normal for debug; release build per-ABI/AAB in Phase 12 should be far smaller (target < 40 MB) |
 | 10 | P3 | First Android build takes ~20 min (Gradle installed NDK + CMake for SQLite) | One-time; later builds use the cache |
-| 11 | P3 | CI workflow written but not run yet (no GitHub remote) | Runs once the repo is pushed to GitHub (owner decides when) |
+| 11 | P3 | CI workflow written but not run yet (no GitHub remote); Phase 8 added a backend job with Postgres | Runs once the repo is pushed to GitHub (owner decides when) |
 | 12 | P3 | Owner wants an easy way to try the app without USB | Options agreed for later: slim release APK shared via Drive/WhatsApp (real device), and a web preview link for portfolio/client demos (around Phase 5–7) |
 
 | 13 | P4 | "Foods to avoid" (ONB-7) picker not built yet; the engine already honours `avoid_food_ids` | Phase 11: food search picker in onboarding and settings |
@@ -22,7 +22,6 @@ the last build phase (Phase 12), per the owner's working rule.
 | 15 | P4 | Preferred training days aren't asked up front (the weekly plan can be rearranged by drag since Phase 6) | Optional: ask in onboarding later |
 | 17 | P4 | Screenshot tests hang if both files run in parallel | Always run them with `--concurrency=1` (documented in both test files) |
 | 18 | P4 | Free CC0 hero photos are only 960 px wide, slightly soft in the Home photo box on 3× phones | Owner may supply higher-res Pexels/Unsplash photos (≥ 1200 × 1350); swap takes minutes |
-| 20 | P5 | Export is local JSON only; delete is a local wipe | Phase 8: server export and account deletion |
 | 21 | P5 | Consents are recorded but nothing uses them yet | Enforced when the features arrive (photos, Health Connect, AI) |
 | 22 | P5 | Widget tests that open a Drift database must close it with `closeDb(tester, db)` (plain `db.close()` hangs under the fake clock once live queries exist) | Helper in `test/helpers/pump_themed.dart`; keep using it |
 | 23 | P6 | Bodyweight overload adds +2 reps (capped at 30); switching to a harder progression variant after 20 reps isn't automatic yet | Phase 11 (polish): use the "harder" alternative as the next variant |
@@ -32,6 +31,11 @@ the last build phase (Phase 12), per the owner's working rule.
 | 27 | P7 | The week's meal plan keeps the targets it was built with; a new weigh-in updates targets from the next week (Edit plan rebuilds immediately) | Option to rebuild the rest of the week after a big target change |
 | 28 | P7 | Custom foods are diary-only and never auto-planned (so user-entered allergen data never affects safety filters) | By design; revisit if users ask to plan with them |
 | 29 | P7 | Some days land just outside ±5 % kcal because whole units (rotis, eggs) round; tests require ≥ 90 % of days within 5 % | Finer portion steps or a balancing side item |
+| 30 | P8 | Password-reset emails aren't sent yet (tokens are created and work; no mail provider) | Pick a provider at deploy time (Phase 12) |
+| 31 | P8 | Rate limiter is in-memory (one API process) | Redis when running more than one instance |
+| 32 | P8 | Server-side plan generation, grocery, progress summary and photo routes from API.md aren't built; the device generates plans and syncs them | Build where the AI needs them (Phase 9) or with analytics (Phase 10) |
+| 33 | P8 | Signing into a different account on the same phone merges that account with the local data | Ask "keep or replace local data" on account switch (Phase 11) |
+| 34 | P8 | Docker Compose stack not run locally (RAM); the same API + Postgres 16 is verified with portable Postgres and in CI | Run `docker compose up` once at deploy time |
 
 ## Post-MVP (section 13 of the brief)
 Health Connect / Apple Health, wearables, push notifications, barcode scanning, food photo
@@ -40,6 +44,7 @@ recognition, exercise videos, opt-in cycle-aware insights, home-screen widgets, 
 ## Closed
 | # | Limit | Resolution |
 |---|---|---|
+| 20 | Server export and delete | Phase 8: `GET /v1/users/me/export`, `DELETE /v1/users/me` (24 h purge) |
 | 3 | Food values from USDA FDC with source ids | Phase 7: 165 foods generated from SR Legacy with FDC ids; energy sanity test in CI |
 | 19 | Daily ring without meals | Phase 7: calories eaten count in `dailyProgress` |
 | 16 | Editing the profile not reachable from the UI | Phase 5: Profile → Edit goals and plan |

@@ -1,0 +1,1141 @@
+{
+ "content_version": 1,
+ "items": [
+  {
+   "id": "full_body_strength",
+   "name": "Full-Body Strength",
+   "description": "Three full-body sessions that train every muscle with big compound lifts. The best start for most people.",
+   "goals": [
+    "strength",
+    "muscle_building",
+    "general_fitness",
+    "weight_loss",
+    "fat_loss",
+    "healthy_lifestyle"
+   ],
+   "min_days": 2,
+   "max_days": 4,
+   "experience_min": "beginner",
+   "experience_max": "advanced",
+   "featured_for": [],
+   "day_types": [
+    {
+     "key": "full_a",
+     "focus": "Full body A",
+     "heavy": [
+      "quads",
+      "chest"
+     ],
+     "slots": [
+      {
+       "id": "a_squat",
+       "pattern": "squat",
+       "muscles": [],
+       "priority": 1
+      },
+      {
+       "id": "a_push",
+       "pattern": "horizontalPush",
+       "muscles": [],
+       "priority": 1
+      },
+      {
+       "id": "a_pull",
+       "pattern": "horizontalPull",
+       "muscles": [],
+       "priority": 2
+      },
+      {
+       "id": "a_hinge",
+       "pattern": "hinge",
+       "muscles": [
+        "glutes"
+       ],
+       "priority": 3
+      },
+      {
+       "id": "a_core",
+       "pattern": "core",
+       "muscles": [],
+       "priority": 3
+      },
+      {
+       "id": "a_arms",
+       "pattern": "isolation",
+       "muscles": [
+        "biceps"
+       ],
+       "priority": 4
+      }
+     ]
+    },
+    {
+     "key": "full_b",
+     "focus": "Full body B",
+     "heavy": [
+      "hamstrings",
+      "back"
+     ],
+     "slots": [
+      {
+       "id": "b_hinge",
+       "pattern": "hinge",
+       "muscles": [
+        "hamstrings"
+       ],
+       "priority": 1
+      },
+      {
+       "id": "b_vpull",
+       "pattern": "verticalPull",
+       "muscles": [],
+       "priority": 1
+      },
+      {
+       "id": "b_vpush",
+       "pattern": "verticalPush",
+       "muscles": [],
+       "priority": 2
+      },
+      {
+       "id": "b_lunge",
+       "pattern": "lunge",
+       "muscles": [],
+       "priority": 3
+      },
+      {
+       "id": "b_core",
+       "pattern": "core",
+       "muscles": [],
+       "priority": 3
+      },
+      {
+       "id": "b_arms",
+       "pattern": "isolation",
+       "muscles": [
+        "triceps"
+       ],
+       "priority": 4
+      }
+     ]
+    },
+    {
+     "key": "full_c",
+     "focus": "Full body C",
+     "heavy": [
+      "glutes",
+      "lats"
+     ],
+     "slots": [
+      {
+       "id": "c_lunge",
+       "pattern": "lunge",
+       "muscles": [],
+       "priority": 1
+      },
+      {
+       "id": "c_row",
+       "pattern": "horizontalPull",
+       "muscles": [],
+       "priority": 1
+      },
+      {
+       "id": "c_push",
+       "pattern": "horizontalPush",
+       "muscles": [],
+       "priority": 2
+      },
+      {
+       "id": "c_bridge",
+       "pattern": "hinge",
+       "muscles": [
+        "glutes"
+       ],
+       "priority": 3
+      },
+      {
+       "id": "c_carry",
+       "pattern": "carry",
+       "muscles": [],
+       "priority": 3
+      },
+      {
+       "id": "c_delts",
+       "pattern": "isolation",
+       "muscles": [
+        "shoulders",
+        "rearDelts"
+       ],
+       "priority": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "upper_lower",
+   "name": "Upper / Lower",
+   "description": "Alternates upper- and lower-body days, so each muscle gets two quality sessions a week with recovery in between.",
+   "goals": [
+    "muscle_building",
+    "strength",
+    "general_fitness"
+   ],
+   "min_days": 4,
+   "max_days": 6,
+   "experience_min": "beginner",
+   "experience_max": "advanced",
+   "featured_for": [],
+   "day_types": [
+    {
+     "key": "upper",
+     "focus": "Upper body",
+     "heavy": [
+      "chest",
+      "back"
+     ],
+     "slots": [
+      {
+       "id": "u_push",
+       "pattern": "horizontalPush",
+       "muscles": [],
+       "priority": 1
+      },
+      {
+       "id": "u_row",
+       "pattern": "horizontalPull",
+       "muscles": [],
+       "priority": 1
+      },
+      {
+       "id": "u_vpush",
+       "pattern": "verticalPush",
+       "muscles": [],
+       "priority": 2
+      },
+      {
+       "id": "u_vpull",
+       "pattern": "verticalPull",
+       "muscles": [],
+       "priority": 2
+      },
+      {
+       "id": "u_biceps",
+       "pattern": "isolation",
+       "muscles": [
+        "biceps"
+       ],
+       "priority": 3
+      },
+      {
+       "id": "u_triceps",
+       "pattern": "isolation",
+       "muscles": [
+        "triceps"
+       ],
+       "priority": 3
+      },
+      {
+       "id": "u_delts",
+       "pattern": "isolation",
+       "muscles": [
+        "shoulders",
+        "rearDelts"
+       ],
+       "priority": 4
+      }
+     ]
+    },
+    {
+     "key": "lower",
+     "focus": "Lower body",
+     "heavy": [
+      "quads",
+      "hamstrings",
+      "glutes"
+     ],
+     "slots": [
+      {
+       "id": "l_squat",
+       "pattern": "squat",
+       "muscles": [],
+       "priority": 1
+      },
+      {
+       "id": "l_hinge",
+       "pattern": "hinge",
+       "muscles": [
+        "hamstrings"
+       ],
+       "priority": 1
+      },
+      {
+       "id": "l_lunge",
+       "pattern": "lunge",
+       "muscles": [],
+       "priority": 2
+      },
+      {
+       "id": "l_glutes",
+       "pattern": "hinge",
+       "muscles": [
+        "glutes"
+       ],
+       "priority": 3
+      },
+      {
+       "id": "l_calves",
+       "pattern": "isolation",
+       "muscles": [
+        "calves"
+       ],
+       "priority": 3
+      },
+      {
+       "id": "l_core",
+       "pattern": "core",
+       "muscles": [],
+       "priority": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ppl",
+   "name": "Push / Pull / Legs",
+   "description": "Classic bodybuilding split for experienced lifters: push, pull and leg days with plenty of volume.",
+   "goals": [
+    "muscle_building",
+    "strength"
+   ],
+   "min_days": 3,
+   "max_days": 6,
+   "experience_min": "intermediate",
+   "experience_max": "advanced",
+   "featured_for": [
+    "men"
+   ],
+   "day_types": [
+    {
+     "key": "push",
+     "focus": "Push: chest, shoulders, triceps",
+     "heavy": [
+      "chest",
+      "shoulders",
+      "triceps"
+     ],
+     "slots": [
+      {
+       "id": "p_press",
+       "pattern": "horizontalPush",
+       "muscles": [],
+       "priority": 1
+      },
+      {
+       "id": "p_ohp",
+       "pattern": "verticalPush",
+       "muscles": [],
+       "priority": 1
+      },
+      {
+       "id": "p_incline",
+       "pattern": "horizontalPush",
+       "muscles": [
+        "chest"
+       ],
+       "priority": 2
+      },
+      {
+       "id": "p_lateral",
+       "pattern": "isolation",
+       "muscles": [
+        "shoulders"
+       ],
+       "priority": 3
+      },
+      {
+       "id": "p_triceps",
+       "pattern": "isolation",
+       "muscles": [
+        "triceps"
+       ],
+       "priority": 3
+      },
+      {
+       "id": "p_core",
+       "pattern": "core",
+       "muscles": [],
+       "priority": 4
+      }
+     ]
+    },
+    {
+     "key": "pull",
+     "focus": "Pull: back, biceps",
+     "heavy": [
+      "back",
+      "lats",
+      "biceps"
+     ],
+     "slots": [
+      {
+       "id": "q_vpull",
+       "pattern": "verticalPull",
+       "muscles": [],
+       "priority": 1
+      },
+      {
+       "id": "q_row",
+       "pattern": "horizontalPull",
+       "muscles": [],
+       "priority": 1
+      },
+      {
+       "id": "q_row2",
+       "pattern": "horizontalPull",
+       "muscles": [
+        "rearDelts",
+        "back"
+       ],
+       "priority": 2
+      },
+      {
+       "id": "q_biceps",
+       "pattern": "isolation",
+       "muscles": [
+        "biceps"
+       ],
+       "priority": 3
+      },
+      {
+       "id": "q_rear",
+       "pattern": "isolation",
+       "muscles": [
+        "rearDelts"
+       ],
+       "priority": 3
+      },
+      {
+       "id": "q_carry",
+       "pattern": "carry",
+       "muscles": [],
+       "priority": 4
+      }
+     ]
+    },
+    {
+     "key": "legs",
+     "focus": "Legs and core",
+     "heavy": [
+      "quads",
+      "hamstrings",
+      "glutes"
+     ],
+     "slots": [
+      {
+       "id": "g_squat",
+       "pattern": "squat",
+       "muscles": [],
+       "priority": 1
+      },
+      {
+       "id": "g_hinge",
+       "pattern": "hinge",
+       "muscles": [
+        "hamstrings"
+       ],
+       "priority": 1
+      },
+      {
+       "id": "g_lunge",
+       "pattern": "lunge",
+       "muscles": [],
+       "priority": 2
+      },
+      {
+       "id": "g_quads",
+       "pattern": "isolation",
+       "muscles": [
+        "quads",
+        "hamstrings"
+       ],
+       "priority": 3
+      },
+      {
+       "id": "g_calves",
+       "pattern": "isolation",
+       "muscles": [
+        "calves"
+       ],
+       "priority": 3
+      },
+      {
+       "id": "g_core",
+       "pattern": "core",
+       "muscles": [],
+       "priority": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fat_loss_conditioning",
+   "name": "Fat-Loss Circuits",
+   "description": "Strength circuits mixed with conditioning to keep muscle while burning more energy.",
+   "goals": [
+    "fat_loss",
+    "weight_loss",
+    "endurance"
+   ],
+   "min_days": 2,
+   "max_days": 5,
+   "experience_min": "beginner",
+   "experience_max": "advanced",
+   "featured_for": [],
+   "day_types": [
+    {
+     "key": "circuit_a",
+     "focus": "Full-body circuit",
+     "heavy": [
+      "quads"
+     ],
+     "slots": [
+      {
+       "id": "ca_squat",
+       "pattern": "squat",
+       "muscles": [],
+       "priority": 1
+      },
+      {
+       "id": "ca_push",
+       "pattern": "horizontalPush",
+       "muscles": [],
+       "priority": 1
+      },
+      {
+       "id": "ca_row",
+       "pattern": "horizontalPull",
+       "muscles": [],
+       "priority": 2
+      },
+      {
+       "id": "ca_cardio",
+       "pattern": "conditioning",
+       "muscles": [],
+       "priority": 2
+      },
+      {
+       "id": "ca_core",
+       "pattern": "core",
+       "muscles": [],
+       "priority": 3
+      },
+      {
+       "id": "ca_cardio2",
+       "pattern": "conditioning",
+       "muscles": [],
+       "priority": 4
+      }
+     ]
+    },
+    {
+     "key": "cardio",
+     "focus": "Conditioning",
+     "heavy": [],
+     "slots": [
+      {
+       "id": "cd_1",
+       "pattern": "conditioning",
+       "muscles": [],
+       "priority": 1
+      },
+      {
+       "id": "cd_2",
+       "pattern": "conditioning",
+       "muscles": [],
+       "priority": 1
+      },
+      {
+       "id": "cd_core",
+       "pattern": "core",
+       "muscles": [],
+       "priority": 2
+      },
+      {
+       "id": "cd_3",
+       "pattern": "conditioning",
+       "muscles": [],
+       "priority": 2
+      },
+      {
+       "id": "cd_mob",
+       "pattern": "mobility",
+       "muscles": [],
+       "priority": 3
+      }
+     ]
+    },
+    {
+     "key": "circuit_b",
+     "focus": "Lower-body circuit",
+     "heavy": [
+      "glutes",
+      "hamstrings"
+     ],
+     "slots": [
+      {
+       "id": "cb_hinge",
+       "pattern": "hinge",
+       "muscles": [],
+       "priority": 1
+      },
+      {
+       "id": "cb_lunge",
+       "pattern": "lunge",
+       "muscles": [],
+       "priority": 1
+      },
+      {
+       "id": "cb_vpush",
+       "pattern": "verticalPush",
+       "muscles": [],
+       "priority": 2
+      },
+      {
+       "id": "cb_cardio",
+       "pattern": "conditioning",
+       "muscles": [],
+       "priority": 2
+      },
+      {
+       "id": "cb_core",
+       "pattern": "core",
+       "muscles": [],
+       "priority": 3
+      },
+      {
+       "id": "cb_carry",
+       "pattern": "carry",
+       "muscles": [],
+       "priority": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lower_glute",
+   "name": "Lower Body and Glute Focus",
+   "description": "Extra glute and leg work with balanced upper-body days.",
+   "goals": [
+    "muscle_building",
+    "fat_loss",
+    "strength"
+   ],
+   "min_days": 3,
+   "max_days": 5,
+   "experience_min": "intermediate",
+   "experience_max": "advanced",
+   "featured_for": [
+    "women"
+   ],
+   "day_types": [
+    {
+     "key": "glutes",
+     "focus": "Glutes and hamstrings",
+     "heavy": [
+      "glutes",
+      "hamstrings"
+     ],
+     "slots": [
+      {
+       "id": "gl_thrust",
+       "pattern": "hinge",
+       "muscles": [
+        "glutes"
+       ],
+       "priority": 1
+      },
+      {
+       "id": "gl_rdl",
+       "pattern": "hinge",
+       "muscles": [
+        "hamstrings"
+       ],
+       "priority": 1
+      },
+      {
+       "id": "gl_lunge",
+       "pattern": "lunge",
+       "muscles": [],
+       "priority": 2
+      },
+      {
+       "id": "gl_abduct",
+       "pattern": "isolation",
+       "muscles": [
+        "glutes"
+       ],
+       "priority": 3
+      },
+      {
+       "id": "gl_curl",
+       "pattern": "isolation",
+       "muscles": [
+        "hamstrings"
+       ],
+       "priority": 3
+      },
+      {
+       "id": "gl_core",
+       "pattern": "core",
+       "muscles": [],
+       "priority": 4
+      }
+     ]
+    },
+    {
+     "key": "upper_tone",
+     "focus": "Upper body and core",
+     "heavy": [
+      "back",
+      "shoulders"
+     ],
+     "slots": [
+      {
+       "id": "ut_row",
+       "pattern": "horizontalPull",
+       "muscles": [],
+       "priority": 1
+      },
+      {
+       "id": "ut_push",
+       "pattern": "horizontalPush",
+       "muscles": [],
+       "priority": 1
+      },
+      {
+       "id": "ut_vpull",
+       "pattern": "verticalPull",
+       "muscles": [],
+       "priority": 2
+      },
+      {
+       "id": "ut_vpush",
+       "pattern": "verticalPush",
+       "muscles": [],
+       "priority": 2
+      },
+      {
+       "id": "ut_delts",
+       "pattern": "isolation",
+       "muscles": [
+        "shoulders",
+        "rearDelts"
+       ],
+       "priority": 3
+      },
+      {
+       "id": "ut_core",
+       "pattern": "core",
+       "muscles": [],
+       "priority": 3
+      },
+      {
+       "id": "ut_arms",
+       "pattern": "isolation",
+       "muscles": [
+        "triceps",
+        "biceps"
+       ],
+       "priority": 4
+      }
+     ]
+    },
+    {
+     "key": "quads",
+     "focus": "Quads and glutes",
+     "heavy": [
+      "quads",
+      "glutes"
+     ],
+     "slots": [
+      {
+       "id": "qd_squat",
+       "pattern": "squat",
+       "muscles": [],
+       "priority": 1
+      },
+      {
+       "id": "qd_split",
+       "pattern": "lunge",
+       "muscles": [],
+       "priority": 1
+      },
+      {
+       "id": "qd_bridge",
+       "pattern": "hinge",
+       "muscles": [
+        "glutes"
+       ],
+       "priority": 2
+      },
+      {
+       "id": "qd_ext",
+       "pattern": "isolation",
+       "muscles": [
+        "quads",
+        "glutes"
+       ],
+       "priority": 3
+      },
+      {
+       "id": "qd_calves",
+       "pattern": "isolation",
+       "muscles": [
+        "calves"
+       ],
+       "priority": 4
+      },
+      {
+       "id": "qd_core",
+       "pattern": "core",
+       "muscles": [],
+       "priority": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "upper_lower_toning",
+   "name": "Upper / Lower Toning",
+   "description": "Moderate weights and higher reps across upper and lower days, with core work every session.",
+   "goals": [
+    "general_fitness",
+    "fat_loss",
+    "healthy_lifestyle"
+   ],
+   "min_days": 2,
+   "max_days": 5,
+   "experience_min": "beginner",
+   "experience_max": "advanced",
+   "featured_for": [
+    "women"
+   ],
+   "day_types": [
+    {
+     "key": "upper_tone",
+     "focus": "Upper body and core",
+     "heavy": [
+      "back",
+      "shoulders"
+     ],
+     "slots": [
+      {
+       "id": "ut_row",
+       "pattern": "horizontalPull",
+       "muscles": [],
+       "priority": 1
+      },
+      {
+       "id": "ut_push",
+       "pattern": "horizontalPush",
+       "muscles": [],
+       "priority": 1
+      },
+      {
+       "id": "ut_vpull",
+       "pattern": "verticalPull",
+       "muscles": [],
+       "priority": 2
+      },
+      {
+       "id": "ut_vpush",
+       "pattern": "verticalPush",
+       "muscles": [],
+       "priority": 2
+      },
+      {
+       "id": "ut_delts",
+       "pattern": "isolation",
+       "muscles": [
+        "shoulders",
+        "rearDelts"
+       ],
+       "priority": 3
+      },
+      {
+       "id": "ut_core",
+       "pattern": "core",
+       "muscles": [],
+       "priority": 3
+      },
+      {
+       "id": "ut_arms",
+       "pattern": "isolation",
+       "muscles": [
+        "triceps",
+        "biceps"
+       ],
+       "priority": 4
+      }
+     ]
+    },
+    {
+     "key": "lower_tone",
+     "focus": "Lower body and core",
+     "heavy": [
+      "glutes",
+      "quads"
+     ],
+     "slots": [
+      {
+       "id": "lt_squat",
+       "pattern": "squat",
+       "muscles": [],
+       "priority": 1
+      },
+      {
+       "id": "lt_hinge",
+       "pattern": "hinge",
+       "muscles": [],
+       "priority": 1
+      },
+      {
+       "id": "lt_lunge",
+       "pattern": "lunge",
+       "muscles": [],
+       "priority": 2
+      },
+      {
+       "id": "lt_glutes",
+       "pattern": "isolation",
+       "muscles": [
+        "glutes"
+       ],
+       "priority": 3
+      },
+      {
+       "id": "lt_core",
+       "pattern": "core",
+       "muscles": [],
+       "priority": 3
+      },
+      {
+       "id": "lt_cardio",
+       "pattern": "conditioning",
+       "muscles": [],
+       "priority": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "core_mobility",
+   "name": "Core and Mobility",
+   "description": "Gentle mobility flows and core strength for moving better and feeling less stiff.",
+   "goals": [
+    "flexibility",
+    "healthy_lifestyle"
+   ],
+   "min_days": 2,
+   "max_days": 6,
+   "experience_min": "beginner",
+   "experience_max": "advanced",
+   "featured_for": [],
+   "day_types": [
+    {
+     "key": "mobility_a",
+     "focus": "Mobility and core",
+     "heavy": [],
+     "slots": [
+      {
+       "id": "ma_1",
+       "pattern": "mobility",
+       "muscles": [],
+       "priority": 1
+      },
+      {
+       "id": "ma_2",
+       "pattern": "mobility",
+       "muscles": [],
+       "priority": 1
+      },
+      {
+       "id": "ma_core",
+       "pattern": "core",
+       "muscles": [],
+       "priority": 1
+      },
+      {
+       "id": "ma_3",
+       "pattern": "mobility",
+       "muscles": [],
+       "priority": 2
+      },
+      {
+       "id": "ma_core2",
+       "pattern": "core",
+       "muscles": [],
+       "priority": 2
+      },
+      {
+       "id": "ma_4",
+       "pattern": "mobility",
+       "muscles": [],
+       "priority": 3
+      }
+     ]
+    },
+    {
+     "key": "mobility_b",
+     "focus": "Mobility and gentle strength",
+     "heavy": [],
+     "slots": [
+      {
+       "id": "mb_1",
+       "pattern": "mobility",
+       "muscles": [],
+       "priority": 1
+      },
+      {
+       "id": "mb_bridge",
+       "pattern": "hinge",
+       "muscles": [
+        "glutes"
+       ],
+       "priority": 1
+      },
+      {
+       "id": "mb_2",
+       "pattern": "mobility",
+       "muscles": [],
+       "priority": 2
+      },
+      {
+       "id": "mb_row",
+       "pattern": "horizontalPull",
+       "muscles": [],
+       "priority": 2
+      },
+      {
+       "id": "mb_core",
+       "pattern": "core",
+       "muscles": [],
+       "priority": 2
+      },
+      {
+       "id": "mb_3",
+       "pattern": "mobility",
+       "muscles": [],
+       "priority": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "conditioning",
+   "name": "Conditioning",
+   "description": "Intervals and strength-endurance circuits to build your engine.",
+   "goals": [
+    "endurance",
+    "general_fitness",
+    "weight_loss"
+   ],
+   "min_days": 2,
+   "max_days": 6,
+   "experience_min": "beginner",
+   "experience_max": "advanced",
+   "featured_for": [],
+   "day_types": [
+    {
+     "key": "cardio",
+     "focus": "Conditioning",
+     "heavy": [],
+     "slots": [
+      {
+       "id": "cd_1",
+       "pattern": "conditioning",
+       "muscles": [],
+       "priority": 1
+      },
+      {
+       "id": "cd_2",
+       "pattern": "conditioning",
+       "muscles": [],
+       "priority": 1
+      },
+      {
+       "id": "cd_core",
+       "pattern": "core",
+       "muscles": [],
+       "priority": 2
+      },
+      {
+       "id": "cd_3",
+       "pattern": "conditioning",
+       "muscles": [],
+       "priority": 2
+      },
+      {
+       "id": "cd_mob",
+       "pattern": "mobility",
+       "muscles": [],
+       "priority": 3
+      }
+     ]
+    },
+    {
+     "key": "circuit_a",
+     "focus": "Full-body circuit",
+     "heavy": [
+      "quads"
+     ],
+     "slots": [
+      {
+       "id": "ca_squat",
+       "pattern": "squat",
+       "muscles": [],
+       "priority": 1
+      },
+      {
+       "id": "ca_push",
+       "pattern": "horizontalPush",
+       "muscles": [],
+       "priority": 1
+      },
+      {
+       "id": "ca_row",
+       "pattern": "horizontalPull",
+       "muscles": [],
+       "priority": 2
+      },
+      {
+       "id": "ca_cardio",
+       "pattern": "conditioning",
+       "muscles": [],
+       "priority": 2
+      },
+      {
+       "id": "ca_core",
+       "pattern": "core",
+       "muscles": [],
+       "priority": 3
+      },
+      {
+       "id": "ca_cardio2",
+       "pattern": "conditioning",
+       "muscles": [],
+       "priority": 4
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -94,15 +94,16 @@ Each phase ends with a session report and the owner's go-ahead before the next p
 - [ ] **MVP check:** the full journey in airplane mode on the phone (the app makes no network calls yet, but this needs the owner's phone to confirm)
 
 ## Phase 8: Backend and sync
-- [ ] FastAPI scaffold, config, redacting logger, health route
-- [ ] Docker Compose (api + Postgres 16), `.env.example`
-- [ ] SQLAlchemy models + Alembic migrations for `docs/DATABASE.md`
-- [ ] Seed script from `app/assets/data`
-- [ ] Auth: register/login/refresh rotation/logout, argon2id, rate limits
-- [ ] Routes from `docs/API.md` (services hold logic)
-- [ ] Sync push/pull + app sync service + first-sign-in migration
-- [ ] Server export + delete
-- [ ] pytest + ruff in CI
+- [x] FastAPI scaffold, settings (pydantic-settings), redacting logger, error format, `/health`
+- [x] Docker Compose (api + Postgres 16), Dockerfile, `.env.example` (local dev runs on portable Postgres 16.8: Docker Desktop needs ~2 GB RAM)
+- [x] SQLAlchemy models + Alembic migration (applied to real Postgres); synced device tables stored as validated JSONB documents (see DATABASE "Server storage")
+- [x] Content seed: exercises, programs, foods, recipes exported from the app to `backend/app/content/*.json`
+- [x] Auth: register/login/refresh rotation (reuse → family revoked)/logout, argon2id, password reset tokens, rate limits
+- [x] Routes: users/me, export, delete (24 h purge), profiles + consents, content (exercises, programs, foods, version)
+- [x] Sync push/pull (LWW, validation per table, tombstones, paging) + app sync service (generic over 20 tables) + first-sign-in upload + start-up sync + Account screen
+- [x] Server export + delete
+- [x] pytest (21, real Postgres) + ruff; CI job with a Postgres service; Flutter: 8 new tests incl. an in-process fake server; **live end-to-end test** (two simulated phones ↔ real API) passes
+- [x] Screenshots: `docs/screenshots/phase8/` (8)
 
 ## Phase 9: Gemini AI
 - [ ] Provider interface + Gemini provider (model configurable)

@@ -1,0 +1,24 @@
+[project]
+name = "vytor-api"
+version = "0.8.0"
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "N", "SIM", "RUF", "ANN"]
+ignore = [
+  "ANN401",   # Any is fine for raw JSON payloads
+  "S101",     # assert in tests
+  "B008",     # FastAPI Depends/Query in defaults is the documented pattern
+  "RUF001", "RUF002", "RUF003",  # typographic characters in docs/messages
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "ANN"]
+"alembic/*" = ["ANN", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

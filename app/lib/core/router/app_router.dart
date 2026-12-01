@@ -5,6 +5,7 @@ import 'package:vytor_ai/core/network/dio_client.dart';
 import 'package:vytor_ai/core/router/app_shell.dart';
 import 'package:vytor_ai/core/router/routes.dart';
 import 'package:vytor_ai/core/theme/motion.dart';
+import 'package:vytor_ai/features/account/presentation/account_screen.dart';
 import 'package:vytor_ai/features/assistant/presentation/assistant_screen.dart';
 import 'package:vytor_ai/features/home/presentation/screens/home_screen.dart';
 import 'package:vytor_ai/features/nutrition/presentation/screens/meal_grocery_screens.dart';
@@ -226,6 +227,12 @@ GoRouter appRouter(Ref ref) {
                 path: Routes.profile,
                 pageBuilder: (c, s) => _tab(s, const ProfileScreen()),
                 routes: [
+                  GoRoute(
+                    path: 'account',
+                    parentNavigatorKey: rootNavigatorKey,
+                    pageBuilder: (c, s) =>
+                        sharedAxisPage(s, const AccountScreen()),
+                  ),
                   GoRoute(
                     path: 'consents',
                     parentNavigatorKey: rootNavigatorKey,

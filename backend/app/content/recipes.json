@@ -1,0 +1,3208 @@
+{
+ "content_version": 1,
+ "items": [
+  {
+   "id": "oats_banana",
+   "name": "Oats with banana and milk",
+   "slots": [
+    "breakfast"
+   ],
+   "cuisine": "western",
+   "prep_minutes": 10,
+   "cost_tier": "low",
+   "items": [
+    {
+     "food_id": "oats",
+     "grams": 50.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "lowfat_milk",
+     "grams": 200.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "banana",
+     "grams": 118.0,
+     "unit_grams": 118.0
+    },
+    {
+     "food_id": "almonds",
+     "grams": 10.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Simmer oats in milk for 4–5 minutes, stirring.",
+    "Slice the banana on top.",
+    "Scatter chopped almonds."
+   ]
+  },
+  {
+   "id": "overnight_oats",
+   "name": "Overnight oats with berries",
+   "slots": [
+    "breakfast"
+   ],
+   "cuisine": "western",
+   "prep_minutes": 5,
+   "cost_tier": "high",
+   "items": [
+    {
+     "food_id": "oats",
+     "grams": 45.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "greek_yogurt",
+     "grams": 120.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "lowfat_milk",
+     "grams": 100.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "blueberries",
+     "grams": 75.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "chia",
+     "grams": 8.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Stir oats, yogurt, milk and chia in a jar.",
+    "Refrigerate overnight.",
+    "Top with blueberries before eating."
+   ]
+  },
+  {
+   "id": "veg_omelette_toast",
+   "name": "Vegetable omelette with toast",
+   "slots": [
+    "breakfast"
+   ],
+   "cuisine": "western",
+   "prep_minutes": 12,
+   "cost_tier": "low",
+   "items": [
+    {
+     "food_id": "egg",
+     "grams": 100.0,
+     "unit_grams": 50.0
+    },
+    {
+     "food_id": "onion",
+     "grams": 30.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "tomato",
+     "grams": 50.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "spinach_raw",
+     "grams": 20.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "canola_oil",
+     "grams": 5.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "wholewheat_bread",
+     "grams": 64.0,
+     "unit_grams": 32.0
+    }
+   ],
+   "steps": [
+    "Whisk the eggs with a pinch of salt.",
+    "Soften onion, tomato and spinach in oil, pour in the eggs and cook until set.",
+    "Serve with toast."
+   ]
+  },
+  {
+   "id": "eggs_toast",
+   "name": "Boiled eggs and whole-wheat toast",
+   "slots": [
+    "breakfast"
+   ],
+   "cuisine": "western",
+   "prep_minutes": 10,
+   "cost_tier": "low",
+   "items": [
+    {
+     "food_id": "egg",
+     "grams": 100.0,
+     "unit_grams": 50.0
+    },
+    {
+     "food_id": "wholewheat_bread",
+     "grams": 64.0,
+     "unit_grams": 32.0
+    },
+    {
+     "food_id": "butter",
+     "grams": 5.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "cucumber",
+     "grams": 60.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Boil eggs for 9 minutes, cool in water.",
+    "Toast the bread and spread thinly with butter.",
+    "Serve with cucumber slices."
+   ]
+  },
+  {
+   "id": "suji_upma",
+   "name": "Suji upma with peas",
+   "slots": [
+    "breakfast"
+   ],
+   "cuisine": "south_asian",
+   "prep_minutes": 15,
+   "cost_tier": "low",
+   "items": [
+    {
+     "food_id": "semolina",
+     "grams": 50.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "onion",
+     "grams": 40.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "green_peas",
+     "grams": 40.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "canola_oil",
+     "grams": 7.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "green_chili",
+     "grams": 3.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "mustard",
+     "grams": 2.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Dry-roast the semolina until fragrant.",
+    "Temper mustard and chili in oil, add onion and peas.",
+    "Add 1 cup hot water and the semolina, stir until thick."
+   ]
+  },
+  {
+   "id": "aloo_paratha",
+   "name": "Aloo paratha with dahi",
+   "slots": [
+    "breakfast"
+   ],
+   "cuisine": "south_asian",
+   "prep_minutes": 25,
+   "cost_tier": "low",
+   "items": [
+    {
+     "food_id": "atta",
+     "grams": 60.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "potato",
+     "grams": 100.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "ghee",
+     "grams": 6.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "yogurt",
+     "grams": 100.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "cilantro",
+     "grams": 4.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Mash potato with coriander and spices.",
+    "Fill rolled dough with potato, roll out gently.",
+    "Cook on a hot tawa with a little ghee; serve with dahi."
+   ]
+  },
+  {
+   "id": "egg_bhurji_roti",
+   "name": "Egg bhurji with roti",
+   "slots": [
+    "breakfast"
+   ],
+   "cuisine": "south_asian",
+   "prep_minutes": 15,
+   "cost_tier": "low",
+   "items": [
+    {
+     "food_id": "egg",
+     "grams": 100.0,
+     "unit_grams": 50.0
+    },
+    {
+     "food_id": "onion",
+     "grams": 40.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "tomato",
+     "grams": 50.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "green_chili",
+     "grams": 3.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "canola_oil",
+     "grams": 5.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "chapati",
+     "grams": 80.0,
+     "unit_grams": 40.0
+    }
+   ],
+   "steps": [
+    "Fry onion, chili and tomato in oil until soft.",
+    "Add beaten eggs and scramble.",
+    "Serve with warm roti."
+   ]
+  },
+  {
+   "id": "masala_oats",
+   "name": "Masala oats",
+   "slots": [
+    "breakfast"
+   ],
+   "cuisine": "south_asian",
+   "prep_minutes": 12,
+   "cost_tier": "low",
+   "items": [
+    {
+     "food_id": "oats",
+     "grams": 50.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "onion",
+     "grams": 30.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "tomato",
+     "grams": 50.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "green_peas",
+     "grams": 30.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "canola_oil",
+     "grams": 5.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "turmeric",
+     "grams": 1.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Sauté onion, tomato and peas with turmeric.",
+    "Add oats and 1 cup water.",
+    "Cook 4 minutes until creamy."
+   ]
+  },
+  {
+   "id": "yogurt_parfait",
+   "name": "Greek yogurt parfait",
+   "slots": [
+    "breakfast",
+    "morning_snack",
+    "evening_snack"
+   ],
+   "cuisine": "western",
+   "prep_minutes": 5,
+   "cost_tier": "high",
+   "items": [
+    {
+     "food_id": "greek_yogurt",
+     "grams": 170.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "granola",
+     "grams": 30.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "strawberries",
+     "grams": 80.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "honey",
+     "grams": 7.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Layer yogurt and strawberries.",
+    "Top with granola.",
+    "Drizzle with honey."
+   ]
+  },
+  {
+   "id": "pb_banana_toast",
+   "name": "Peanut butter banana toast",
+   "slots": [
+    "breakfast",
+    "morning_snack",
+    "evening_snack"
+   ],
+   "cuisine": "western",
+   "prep_minutes": 5,
+   "cost_tier": "low",
+   "items": [
+    {
+     "food_id": "wholewheat_bread",
+     "grams": 64.0,
+     "unit_grams": 32.0
+    },
+    {
+     "food_id": "peanut_butter",
+     "grams": 20.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "banana",
+     "grams": 118.0,
+     "unit_grams": 118.0
+    }
+   ],
+   "steps": [
+    "Toast the bread.",
+    "Spread peanut butter.",
+    "Top with banana slices."
+   ]
+  },
+  {
+   "id": "tofu_scramble",
+   "name": "Tofu scramble on toast",
+   "slots": [
+    "breakfast"
+   ],
+   "cuisine": "western",
+   "prep_minutes": 12,
+   "cost_tier": "low",
+   "items": [
+    {
+     "food_id": "tofu",
+     "grams": 150.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "onion",
+     "grams": 30.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "spinach_raw",
+     "grams": 30.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "olive_oil",
+     "grams": 5.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "turmeric",
+     "grams": 1.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "wholewheat_bread",
+     "grams": 64.0,
+     "unit_grams": 32.0
+    }
+   ],
+   "steps": [
+    "Crumble tofu into a pan with oil and onion.",
+    "Add turmeric and spinach, cook 4 minutes.",
+    "Serve on toast."
+   ]
+  },
+  {
+   "id": "banana_smoothie",
+   "name": "Banana oat smoothie",
+   "slots": [
+    "breakfast",
+    "morning_snack",
+    "evening_snack"
+   ],
+   "cuisine": "western",
+   "prep_minutes": 5,
+   "cost_tier": "medium",
+   "items": [
+    {
+     "food_id": "banana",
+     "grams": 118.0,
+     "unit_grams": 118.0
+    },
+    {
+     "food_id": "soy_milk",
+     "grams": 250.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "oats",
+     "grams": 25.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "peanut_butter",
+     "grams": 10.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Add everything to a blender.",
+    "Blend until smooth.",
+    "Drink straight away."
+   ]
+  },
+  {
+   "id": "cottage_fruit",
+   "name": "Cottage cheese with fruit",
+   "slots": [
+    "breakfast",
+    "morning_snack",
+    "evening_snack"
+   ],
+   "cuisine": "western",
+   "prep_minutes": 3,
+   "cost_tier": "medium",
+   "items": [
+    {
+     "food_id": "cottage_cheese",
+     "grams": 150.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "pineapple",
+     "grams": 100.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "walnuts",
+     "grams": 10.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Spoon cottage cheese into a bowl.",
+    "Add pineapple pieces.",
+    "Sprinkle walnuts."
+   ]
+  },
+  {
+   "id": "avocado_egg_toast",
+   "name": "Avocado and egg toast",
+   "slots": [
+    "breakfast"
+   ],
+   "cuisine": "western",
+   "prep_minutes": 10,
+   "cost_tier": "high",
+   "items": [
+    {
+     "food_id": "wholewheat_bread",
+     "grams": 64.0,
+     "unit_grams": 32.0
+    },
+    {
+     "food_id": "avocado",
+     "grams": 60.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "egg",
+     "grams": 50.0,
+     "unit_grams": 50.0
+    },
+    {
+     "food_id": "tomato",
+     "grams": 40.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Toast the bread and mash avocado on top.",
+    "Add sliced boiled egg and tomato.",
+    "Season with pepper."
+   ]
+  },
+  {
+   "id": "veg_rice_bowl",
+   "name": "Vegetable rice bowl (poha style)",
+   "slots": [
+    "breakfast"
+   ],
+   "cuisine": "south_asian",
+   "prep_minutes": 15,
+   "cost_tier": "low",
+   "items": [
+    {
+     "food_id": "white_rice",
+     "grams": 150.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "onion",
+     "grams": 30.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "green_peas",
+     "grams": 30.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "peanuts",
+     "grams": 12.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "canola_oil",
+     "grams": 5.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "lemon_juice",
+     "grams": 10.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Temper mustard seeds and peanuts in oil.",
+    "Add onion, peas and cooked rice; toss with turmeric.",
+    "Finish with lemon juice and coriander."
+   ]
+  },
+  {
+   "id": "dahi_fruit",
+   "name": "Dahi with fruit and honey",
+   "slots": [
+    "breakfast",
+    "morning_snack",
+    "evening_snack"
+   ],
+   "cuisine": "south_asian",
+   "prep_minutes": 3,
+   "cost_tier": "low",
+   "items": [
+    {
+     "food_id": "yogurt",
+     "grams": 150.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "papaya",
+     "grams": 100.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "honey",
+     "grams": 7.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Spoon dahi into a bowl.",
+    "Add papaya cubes.",
+    "Drizzle with honey."
+   ]
+  },
+  {
+   "id": "dal_tadka_rice",
+   "name": "Dal tadka with rice",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "cuisine": "south_asian",
+   "prep_minutes": 30,
+   "cost_tier": "low",
+   "items": [
+    {
+     "food_id": "lentils",
+     "grams": 200.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "white_rice",
+     "grams": 150.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "onion",
+     "grams": 40.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "tomato",
+     "grams": 60.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "ghee",
+     "grams": 7.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "cumin",
+     "grams": 2.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "turmeric",
+     "grams": 1.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Simmer lentils with turmeric until soft.",
+    "Fry cumin, onion and tomato in ghee; pour over the dal.",
+    "Serve with rice."
+   ]
+  },
+  {
+   "id": "rajma_chawal",
+   "name": "Rajma chawal",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "cuisine": "south_asian",
+   "prep_minutes": 35,
+   "cost_tier": "low",
+   "items": [
+    {
+     "food_id": "kidney_beans",
+     "grams": 180.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "white_rice",
+     "grams": 150.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "onion",
+     "grams": 50.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "tomato",
+     "grams": 80.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "canola_oil",
+     "grams": 7.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "curry_powder",
+     "grams": 3.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Fry onion until golden, add tomato and spices.",
+    "Add cooked kidney beans and simmer 15 minutes.",
+    "Serve with rice."
+   ]
+  },
+  {
+   "id": "chana_masala_roti",
+   "name": "Chana masala with roti",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "cuisine": "south_asian",
+   "prep_minutes": 30,
+   "cost_tier": "low",
+   "items": [
+    {
+     "food_id": "chickpeas",
+     "grams": 180.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "chapati",
+     "grams": 80.0,
+     "unit_grams": 40.0
+    },
+    {
+     "food_id": "onion",
+     "grams": 50.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "tomato",
+     "grams": 80.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "canola_oil",
+     "grams": 7.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "curry_powder",
+     "grams": 3.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Cook onion, ginger and garlic, then tomato and spices.",
+    "Add chickpeas and simmer 15 minutes.",
+    "Serve with roti."
+   ]
+  },
+  {
+   "id": "chicken_curry_rice",
+   "name": "Chicken curry with rice",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "cuisine": "south_asian",
+   "prep_minutes": 40,
+   "cost_tier": "medium",
+   "items": [
+    {
+     "food_id": "chicken_thigh",
+     "grams": 130.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "white_rice",
+     "grams": 150.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "onion",
+     "grams": 60.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "tomato",
+     "grams": 80.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "yogurt",
+     "grams": 40.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "canola_oil",
+     "grams": 8.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "curry_powder",
+     "grams": 4.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Brown onion, add ginger, garlic, tomato and spices.",
+    "Add chicken and yogurt, simmer 25 minutes.",
+    "Serve with rice."
+   ]
+  },
+  {
+   "id": "chicken_biryani",
+   "name": "Chicken biryani",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "cuisine": "south_asian",
+   "prep_minutes": 50,
+   "cost_tier": "medium",
+   "items": [
+    {
+     "food_id": "white_rice",
+     "grams": 180.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "chicken_thigh",
+     "grams": 120.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "yogurt",
+     "grams": 50.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "onion",
+     "grams": 60.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "ghee",
+     "grams": 8.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "curry_powder",
+     "grams": 4.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "mint",
+     "grams": 3.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Marinate chicken in yogurt and spices.",
+    "Layer par-cooked rice over the chicken with fried onion and mint.",
+    "Cover and cook on low heat for 25 minutes."
+   ]
+  },
+  {
+   "id": "chicken_tikka_salad",
+   "name": "Chicken tikka with salad",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "cuisine": "south_asian",
+   "prep_minutes": 30,
+   "cost_tier": "medium",
+   "items": [
+    {
+     "food_id": "chicken_breast",
+     "grams": 150.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "yogurt",
+     "grams": 50.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "curry_powder",
+     "grams": 4.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "cucumber",
+     "grams": 100.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "tomato",
+     "grams": 80.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "onion",
+     "grams": 30.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "lemon_juice",
+     "grams": 10.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "chapati",
+     "grams": 40.0,
+     "unit_grams": 40.0
+    }
+   ],
+   "steps": [
+    "Marinate chicken in yogurt, spices and lemon.",
+    "Grill or bake at 220 °C for 15–18 minutes.",
+    "Serve with chopped salad and a roti."
+   ]
+  },
+  {
+   "id": "palak_chana",
+   "name": "Palak chana with roti",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "cuisine": "south_asian",
+   "prep_minutes": 30,
+   "cost_tier": "low",
+   "items": [
+    {
+     "food_id": "spinach",
+     "grams": 150.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "chickpeas",
+     "grams": 150.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "onion",
+     "grams": 40.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "tomato",
+     "grams": 50.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "canola_oil",
+     "grams": 7.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "chapati",
+     "grams": 80.0,
+     "unit_grams": 40.0
+    }
+   ],
+   "steps": [
+    "Blend cooked spinach to a purée.",
+    "Fry onion and tomato, add the spinach and chickpeas.",
+    "Simmer 10 minutes; serve with roti."
+   ]
+  },
+  {
+   "id": "aloo_gobi_roti",
+   "name": "Aloo gobi with roti",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "cuisine": "south_asian",
+   "prep_minutes": 30,
+   "cost_tier": "low",
+   "items": [
+    {
+     "food_id": "cauliflower",
+     "grams": 150.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "potato",
+     "grams": 120.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "onion",
+     "grams": 40.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "canola_oil",
+     "grams": 8.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "turmeric",
+     "grams": 1.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "chapati",
+     "grams": 80.0,
+     "unit_grams": 40.0
+    },
+    {
+     "food_id": "yogurt",
+     "grams": 80.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Fry onion with cumin and turmeric.",
+    "Add potato and cauliflower, cover and cook until tender.",
+    "Serve with roti and dahi."
+   ]
+  },
+  {
+   "id": "bhindi_masala",
+   "name": "Bhindi masala with roti and dal",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "cuisine": "south_asian",
+   "prep_minutes": 30,
+   "cost_tier": "low",
+   "items": [
+    {
+     "food_id": "okra",
+     "grams": 150.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "onion",
+     "grams": 50.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "tomato",
+     "grams": 60.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "canola_oil",
+     "grams": 8.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "chapati",
+     "grams": 80.0,
+     "unit_grams": 40.0
+    },
+    {
+     "food_id": "mung_beans",
+     "grams": 120.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Fry okra until no longer sticky; set aside.",
+    "Cook onion and tomato with spices, return the okra.",
+    "Serve with roti and a bowl of moong dal."
+   ]
+  },
+  {
+   "id": "baingan_bharta",
+   "name": "Baingan bharta with roti",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "cuisine": "south_asian",
+   "prep_minutes": 35,
+   "cost_tier": "low",
+   "items": [
+    {
+     "food_id": "eggplant",
+     "grams": 200.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "onion",
+     "grams": 50.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "tomato",
+     "grams": 80.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "green_peas",
+     "grams": 50.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "canola_oil",
+     "grams": 8.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "chapati",
+     "grams": 80.0,
+     "unit_grams": 40.0
+    },
+    {
+     "food_id": "yogurt",
+     "grams": 80.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Roast the eggplant until soft, then mash.",
+    "Fry onion, tomato and peas, add the eggplant.",
+    "Serve with roti and dahi."
+   ]
+  },
+  {
+   "id": "lauki_dal_rice",
+   "name": "Lauki chana dal with rice",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "cuisine": "south_asian",
+   "prep_minutes": 35,
+   "cost_tier": "low",
+   "items": [
+    {
+     "food_id": "bottle_gourd",
+     "grams": 150.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "split_peas",
+     "grams": 150.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "white_rice",
+     "grams": 130.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "tomato",
+     "grams": 50.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "ghee",
+     "grams": 6.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "turmeric",
+     "grams": 1.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Pressure-cook dal with lauki and turmeric.",
+    "Temper with cumin, tomato and ghee.",
+    "Serve with rice."
+   ]
+  },
+  {
+   "id": "moong_khichdi",
+   "name": "Moong dal khichdi",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "cuisine": "south_asian",
+   "prep_minutes": 30,
+   "cost_tier": "low",
+   "items": [
+    {
+     "food_id": "mung_beans",
+     "grams": 150.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "white_rice",
+     "grams": 150.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "green_peas",
+     "grams": 40.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "ghee",
+     "grams": 7.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "cumin",
+     "grams": 2.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "yogurt",
+     "grams": 80.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Cook rice and moong together with turmeric until soft.",
+    "Temper cumin in ghee and stir through.",
+    "Serve with dahi."
+   ]
+  },
+  {
+   "id": "keema_matar",
+   "name": "Keema matar with roti",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "cuisine": "south_asian",
+   "prep_minutes": 35,
+   "cost_tier": "high",
+   "items": [
+    {
+     "food_id": "lamb_mince",
+     "grams": 120.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "green_peas",
+     "grams": 80.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "onion",
+     "grams": 50.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "tomato",
+     "grams": 70.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "canola_oil",
+     "grams": 6.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "curry_powder",
+     "grams": 4.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "chapati",
+     "grams": 80.0,
+     "unit_grams": 40.0
+    }
+   ],
+   "steps": [
+    "Brown the mince with onion, ginger and garlic.",
+    "Add tomato, spices and peas; simmer 15 minutes.",
+    "Serve with roti."
+   ]
+  },
+  {
+   "id": "mutton_curry",
+   "name": "Mutton curry with rice",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "cuisine": "south_asian",
+   "prep_minutes": 60,
+   "cost_tier": "high",
+   "items": [
+    {
+     "food_id": "goat",
+     "grams": 130.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "white_rice",
+     "grams": 150.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "onion",
+     "grams": 60.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "tomato",
+     "grams": 70.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "yogurt",
+     "grams": 40.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "canola_oil",
+     "grams": 8.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "curry_powder",
+     "grams": 4.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Brown onion, add spices, tomato and yogurt.",
+    "Add mutton and cook covered until tender (about 45 minutes).",
+    "Serve with rice."
+   ]
+  },
+  {
+   "id": "fish_curry",
+   "name": "Fish curry with rice",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "cuisine": "south_asian",
+   "prep_minutes": 30,
+   "cost_tier": "medium",
+   "items": [
+    {
+     "food_id": "tilapia",
+     "grams": 150.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "white_rice",
+     "grams": 150.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "onion",
+     "grams": 50.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "tomato",
+     "grams": 80.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "tamarind",
+     "grams": 10.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "canola_oil",
+     "grams": 7.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "turmeric",
+     "grams": 1.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Cook onion and tomato with turmeric and chili.",
+    "Add tamarind water and simmer, then the fish.",
+    "Cook 8 minutes; serve with rice."
+   ]
+  },
+  {
+   "id": "egg_curry",
+   "name": "Egg curry with rice",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "cuisine": "south_asian",
+   "prep_minutes": 30,
+   "cost_tier": "low",
+   "items": [
+    {
+     "food_id": "egg",
+     "grams": 150.0,
+     "unit_grams": 50.0
+    },
+    {
+     "food_id": "white_rice",
+     "grams": 150.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "onion",
+     "grams": 60.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "tomato",
+     "grams": 80.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "canola_oil",
+     "grams": 8.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "curry_powder",
+     "grams": 3.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Make a masala with onion, tomato and spices.",
+    "Add halved boiled eggs and simmer 5 minutes.",
+    "Serve with rice."
+   ]
+  },
+  {
+   "id": "mixed_veg_sabzi",
+   "name": "Mixed vegetable sabzi with roti and dal",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "cuisine": "south_asian",
+   "prep_minutes": 30,
+   "cost_tier": "low",
+   "items": [
+    {
+     "food_id": "carrot",
+     "grams": 60.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "green_beans",
+     "grams": 80.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "cauliflower",
+     "grams": 80.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "green_peas",
+     "grams": 50.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "canola_oil",
+     "grams": 7.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "chapati",
+     "grams": 80.0,
+     "unit_grams": 40.0
+    },
+    {
+     "food_id": "lentils",
+     "grams": 150.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Stir-fry the vegetables with cumin and turmeric.",
+    "Cover and cook until just tender.",
+    "Serve with roti and dal."
+   ]
+  },
+  {
+   "id": "lobia_curry",
+   "name": "Lobia curry with rice",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "cuisine": "south_asian",
+   "prep_minutes": 35,
+   "cost_tier": "low",
+   "items": [
+    {
+     "food_id": "black_eyed_peas",
+     "grams": 180.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "white_rice",
+     "grams": 150.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "onion",
+     "grams": 50.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "tomato",
+     "grams": 70.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "canola_oil",
+     "grams": 7.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "curry_powder",
+     "grams": 3.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Fry onion, tomato and spices.",
+    "Add cooked lobia and simmer 15 minutes.",
+    "Serve with rice."
+   ]
+  },
+  {
+   "id": "karela_dal",
+   "name": "Karela sabzi with dal and roti",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "cuisine": "south_asian",
+   "prep_minutes": 35,
+   "cost_tier": "low",
+   "items": [
+    {
+     "food_id": "bitter_gourd",
+     "grams": 120.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "onion",
+     "grams": 60.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "canola_oil",
+     "grams": 8.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "lentils",
+     "grams": 180.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "chapati",
+     "grams": 80.0,
+     "unit_grams": 40.0
+    }
+   ],
+   "steps": [
+    "Salt sliced karela for 10 minutes, then squeeze.",
+    "Fry with onion until crisp-edged.",
+    "Serve with dal and roti."
+   ]
+  },
+  {
+   "id": "salmon_quinoa",
+   "name": "Salmon with quinoa and broccoli",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "cuisine": "western",
+   "prep_minutes": 25,
+   "cost_tier": "high",
+   "items": [
+    {
+     "food_id": "salmon",
+     "grams": 130.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "quinoa",
+     "grams": 150.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "broccoli",
+     "grams": 120.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "olive_oil",
+     "grams": 5.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "lemon_juice",
+     "grams": 10.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Roast salmon at 200 °C for 12 minutes.",
+    "Steam broccoli; fluff cooked quinoa.",
+    "Drizzle with olive oil and lemon."
+   ]
+  },
+  {
+   "id": "chicken_noodle_stirfry",
+   "name": "Chicken and vegetable rice noodles",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "cuisine": "east_asian",
+   "prep_minutes": 20,
+   "cost_tier": "medium",
+   "items": [
+    {
+     "food_id": "chicken_breast",
+     "grams": 120.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "rice_noodles",
+     "grams": 180.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "bell_pepper",
+     "grams": 60.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "cabbage",
+     "grams": 60.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "soy_sauce",
+     "grams": 10.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "canola_oil",
+     "grams": 7.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Stir-fry sliced chicken in oil until cooked.",
+    "Add vegetables, then noodles and soy sauce.",
+    "Toss for 2 minutes."
+   ]
+  },
+  {
+   "id": "burrito_bowl",
+   "name": "Beef and black bean burrito bowl",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "cuisine": "western",
+   "prep_minutes": 25,
+   "cost_tier": "high",
+   "items": [
+    {
+     "food_id": "lean_beef",
+     "grams": 100.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "white_rice",
+     "grams": 130.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "black_beans",
+     "grams": 100.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "salsa",
+     "grams": 40.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "lettuce",
+     "grams": 40.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "cheddar",
+     "grams": 15.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Brown the beef with cumin and chili.",
+    "Warm the beans.",
+    "Build a bowl with rice, beef, beans, salsa, lettuce and cheese."
+   ]
+  },
+  {
+   "id": "tuna_wrap",
+   "name": "Tuna salad wrap",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "cuisine": "western",
+   "prep_minutes": 10,
+   "cost_tier": "medium",
+   "items": [
+    {
+     "food_id": "tuna",
+     "grams": 100.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "mayonnaise",
+     "grams": 10.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "flour_tortilla",
+     "grams": 45.0,
+     "unit_grams": 45.0
+    },
+    {
+     "food_id": "lettuce",
+     "grams": 30.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "tomato",
+     "grams": 50.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "cucumber",
+     "grams": 50.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Mix tuna with mayonnaise and pepper.",
+    "Fill the tortilla with tuna and salad.",
+    "Roll tightly and halve."
+   ]
+  },
+  {
+   "id": "chicken_pasta",
+   "name": "Chicken tomato pasta",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "cuisine": "mediterranean",
+   "prep_minutes": 25,
+   "cost_tier": "medium",
+   "items": [
+    {
+     "food_id": "pasta",
+     "grams": 180.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "chicken_breast",
+     "grams": 110.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "tomato_sauce",
+     "grams": 100.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "spinach_raw",
+     "grams": 30.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "olive_oil",
+     "grams": 5.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "parmesan",
+     "grams": 8.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Cook pasta until al dente.",
+    "Sear chicken, add tomato sauce and spinach.",
+    "Toss with pasta and parmesan."
+   ]
+  },
+  {
+   "id": "lentil_soup",
+   "name": "Lentil soup with bread",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "cuisine": "mediterranean",
+   "prep_minutes": 30,
+   "cost_tier": "low",
+   "items": [
+    {
+     "food_id": "lentils",
+     "grams": 220.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "carrot",
+     "grams": 60.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "onion",
+     "grams": 50.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "celery",
+     "grams": 40.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "olive_oil",
+     "grams": 7.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "wholewheat_bread",
+     "grams": 64.0,
+     "unit_grams": 32.0
+    }
+   ],
+   "steps": [
+    "Soften onion, carrot and celery in olive oil.",
+    "Add lentils and water, simmer 20 minutes.",
+    "Blend half and serve with bread."
+   ]
+  },
+  {
+   "id": "chickpea_salad",
+   "name": "Mediterranean chickpea salad",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "cuisine": "mediterranean",
+   "prep_minutes": 10,
+   "cost_tier": "medium",
+   "items": [
+    {
+     "food_id": "chickpeas",
+     "grams": 180.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "cucumber",
+     "grams": 100.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "tomato",
+     "grams": 100.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "feta",
+     "grams": 30.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "olive_oil",
+     "grams": 8.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "lemon_juice",
+     "grams": 15.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "wholewheat_pita",
+     "grams": 64.0,
+     "unit_grams": 64.0
+    }
+   ],
+   "steps": [
+    "Chop cucumber and tomato.",
+    "Toss with chickpeas, olive oil and lemon.",
+    "Top with feta; serve with pita."
+   ]
+  },
+  {
+   "id": "tofu_quinoa_bowl",
+   "name": "Tofu quinoa power bowl",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "cuisine": "east_asian",
+   "prep_minutes": 20,
+   "cost_tier": "high",
+   "items": [
+    {
+     "food_id": "tofu",
+     "grams": 150.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "quinoa",
+     "grams": 150.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "edamame",
+     "grams": 60.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "carrot",
+     "grams": 50.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "soy_sauce",
+     "grams": 10.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "sesame",
+     "grams": 5.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "canola_oil",
+     "grams": 5.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Pan-fry tofu cubes until golden.",
+    "Arrange quinoa, tofu, edamame and grated carrot.",
+    "Dress with soy sauce and sesame seeds."
+   ]
+  },
+  {
+   "id": "tofu_stirfry_rice",
+   "name": "Tofu and vegetable stir-fry with brown rice",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "cuisine": "east_asian",
+   "prep_minutes": 20,
+   "cost_tier": "medium",
+   "items": [
+    {
+     "food_id": "tofu",
+     "grams": 150.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "brown_rice",
+     "grams": 150.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "broccoli",
+     "grams": 80.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "bell_pepper",
+     "grams": 60.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "soy_sauce",
+     "grams": 10.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "canola_oil",
+     "grams": 7.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "ginger",
+     "grams": 4.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Crisp the tofu in oil.",
+    "Stir-fry vegetables with ginger, add soy sauce.",
+    "Serve over brown rice."
+   ]
+  },
+  {
+   "id": "shrimp_fried_rice",
+   "name": "Shrimp fried rice",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "cuisine": "east_asian",
+   "prep_minutes": 20,
+   "cost_tier": "high",
+   "items": [
+    {
+     "food_id": "shrimp",
+     "grams": 110.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "white_rice",
+     "grams": 180.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "egg",
+     "grams": 50.0,
+     "unit_grams": 50.0
+    },
+    {
+     "food_id": "green_peas",
+     "grams": 50.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "spring_onion",
+     "grams": 15.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "soy_sauce",
+     "grams": 10.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "canola_oil",
+     "grams": 7.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Scramble the egg and set aside.",
+    "Stir-fry shrimp and peas, add cold rice.",
+    "Return the egg, add soy sauce and spring onion."
+   ]
+  },
+  {
+   "id": "steak_sweet_potato",
+   "name": "Steak with sweet potato and green beans",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "cuisine": "western",
+   "prep_minutes": 30,
+   "cost_tier": "high",
+   "items": [
+    {
+     "food_id": "sirloin",
+     "grams": 130.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "sweet_potato",
+     "grams": 180.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "green_beans",
+     "grams": 120.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "olive_oil",
+     "grams": 5.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Bake the sweet potato until soft.",
+    "Sear the steak 3–4 minutes a side, rest 5 minutes.",
+    "Serve with steamed green beans."
+   ]
+  },
+  {
+   "id": "chicken_hummus_pita",
+   "name": "Chicken and hummus pita",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "cuisine": "middle_eastern",
+   "prep_minutes": 15,
+   "cost_tier": "medium",
+   "items": [
+    {
+     "food_id": "chicken_breast",
+     "grams": 110.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "wholewheat_pita",
+     "grams": 64.0,
+     "unit_grams": 64.0
+    },
+    {
+     "food_id": "hummus",
+     "grams": 40.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "cucumber",
+     "grams": 50.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "tomato",
+     "grams": 50.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "lettuce",
+     "grams": 30.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Grill seasoned chicken and slice.",
+    "Spread hummus inside the pita.",
+    "Fill with chicken and salad."
+   ]
+  },
+  {
+   "id": "veg_pasta",
+   "name": "Vegetable tomato pasta",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "cuisine": "mediterranean",
+   "prep_minutes": 20,
+   "cost_tier": "medium",
+   "items": [
+    {
+     "food_id": "wholewheat_pasta",
+     "grams": 180.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "tomato_sauce",
+     "grams": 100.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "zucchini",
+     "grams": 80.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "mushrooms",
+     "grams": 60.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "olive_oil",
+     "grams": 8.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "kidney_beans",
+     "grams": 80.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Cook pasta.",
+    "Sauté zucchini and mushrooms, add tomato sauce and beans.",
+    "Toss with the pasta."
+   ]
+  },
+  {
+   "id": "cod_potatoes",
+   "name": "Baked cod with potatoes and peas",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "cuisine": "western",
+   "prep_minutes": 30,
+   "cost_tier": "medium",
+   "items": [
+    {
+     "food_id": "cod",
+     "grams": 150.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "potato",
+     "grams": 180.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "green_peas",
+     "grams": 80.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "olive_oil",
+     "grams": 7.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "lemon_juice",
+     "grams": 10.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Roast potato wedges at 200 °C for 25 minutes.",
+    "Bake cod for the last 12 minutes with lemon.",
+    "Serve with peas."
+   ]
+  },
+  {
+   "id": "egg_fried_rice",
+   "name": "Vegetable egg fried rice",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "cuisine": "east_asian",
+   "prep_minutes": 15,
+   "cost_tier": "low",
+   "items": [
+    {
+     "food_id": "egg",
+     "grams": 100.0,
+     "unit_grams": 50.0
+    },
+    {
+     "food_id": "white_rice",
+     "grams": 180.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "carrot",
+     "grams": 40.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "green_peas",
+     "grams": 50.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "soy_sauce",
+     "grams": 10.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "canola_oil",
+     "grams": 7.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Scramble the eggs and set aside.",
+    "Stir-fry carrot and peas, add rice.",
+    "Return the eggs with soy sauce."
+   ]
+  },
+  {
+   "id": "black_bean_tacos",
+   "name": "Black bean tacos",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "cuisine": "western",
+   "prep_minutes": 15,
+   "cost_tier": "high",
+   "items": [
+    {
+     "food_id": "corn_tortilla",
+     "grams": 78.0,
+     "unit_grams": 26.0
+    },
+    {
+     "food_id": "black_beans",
+     "grams": 150.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "salsa",
+     "grams": 40.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "avocado",
+     "grams": 50.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "iceberg",
+     "grams": 30.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Warm beans with cumin.",
+    "Heat tortillas in a dry pan.",
+    "Fill with beans, salsa, avocado and lettuce."
+   ]
+  },
+  {
+   "id": "tempeh_bowl",
+   "name": "Tempeh and sweet potato bowl",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "cuisine": "east_asian",
+   "prep_minutes": 25,
+   "cost_tier": "medium",
+   "items": [
+    {
+     "food_id": "tempeh",
+     "grams": 120.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "sweet_potato",
+     "grams": 150.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "kale",
+     "grams": 40.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "tahini",
+     "grams": 10.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "lemon_juice",
+     "grams": 10.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Roast sweet potato cubes.",
+    "Pan-fry sliced tempeh.",
+    "Serve on kale with a tahini-lemon dressing."
+   ]
+  },
+  {
+   "id": "bean_chili",
+   "name": "Kidney bean chili with rice",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "cuisine": "western",
+   "prep_minutes": 35,
+   "cost_tier": "medium",
+   "items": [
+    {
+     "food_id": "kidney_beans",
+     "grams": 180.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "tomato_sauce",
+     "grams": 120.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "onion",
+     "grams": 50.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "bell_pepper",
+     "grams": 60.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "canola_oil",
+     "grams": 7.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "chili_powder",
+     "grams": 3.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "brown_rice",
+     "grams": 130.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Soften onion and pepper, add spices.",
+    "Add beans and tomato sauce, simmer 20 minutes.",
+    "Serve with brown rice."
+   ]
+  },
+  {
+   "id": "couscous_veg",
+   "name": "Couscous with chickpeas and roast vegetables",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "cuisine": "middle_eastern",
+   "prep_minutes": 25,
+   "cost_tier": "medium",
+   "items": [
+    {
+     "food_id": "couscous",
+     "grams": 160.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "chickpeas",
+     "grams": 120.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "zucchini",
+     "grams": 80.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "bell_pepper",
+     "grams": 60.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "olive_oil",
+     "grams": 8.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "mint",
+     "grams": 3.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Roast the vegetables with olive oil.",
+    "Pour boiling water over couscous, cover 5 minutes.",
+    "Fold in chickpeas, vegetables and mint."
+   ]
+  },
+  {
+   "id": "shawarma_bowl",
+   "name": "Chicken shawarma bowl",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "cuisine": "middle_eastern",
+   "prep_minutes": 30,
+   "cost_tier": "medium",
+   "items": [
+    {
+     "food_id": "chicken_thigh",
+     "grams": 120.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "white_rice",
+     "grams": 130.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "yogurt",
+     "grams": 60.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "cucumber",
+     "grams": 60.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "tomato",
+     "grams": 60.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "curry_powder",
+     "grams": 3.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "olive_oil",
+     "grams": 5.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Marinate chicken in spices and olive oil, then grill.",
+    "Mix yogurt with grated cucumber.",
+    "Serve over rice with tomato and the yogurt sauce."
+   ]
+  },
+  {
+   "id": "spinach_lentil_soup",
+   "name": "Spinach lentil soup",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "cuisine": "middle_eastern",
+   "prep_minutes": 30,
+   "cost_tier": "low",
+   "items": [
+    {
+     "food_id": "lentils",
+     "grams": 200.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "spinach",
+     "grams": 100.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "onion",
+     "grams": 50.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "olive_oil",
+     "grams": 7.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "lemon_juice",
+     "grams": 10.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "cumin",
+     "grams": 2.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "pita",
+     "grams": 60.0,
+     "unit_grams": 60.0
+    }
+   ],
+   "steps": [
+    "Soften onion with cumin in olive oil.",
+    "Add lentils and water, simmer 15 minutes, add spinach.",
+    "Finish with lemon; serve with pita."
+   ]
+  },
+  {
+   "id": "sardine_toast",
+   "name": "Sardines on toast with salad",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "cuisine": "mediterranean",
+   "prep_minutes": 10,
+   "cost_tier": "medium",
+   "items": [
+    {
+     "food_id": "sardines",
+     "grams": 90.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "rye_bread",
+     "grams": 64.0,
+     "unit_grams": 32.0
+    },
+    {
+     "food_id": "tomato",
+     "grams": 80.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "lettuce",
+     "grams": 40.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "lemon_juice",
+     "grams": 10.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Toast the rye bread.",
+    "Top with sardines and lemon.",
+    "Serve with tomato and lettuce."
+   ]
+  },
+  {
+   "id": "mackerel_rice",
+   "name": "Grilled mackerel with rice and salad",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "cuisine": "east_asian",
+   "prep_minutes": 20,
+   "cost_tier": "medium",
+   "items": [
+    {
+     "food_id": "mackerel",
+     "grams": 120.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "white_rice",
+     "grams": 150.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "cucumber",
+     "grams": 80.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "radish",
+     "grams": 40.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "soy_sauce",
+     "grams": 8.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Grill mackerel 4 minutes a side.",
+    "Slice cucumber and radish.",
+    "Serve with rice and a splash of soy sauce."
+   ]
+  },
+  {
+   "id": "beef_meatball_pasta",
+   "name": "Beef meatballs with whole-wheat pasta",
+   "slots": [
+    "lunch",
+    "dinner"
+   ],
+   "cuisine": "mediterranean",
+   "prep_minutes": 35,
+   "cost_tier": "high",
+   "items": [
+    {
+     "food_id": "lean_beef",
+     "grams": 110.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "wholewheat_pasta",
+     "grams": 160.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "tomato_sauce",
+     "grams": 120.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "onion",
+     "grams": 30.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "parmesan",
+     "grams": 8.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Roll seasoned beef into small meatballs and bake 15 minutes.",
+    "Simmer in tomato sauce.",
+    "Serve over pasta with parmesan."
+   ]
+  },
+  {
+   "id": "apple_pb",
+   "name": "Apple with peanut butter",
+   "slots": [
+    "morning_snack",
+    "evening_snack"
+   ],
+   "cuisine": "western",
+   "prep_minutes": 2,
+   "cost_tier": "low",
+   "items": [
+    {
+     "food_id": "apple",
+     "grams": 182.0,
+     "unit_grams": 182.0
+    },
+    {
+     "food_id": "peanut_butter",
+     "grams": 16.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Slice the apple.",
+    "Dip in peanut butter."
+   ]
+  },
+  {
+   "id": "chana_chaat",
+   "name": "Chana chaat",
+   "slots": [
+    "morning_snack",
+    "evening_snack"
+   ],
+   "cuisine": "south_asian",
+   "prep_minutes": 8,
+   "cost_tier": "low",
+   "items": [
+    {
+     "food_id": "chickpeas",
+     "grams": 120.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "onion",
+     "grams": 25.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "tomato",
+     "grams": 40.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "cilantro",
+     "grams": 4.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "lemon_juice",
+     "grams": 10.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Mix chickpeas with chopped onion and tomato.",
+    "Season with chaat masala and lemon.",
+    "Top with coriander."
+   ]
+  },
+  {
+   "id": "mixed_nuts",
+   "name": "Mixed nuts",
+   "slots": [
+    "morning_snack",
+    "evening_snack"
+   ],
+   "cuisine": null,
+   "prep_minutes": 0,
+   "cost_tier": "low",
+   "items": [
+    {
+     "food_id": "almonds",
+     "grams": 15.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "walnuts",
+     "grams": 10.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "pistachios",
+     "grams": 10.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Portion into a small bowl."
+   ]
+  },
+  {
+   "id": "yogurt_honey",
+   "name": "Greek yogurt with honey",
+   "slots": [
+    "morning_snack",
+    "evening_snack"
+   ],
+   "cuisine": "mediterranean",
+   "prep_minutes": 2,
+   "cost_tier": "medium",
+   "items": [
+    {
+     "food_id": "greek_yogurt",
+     "grams": 170.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "honey",
+     "grams": 10.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Spoon yogurt into a bowl.",
+    "Drizzle with honey."
+   ]
+  },
+  {
+   "id": "fruit_chaat",
+   "name": "Fruit chaat",
+   "slots": [
+    "morning_snack",
+    "evening_snack"
+   ],
+   "cuisine": "south_asian",
+   "prep_minutes": 8,
+   "cost_tier": "medium",
+   "items": [
+    {
+     "food_id": "papaya",
+     "grams": 100.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "guava",
+     "grams": 55.0,
+     "unit_grams": 55.0
+    },
+    {
+     "food_id": "pomegranate",
+     "grams": 50.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "lemon_juice",
+     "grams": 5.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Cube the fruit.",
+    "Toss with lemon and a pinch of chaat masala."
+   ]
+  },
+  {
+   "id": "boiled_eggs_snack",
+   "name": "Two boiled eggs",
+   "slots": [
+    "morning_snack",
+    "evening_snack"
+   ],
+   "cuisine": null,
+   "prep_minutes": 10,
+   "cost_tier": "low",
+   "items": [
+    {
+     "food_id": "egg",
+     "grams": 100.0,
+     "unit_grams": 50.0
+    },
+    {
+     "food_id": "black_pepper",
+     "grams": 1.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Boil 9 minutes, cool in water.",
+    "Peel and season with pepper."
+   ]
+  },
+  {
+   "id": "hummus_veg",
+   "name": "Hummus with carrot and cucumber",
+   "slots": [
+    "morning_snack",
+    "evening_snack"
+   ],
+   "cuisine": "middle_eastern",
+   "prep_minutes": 5,
+   "cost_tier": "medium",
+   "items": [
+    {
+     "food_id": "hummus",
+     "grams": 60.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "carrot",
+     "grams": 80.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "cucumber",
+     "grams": 80.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Cut vegetables into sticks.",
+    "Serve with hummus."
+   ]
+  },
+  {
+   "id": "chaas",
+   "name": "Salted chaas (buttermilk)",
+   "slots": [
+    "morning_snack",
+    "evening_snack"
+   ],
+   "cuisine": "south_asian",
+   "prep_minutes": 3,
+   "cost_tier": "low",
+   "items": [
+    {
+     "food_id": "buttermilk",
+     "grams": 245.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "cumin",
+     "grams": 1.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "mint",
+     "grams": 2.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Whisk buttermilk with roasted cumin and salt.",
+    "Add mint and serve chilled."
+   ]
+  },
+  {
+   "id": "rice_cake_pb",
+   "name": "Rice cakes with peanut butter",
+   "slots": [
+    "morning_snack",
+    "evening_snack"
+   ],
+   "cuisine": "western",
+   "prep_minutes": 2,
+   "cost_tier": "low",
+   "items": [
+    {
+     "food_id": "rice_cakes",
+     "grams": 18.0,
+     "unit_grams": 9.0
+    },
+    {
+     "food_id": "peanut_butter",
+     "grams": 16.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "banana",
+     "grams": 118.0,
+     "unit_grams": 118.0
+    }
+   ],
+   "steps": [
+    "Spread peanut butter on the rice cakes.",
+    "Top with banana slices."
+   ]
+  },
+  {
+   "id": "edamame_snack",
+   "name": "Salted edamame",
+   "slots": [
+    "morning_snack",
+    "evening_snack"
+   ],
+   "cuisine": "east_asian",
+   "prep_minutes": 5,
+   "cost_tier": "medium",
+   "items": [
+    {
+     "food_id": "edamame",
+     "grams": 120.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "salt",
+     "grams": 1.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Steam or microwave edamame.",
+    "Sprinkle with salt."
+   ]
+  },
+  {
+   "id": "dates_almonds",
+   "name": "Dates and almonds",
+   "slots": [
+    "morning_snack",
+    "evening_snack"
+   ],
+   "cuisine": "middle_eastern",
+   "prep_minutes": 0,
+   "cost_tier": "medium",
+   "items": [
+    {
+     "food_id": "dates",
+     "grams": 48.0,
+     "unit_grams": 24.0
+    },
+    {
+     "food_id": "almonds",
+     "grams": 15.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Pair each date with almonds."
+   ]
+  },
+  {
+   "id": "popcorn_snack",
+   "name": "Air-popped popcorn",
+   "slots": [
+    "morning_snack",
+    "evening_snack"
+   ],
+   "cuisine": null,
+   "prep_minutes": 5,
+   "cost_tier": "low",
+   "items": [
+    {
+     "food_id": "popcorn",
+     "grams": 25.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "olive_oil",
+     "grams": 3.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Pop the corn in an air popper.",
+    "Toss with a little olive oil and salt."
+   ]
+  },
+  {
+   "id": "moong_salad",
+   "name": "Moong salad",
+   "slots": [
+    "morning_snack",
+    "evening_snack"
+   ],
+   "cuisine": "south_asian",
+   "prep_minutes": 10,
+   "cost_tier": "low",
+   "items": [
+    {
+     "food_id": "mung_beans",
+     "grams": 120.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "tomato",
+     "grams": 40.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "cucumber",
+     "grams": 40.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "lemon_juice",
+     "grams": 10.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "cilantro",
+     "grams": 4.0,
+     "unit_grams": null
+    }
+   ],
+   "steps": [
+    "Mix cooked moong with chopped vegetables.",
+    "Season with lemon, salt and coriander."
+   ]
+  },
+  {
+   "id": "fruit_bowl",
+   "name": "Seasonal fruit bowl",
+   "slots": [
+    "morning_snack",
+    "evening_snack"
+   ],
+   "cuisine": null,
+   "prep_minutes": 5,
+   "cost_tier": "medium",
+   "items": [
+    {
+     "food_id": "orange",
+     "grams": 131.0,
+     "unit_grams": 131.0
+    },
+    {
+     "food_id": "grapes",
+     "grams": 80.0,
+     "unit_grams": null
+    },
+    {
+     "food_id": "kiwi",
+     "grams": 69.0,
+     "unit_grams": 69.0
+    }
+   ],
+   "steps": [
+    "Peel and cut the fruit.",
+    "Serve chilled."
+   ]
+  }
+ ]
+}

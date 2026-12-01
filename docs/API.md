@@ -123,6 +123,14 @@ When the AI is unavailable or its output fails validation after a retry, the rou
 
 Synced tables: everything marked **D** in `docs/DATABASE.md` that is user-owned.
 
+> **As built (Phase 8):** the cursor is the per-user change sequence (a string); pull pages are
+> 500 rows with `has_more`; tombstones are returned both in `deleted` and as rows with
+> `deleted_at`; a push is capped at 2000 rows (`413`). Grocery checks use the id
+> `"<week_start>|<food_id>"`. Built routes: health, auth (all six), users/me (+ export, delete),
+> profiles/me (+ settings, goals, fitness/dietary preferences, limitations, consents), sync,
+> exercises, programs, nutrition/foods, content/version. The remaining routes are listed in
+> `docs/BACKLOG.md` #32.
+
 ---
 
 ## Core schemas (Pydantic v2 ↔ freezed)

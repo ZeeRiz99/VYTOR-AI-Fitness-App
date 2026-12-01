@@ -1,0 +1,4922 @@
+{
+ "content_version": 1,
+ "items": [
+  {
+   "id": "bodyweight_squat",
+   "name": "Bodyweight Squat",
+   "pattern": "squat",
+   "primary_muscles": [
+    "quads",
+    "glutes"
+   ],
+   "secondary_muscles": [
+    "core"
+   ],
+   "equipment": [],
+   "difficulty": "beginner",
+   "is_lower_body": true,
+   "instructions": [
+    "Stand with feet shoulder-width apart, toes slightly out.",
+    "Sit hips back and down until thighs are about parallel.",
+    "Drive through the whole foot to stand tall."
+   ],
+   "common_mistakes": [
+    "Knees caving inward",
+    "Heels lifting off the floor"
+   ],
+   "safety_notes": [
+    "Only go as deep as you can with a neutral back."
+   ],
+   "contraindications": [
+    "knee:deep_flexion"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 12,
+   "default_reps_max": 20,
+   "default_rest_s": 60,
+   "is_timed": false
+  },
+  {
+   "id": "goblet_squat",
+   "name": "Goblet Squat",
+   "pattern": "squat",
+   "primary_muscles": [
+    "quads",
+    "glutes"
+   ],
+   "secondary_muscles": [
+    "core"
+   ],
+   "equipment": [
+    "dumbbell"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": true,
+   "instructions": [
+    "Hold a dumbbell vertically at your chest.",
+    "Squat down between your knees, chest up.",
+    "Stand up, squeezing your glutes at the top."
+   ],
+   "common_mistakes": [
+    "Letting the weight pull you forward",
+    "Rounding the lower back at the bottom"
+   ],
+   "safety_notes": [
+    "Keep elbows inside the knees and the weight close."
+   ],
+   "contraindications": [
+    "knee:deep_flexion"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 8,
+   "default_reps_max": 12,
+   "default_rest_s": 90,
+   "is_timed": false
+  },
+  {
+   "id": "kettlebell_goblet_squat",
+   "name": "Kettlebell Goblet Squat",
+   "pattern": "squat",
+   "primary_muscles": [
+    "quads",
+    "glutes"
+   ],
+   "secondary_muscles": [
+    "core"
+   ],
+   "equipment": [
+    "kettlebell"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": true,
+   "instructions": [
+    "Hold the kettlebell by the horns at chest height.",
+    "Squat down with knees tracking over toes.",
+    "Push the floor away to stand."
+   ],
+   "common_mistakes": [
+    "Shrugging the shoulders",
+    "Shifting weight onto the toes"
+   ],
+   "safety_notes": [
+    "Choose a weight you can hold with a straight back."
+   ],
+   "contraindications": [
+    "knee:deep_flexion"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 8,
+   "default_reps_max": 12,
+   "default_rest_s": 90,
+   "is_timed": false
+  },
+  {
+   "id": "dumbbell_front_squat",
+   "name": "Dumbbell Front Squat",
+   "pattern": "squat",
+   "primary_muscles": [
+    "quads",
+    "glutes"
+   ],
+   "secondary_muscles": [
+    "core"
+   ],
+   "equipment": [
+    "dumbbell"
+   ],
+   "difficulty": "intermediate",
+   "is_lower_body": true,
+   "instructions": [
+    "Rest two dumbbells on your shoulders, elbows high.",
+    "Squat down keeping the torso upright.",
+    "Drive up, keeping elbows lifted."
+   ],
+   "common_mistakes": [
+    "Elbows dropping",
+    "Cutting depth short"
+   ],
+   "safety_notes": [
+    "Set the dumbbells down on your thighs, not by dropping them."
+   ],
+   "contraindications": [
+    "knee:deep_flexion"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 8,
+   "default_reps_max": 12,
+   "default_rest_s": 90,
+   "is_timed": false
+  },
+  {
+   "id": "barbell_back_squat",
+   "name": "Barbell Back Squat",
+   "pattern": "squat",
+   "primary_muscles": [
+    "quads",
+    "glutes"
+   ],
+   "secondary_muscles": [
+    "hamstrings",
+    "core"
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "difficulty": "intermediate",
+   "is_lower_body": true,
+   "instructions": [
+    "Set the bar on your upper back, hands just outside shoulders.",
+    "Brace, then sit down and back to parallel.",
+    "Drive up, keeping chest and hips rising together."
+   ],
+   "common_mistakes": [
+    "Hips shooting up first",
+    "Losing the brace at the bottom"
+   ],
+   "safety_notes": [
+    "Use safety pins or a spotter for heavy sets."
+   ],
+   "contraindications": [
+    "knee:deep_flexion",
+    "lower_back:axial_load"
+   ],
+   "default_sets": 4,
+   "default_reps_min": 5,
+   "default_reps_max": 8,
+   "default_rest_s": 150,
+   "is_timed": false
+  },
+  {
+   "id": "barbell_front_squat",
+   "name": "Barbell Front Squat",
+   "pattern": "squat",
+   "primary_muscles": [
+    "quads"
+   ],
+   "secondary_muscles": [
+    "glutes",
+    "core"
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "difficulty": "advanced",
+   "is_lower_body": true,
+   "instructions": [
+    "Rest the bar on the front of your shoulders, elbows high.",
+    "Squat straight down, torso tall.",
+    "Drive up through mid-foot."
+   ],
+   "common_mistakes": [
+    "Elbows dropping and the bar rolling forward",
+    "Rounding the upper back"
+   ],
+   "safety_notes": [
+    "Work on wrist and upper-back mobility before going heavy."
+   ],
+   "contraindications": [
+    "knee:deep_flexion",
+    "wrist:loaded_extension",
+    "lower_back:axial_load"
+   ],
+   "default_sets": 4,
+   "default_reps_min": 4,
+   "default_reps_max": 6,
+   "default_rest_s": 150,
+   "is_timed": false
+  },
+  {
+   "id": "box_squat",
+   "name": "Box Squat",
+   "pattern": "squat",
+   "primary_muscles": [
+    "quads",
+    "glutes"
+   ],
+   "secondary_muscles": [
+    "hamstrings"
+   ],
+   "equipment": [
+    "bench"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": true,
+   "instructions": [
+    "Stand in front of a bench, feet shoulder-width.",
+    "Sit back until you lightly touch the bench.",
+    "Stand up without rocking."
+   ],
+   "common_mistakes": [
+    "Dropping onto the box",
+    "Rocking forward to stand"
+   ],
+   "safety_notes": [
+    "Pick a box height that keeps your back neutral."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 10,
+   "default_reps_max": 15,
+   "default_rest_s": 60,
+   "is_timed": false
+  },
+  {
+   "id": "leg_press",
+   "name": "Leg Press",
+   "pattern": "squat",
+   "primary_muscles": [
+    "quads",
+    "glutes"
+   ],
+   "secondary_muscles": [
+    "hamstrings"
+   ],
+   "equipment": [
+    "machine"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": true,
+   "instructions": [
+    "Sit with your back flat, feet hip-width on the platform.",
+    "Lower the platform until knees are about 90°.",
+    "Press back up without locking the knees."
+   ],
+   "common_mistakes": [
+    "Lower back peeling off the pad",
+    "Locking out the knees hard"
+   ],
+   "safety_notes": [
+    "Always use the machine stops."
+   ],
+   "contraindications": [
+    "knee:deep_flexion"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 8,
+   "default_reps_max": 12,
+   "default_rest_s": 90,
+   "is_timed": false
+  },
+  {
+   "id": "hack_squat",
+   "name": "Hack Squat",
+   "pattern": "squat",
+   "primary_muscles": [
+    "quads"
+   ],
+   "secondary_muscles": [
+    "glutes"
+   ],
+   "equipment": [
+    "machine"
+   ],
+   "difficulty": "intermediate",
+   "is_lower_body": true,
+   "instructions": [
+    "Set shoulders under the pads, feet mid-platform.",
+    "Squat down under control.",
+    "Drive up through the heels."
+   ],
+   "common_mistakes": [
+    "Heels lifting",
+    "Bouncing at the bottom"
+   ],
+   "safety_notes": [
+    "Release the safety handles only when set."
+   ],
+   "contraindications": [
+    "knee:deep_flexion"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 8,
+   "default_reps_max": 10,
+   "default_rest_s": 120,
+   "is_timed": false
+  },
+  {
+   "id": "band_squat",
+   "name": "Banded Squat",
+   "pattern": "squat",
+   "primary_muscles": [
+    "quads",
+    "glutes"
+   ],
+   "secondary_muscles": [
+    "core"
+   ],
+   "equipment": [
+    "band"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": true,
+   "instructions": [
+    "Stand on the band, handles or loop at shoulders.",
+    "Squat down with chest up.",
+    "Stand tall against the band tension."
+   ],
+   "common_mistakes": [
+    "Letting the band pull you forward",
+    "Knees caving in"
+   ],
+   "safety_notes": [
+    "Check the band for tears before every session."
+   ],
+   "contraindications": [
+    "knee:deep_flexion"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 12,
+   "default_reps_max": 15,
+   "default_rest_s": 60,
+   "is_timed": false
+  },
+  {
+   "id": "sumo_squat",
+   "name": "Dumbbell Sumo Squat",
+   "pattern": "squat",
+   "primary_muscles": [
+    "glutes",
+    "quads"
+   ],
+   "secondary_muscles": [
+    "hips"
+   ],
+   "equipment": [
+    "dumbbell"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": true,
+   "instructions": [
+    "Take a wide stance, toes turned out, dumbbell hanging between legs.",
+    "Squat down, pushing knees out over toes.",
+    "Stand and squeeze glutes."
+   ],
+   "common_mistakes": [
+    "Knees collapsing inward",
+    "Leaning far forward"
+   ],
+   "safety_notes": [
+    "Widen the stance only as far as feels comfortable for your hips."
+   ],
+   "contraindications": [
+    "hip:deep_flexion"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 8,
+   "default_reps_max": 12,
+   "default_rest_s": 75,
+   "is_timed": false
+  },
+  {
+   "id": "wall_sit",
+   "name": "Wall Sit",
+   "pattern": "squat",
+   "primary_muscles": [
+    "quads"
+   ],
+   "secondary_muscles": [
+    "glutes"
+   ],
+   "equipment": [],
+   "difficulty": "beginner",
+   "is_lower_body": true,
+   "instructions": [
+    "Lean your back flat against a wall.",
+    "Slide down until knees are near 90°.",
+    "Hold, breathing steadily."
+   ],
+   "common_mistakes": [
+    "Knees past the toes",
+    "Holding your breath"
+   ],
+   "safety_notes": [
+    "Come up if you feel sharp knee pain."
+   ],
+   "contraindications": [
+    "knee:deep_flexion"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 30,
+   "default_reps_max": 60,
+   "default_rest_s": 45,
+   "is_timed": true
+  },
+  {
+   "id": "jump_squat",
+   "name": "Jump Squat",
+   "pattern": "squat",
+   "primary_muscles": [
+    "quads",
+    "glutes"
+   ],
+   "secondary_muscles": [
+    "calves"
+   ],
+   "equipment": [],
+   "difficulty": "intermediate",
+   "is_lower_body": true,
+   "instructions": [
+    "Squat to a comfortable depth.",
+    "Jump up explosively.",
+    "Land softly and sink straight into the next rep."
+   ],
+   "common_mistakes": [
+    "Stiff-legged landings",
+    "Knees caving on landing"
+   ],
+   "safety_notes": [
+    "Skip on sore knees or ankles; land quietly."
+   ],
+   "contraindications": [
+    "knee:impact",
+    "ankle:impact"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 8,
+   "default_reps_max": 12,
+   "default_rest_s": 60,
+   "is_timed": false
+  },
+  {
+   "id": "assisted_pistol_squat",
+   "name": "Assisted Pistol Squat",
+   "pattern": "squat",
+   "primary_muscles": [
+    "quads",
+    "glutes"
+   ],
+   "secondary_muscles": [
+    "core"
+   ],
+   "equipment": [],
+   "difficulty": "advanced",
+   "is_lower_body": true,
+   "instructions": [
+    "Hold a door frame or post, one leg out in front.",
+    "Lower slowly on one leg as far as you control.",
+    "Use the support lightly to stand."
+   ],
+   "common_mistakes": [
+    "Collapsing at the bottom",
+    "Heel lifting"
+   ],
+   "safety_notes": [
+    "Build up depth gradually over weeks."
+   ],
+   "contraindications": [
+    "knee:deep_flexion"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 5,
+   "default_reps_max": 8,
+   "default_rest_s": 90,
+   "is_timed": false
+  },
+  {
+   "id": "dumbbell_rdl",
+   "name": "Dumbbell Romanian Deadlift",
+   "pattern": "hinge",
+   "primary_muscles": [
+    "hamstrings",
+    "glutes"
+   ],
+   "secondary_muscles": [
+    "back"
+   ],
+   "equipment": [
+    "dumbbell"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": true,
+   "instructions": [
+    "Hold dumbbells in front of your thighs, knees soft.",
+    "Push hips back, sliding weights down your legs.",
+    "Stop when you feel a hamstring stretch, then stand."
+   ],
+   "common_mistakes": [
+    "Rounding the back",
+    "Bending the knees into a squat"
+   ],
+   "safety_notes": [
+    "Keep the weights close to your legs."
+   ],
+   "contraindications": [
+    "lower_back:loaded_flexion"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 8,
+   "default_reps_max": 12,
+   "default_rest_s": 90,
+   "is_timed": false
+  },
+  {
+   "id": "barbell_rdl",
+   "name": "Barbell Romanian Deadlift",
+   "pattern": "hinge",
+   "primary_muscles": [
+    "hamstrings",
+    "glutes"
+   ],
+   "secondary_muscles": [
+    "back",
+    "forearms"
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "difficulty": "intermediate",
+   "is_lower_body": true,
+   "instructions": [
+    "Stand tall with the bar at your hips.",
+    "Hinge back, bar close to your legs.",
+    "Drive hips forward to stand."
+   ],
+   "common_mistakes": [
+    "Bar drifting away from the legs",
+    "Over-arching at the top"
+   ],
+   "safety_notes": [
+    "Brace your core before every rep."
+   ],
+   "contraindications": [
+    "lower_back:loaded_flexion"
+   ],
+   "default_sets": 4,
+   "default_reps_min": 6,
+   "default_reps_max": 10,
+   "default_rest_s": 120,
+   "is_timed": false
+  },
+  {
+   "id": "barbell_deadlift",
+   "name": "Barbell Deadlift",
+   "pattern": "hinge",
+   "primary_muscles": [
+    "glutes",
+    "hamstrings",
+    "back"
+   ],
+   "secondary_muscles": [
+    "quads",
+    "forearms",
+    "core"
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "difficulty": "advanced",
+   "is_lower_body": true,
+   "instructions": [
+    "Stand with mid-foot under the bar, grip just outside the legs.",
+    "Brace, pull the slack out, push the floor away.",
+    "Lock out with glutes, then lower under control."
+   ],
+   "common_mistakes": [
+    "Jerking the bar off the floor",
+    "Rounding the lower back"
+   ],
+   "safety_notes": [
+    "Learn the hinge with lighter weights first."
+   ],
+   "contraindications": [
+    "lower_back:loaded_flexion",
+    "lower_back:axial_load"
+   ],
+   "default_sets": 4,
+   "default_reps_min": 3,
+   "default_reps_max": 5,
+   "default_rest_s": 180,
+   "is_timed": false
+  },
+  {
+   "id": "kettlebell_deadlift",
+   "name": "Kettlebell Deadlift",
+   "pattern": "hinge",
+   "primary_muscles": [
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary_muscles": [
+    "back"
+   ],
+   "equipment": [
+    "kettlebell"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": true,
+   "instructions": [
+    "Stand over the kettlebell, feet hip-width.",
+    "Hinge and grip the handle with a flat back.",
+    "Stand tall, then lower with the same hinge."
+   ],
+   "common_mistakes": [
+    "Squatting instead of hinging",
+    "Rounding the back"
+   ],
+   "safety_notes": [
+    "Keep the kettlebell between your feet."
+   ],
+   "contraindications": [
+    "lower_back:loaded_flexion"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 10,
+   "default_reps_max": 15,
+   "default_rest_s": 75,
+   "is_timed": false
+  },
+  {
+   "id": "kettlebell_swing",
+   "name": "Kettlebell Swing",
+   "pattern": "hinge",
+   "primary_muscles": [
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary_muscles": [
+    "core",
+    "shoulders"
+   ],
+   "equipment": [
+    "kettlebell"
+   ],
+   "difficulty": "intermediate",
+   "is_lower_body": true,
+   "instructions": [
+    "Hike the kettlebell back between your legs.",
+    "Snap your hips forward to float it to chest height.",
+    "Let it fall back and hinge again."
+   ],
+   "common_mistakes": [
+    "Squatting the swing",
+    "Lifting with the arms"
+   ],
+   "safety_notes": [
+    "Clear the space around you before swinging."
+   ],
+   "contraindications": [
+    "lower_back:loaded_flexion"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 12,
+   "default_reps_max": 20,
+   "default_rest_s": 60,
+   "is_timed": false
+  },
+  {
+   "id": "glute_bridge",
+   "name": "Glute Bridge",
+   "pattern": "hinge",
+   "primary_muscles": [
+    "glutes"
+   ],
+   "secondary_muscles": [
+    "hamstrings",
+    "core"
+   ],
+   "equipment": [],
+   "difficulty": "beginner",
+   "is_lower_body": true,
+   "instructions": [
+    "Lie on your back, knees bent, feet flat.",
+    "Press through your heels to lift hips.",
+    "Squeeze glutes at the top, lower slowly."
+   ],
+   "common_mistakes": [
+    "Arching the lower back",
+    "Pushing through the toes"
+   ],
+   "safety_notes": [
+    "Keep ribs down to protect the lower back."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 12,
+   "default_reps_max": 20,
+   "default_rest_s": 45,
+   "is_timed": false
+  },
+  {
+   "id": "single_leg_glute_bridge",
+   "name": "Single-Leg Glute Bridge",
+   "pattern": "hinge",
+   "primary_muscles": [
+    "glutes"
+   ],
+   "secondary_muscles": [
+    "hamstrings",
+    "core"
+   ],
+   "equipment": [],
+   "difficulty": "intermediate",
+   "is_lower_body": true,
+   "instructions": [
+    "Lie down with one knee bent, the other leg extended.",
+    "Lift hips by pressing through the planted heel.",
+    "Lower slowly; switch sides."
+   ],
+   "common_mistakes": [
+    "Hips tilting to one side",
+    "Arching the back"
+   ],
+   "safety_notes": [
+    "Move slowly and keep the pelvis level."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 8,
+   "default_reps_max": 12,
+   "default_rest_s": 45,
+   "is_timed": false
+  },
+  {
+   "id": "barbell_hip_thrust",
+   "name": "Barbell Hip Thrust",
+   "pattern": "hinge",
+   "primary_muscles": [
+    "glutes"
+   ],
+   "secondary_muscles": [
+    "hamstrings"
+   ],
+   "equipment": [
+    "barbell",
+    "bench"
+   ],
+   "difficulty": "intermediate",
+   "is_lower_body": true,
+   "instructions": [
+    "Sit with upper back on a bench, bar over hips (use a pad).",
+    "Drive hips up until torso is level.",
+    "Pause, then lower under control."
+   ],
+   "common_mistakes": [
+    "Over-arching the lower back",
+    "Feet too far forward"
+   ],
+   "safety_notes": [
+    "Pad the bar to protect your hips."
+   ],
+   "contraindications": [],
+   "default_sets": 4,
+   "default_reps_min": 8,
+   "default_reps_max": 12,
+   "default_rest_s": 90,
+   "is_timed": false
+  },
+  {
+   "id": "dumbbell_hip_thrust",
+   "name": "Dumbbell Hip Thrust",
+   "pattern": "hinge",
+   "primary_muscles": [
+    "glutes"
+   ],
+   "secondary_muscles": [
+    "hamstrings"
+   ],
+   "equipment": [
+    "dumbbell",
+    "bench"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": true,
+   "instructions": [
+    "Rest upper back on a bench, dumbbell on hips.",
+    "Drive hips up, chin tucked.",
+    "Squeeze, then lower."
+   ],
+   "common_mistakes": [
+    "Pushing through the toes",
+    "Hyperextending at the top"
+   ],
+   "safety_notes": [
+    "Hold the dumbbell steady with both hands."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 10,
+   "default_reps_max": 15,
+   "default_rest_s": 75,
+   "is_timed": false
+  },
+  {
+   "id": "band_good_morning",
+   "name": "Banded Good Morning",
+   "pattern": "hinge",
+   "primary_muscles": [
+    "hamstrings",
+    "glutes"
+   ],
+   "secondary_muscles": [
+    "back"
+   ],
+   "equipment": [
+    "band"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": true,
+   "instructions": [
+    "Stand on the band, loop it behind your neck/upper back.",
+    "Hinge forward with soft knees.",
+    "Stand up against the band."
+   ],
+   "common_mistakes": [
+    "Rounding the back",
+    "Bending the knees too much"
+   ],
+   "safety_notes": [
+    "Keep the band on the upper back, not the neck."
+   ],
+   "contraindications": [
+    "lower_back:loaded_flexion"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 12,
+   "default_reps_max": 15,
+   "default_rest_s": 60,
+   "is_timed": false
+  },
+  {
+   "id": "cable_pull_through",
+   "name": "Cable Pull-Through",
+   "pattern": "hinge",
+   "primary_muscles": [
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary_muscles": [
+    "core"
+   ],
+   "equipment": [
+    "cable"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": true,
+   "instructions": [
+    "Face away from a low cable, rope between your legs.",
+    "Hinge back, letting the rope pass through.",
+    "Drive hips forward to stand tall."
+   ],
+   "common_mistakes": [
+    "Pulling with the arms",
+    "Squatting down"
+   ],
+   "safety_notes": [
+    "Step far enough away to keep tension."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 12,
+   "default_reps_max": 15,
+   "default_rest_s": 60,
+   "is_timed": false
+  },
+  {
+   "id": "back_extension",
+   "name": "45° Back Extension",
+   "pattern": "hinge",
+   "primary_muscles": [
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary_muscles": [
+    "back"
+   ],
+   "equipment": [
+    "machine"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": true,
+   "instructions": [
+    "Set the pad just below your hips.",
+    "Hinge down with a flat back.",
+    "Lift until your body is in a straight line."
+   ],
+   "common_mistakes": [
+    "Hyperextending at the top",
+    "Swinging"
+   ],
+   "safety_notes": [
+    "Stop at a straight line, not beyond."
+   ],
+   "contraindications": [
+    "lower_back:loaded_flexion"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 10,
+   "default_reps_max": 15,
+   "default_rest_s": 60,
+   "is_timed": false
+  },
+  {
+   "id": "single_leg_rdl",
+   "name": "Single-Leg Romanian Deadlift",
+   "pattern": "hinge",
+   "primary_muscles": [
+    "hamstrings",
+    "glutes"
+   ],
+   "secondary_muscles": [
+    "core"
+   ],
+   "equipment": [
+    "dumbbell"
+   ],
+   "difficulty": "intermediate",
+   "is_lower_body": true,
+   "instructions": [
+    "Hold a dumbbell, balance on one leg.",
+    "Hinge forward, free leg reaching back.",
+    "Return to standing; switch sides."
+   ],
+   "common_mistakes": [
+    "Hips opening to the side",
+    "Rounding the back"
+   ],
+   "safety_notes": [
+    "Use a wall for balance at first."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 8,
+   "default_reps_max": 10,
+   "default_rest_s": 60,
+   "is_timed": false
+  },
+  {
+   "id": "reverse_lunge",
+   "name": "Reverse Lunge",
+   "pattern": "lunge",
+   "primary_muscles": [
+    "quads",
+    "glutes"
+   ],
+   "secondary_muscles": [
+    "hamstrings",
+    "core"
+   ],
+   "equipment": [],
+   "difficulty": "beginner",
+   "is_lower_body": true,
+   "instructions": [
+    "Stand tall, step one foot back.",
+    "Lower until both knees are near 90°.",
+    "Push through the front foot to return."
+   ],
+   "common_mistakes": [
+    "Front knee caving in",
+    "Leaning far forward"
+   ],
+   "safety_notes": [
+    "Gentler on the knees than forward lunges."
+   ],
+   "contraindications": [
+    "knee:deep_flexion"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 10,
+   "default_reps_max": 12,
+   "default_rest_s": 60,
+   "is_timed": false
+  },
+  {
+   "id": "split_squat",
+   "name": "Split Squat",
+   "pattern": "lunge",
+   "primary_muscles": [
+    "quads",
+    "glutes"
+   ],
+   "secondary_muscles": [
+    "core"
+   ],
+   "equipment": [],
+   "difficulty": "beginner",
+   "is_lower_body": true,
+   "instructions": [
+    "Stand in a long split stance.",
+    "Lower the back knee toward the floor.",
+    "Drive up through the front heel."
+   ],
+   "common_mistakes": [
+    "Stance too short",
+    "Torso collapsing forward"
+   ],
+   "safety_notes": [
+    "Hold a wall for balance if needed."
+   ],
+   "contraindications": [
+    "knee:deep_flexion"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 10,
+   "default_reps_max": 12,
+   "default_rest_s": 60,
+   "is_timed": false
+  },
+  {
+   "id": "walking_lunge",
+   "name": "Dumbbell Walking Lunge",
+   "pattern": "lunge",
+   "primary_muscles": [
+    "quads",
+    "glutes"
+   ],
+   "secondary_muscles": [
+    "hamstrings",
+    "core"
+   ],
+   "equipment": [
+    "dumbbell"
+   ],
+   "difficulty": "intermediate",
+   "is_lower_body": true,
+   "instructions": [
+    "Hold dumbbells at your sides.",
+    "Step forward into a lunge.",
+    "Bring the back foot through into the next step."
+   ],
+   "common_mistakes": [
+    "Short, choppy steps",
+    "Knee slamming the floor"
+   ],
+   "safety_notes": [
+    "Make sure you have a clear path."
+   ],
+   "contraindications": [
+    "knee:deep_flexion"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 10,
+   "default_reps_max": 12,
+   "default_rest_s": 75,
+   "is_timed": false
+  },
+  {
+   "id": "bulgarian_split_squat",
+   "name": "Bulgarian Split Squat",
+   "pattern": "lunge",
+   "primary_muscles": [
+    "quads",
+    "glutes"
+   ],
+   "secondary_muscles": [
+    "hamstrings",
+    "core"
+   ],
+   "equipment": [
+    "dumbbell",
+    "bench"
+   ],
+   "difficulty": "intermediate",
+   "is_lower_body": true,
+   "instructions": [
+    "Rest your back foot on a bench, dumbbells at sides.",
+    "Lower straight down on the front leg.",
+    "Drive up through the front heel."
+   ],
+   "common_mistakes": [
+    "Front foot too close to the bench",
+    "Bouncing"
+   ],
+   "safety_notes": [
+    "Start with bodyweight to find your balance."
+   ],
+   "contraindications": [
+    "knee:deep_flexion"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 8,
+   "default_reps_max": 10,
+   "default_rest_s": 90,
+   "is_timed": false
+  },
+  {
+   "id": "step_up",
+   "name": "Step-Up",
+   "pattern": "lunge",
+   "primary_muscles": [
+    "quads",
+    "glutes"
+   ],
+   "secondary_muscles": [
+    "calves"
+   ],
+   "equipment": [
+    "bench"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": true,
+   "instructions": [
+    "Place one foot fully on a sturdy bench or step.",
+    "Drive through that foot to stand on top.",
+    "Step down slowly; switch sides."
+   ],
+   "common_mistakes": [
+    "Pushing off the back foot",
+    "Knee caving on the way up"
+   ],
+   "safety_notes": [
+    "Use a stable box that cannot slide."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 10,
+   "default_reps_max": 12,
+   "default_rest_s": 60,
+   "is_timed": false
+  },
+  {
+   "id": "dumbbell_step_up",
+   "name": "Dumbbell Step-Up",
+   "pattern": "lunge",
+   "primary_muscles": [
+    "quads",
+    "glutes"
+   ],
+   "secondary_muscles": [
+    "core"
+   ],
+   "equipment": [
+    "dumbbell",
+    "bench"
+   ],
+   "difficulty": "intermediate",
+   "is_lower_body": true,
+   "instructions": [
+    "Hold dumbbells, one foot on the bench.",
+    "Stand up onto the bench under control.",
+    "Lower slowly; alternate legs."
+   ],
+   "common_mistakes": [
+    "Jumping off the floor",
+    "Leaning forward"
+   ],
+   "safety_notes": [
+    "Keep the full foot on the bench."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 8,
+   "default_reps_max": 12,
+   "default_rest_s": 75,
+   "is_timed": false
+  },
+  {
+   "id": "lateral_lunge",
+   "name": "Lateral Lunge",
+   "pattern": "lunge",
+   "primary_muscles": [
+    "glutes",
+    "quads"
+   ],
+   "secondary_muscles": [
+    "hips"
+   ],
+   "equipment": [],
+   "difficulty": "beginner",
+   "is_lower_body": true,
+   "instructions": [
+    "Step wide to one side.",
+    "Sit back into that hip, other leg straight.",
+    "Push back to the middle."
+   ],
+   "common_mistakes": [
+    "Knee past the toes",
+    "Rounding the back"
+   ],
+   "safety_notes": [
+    "Only go as wide as feels comfortable."
+   ],
+   "contraindications": [
+    "knee:deep_flexion"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 8,
+   "default_reps_max": 12,
+   "default_rest_s": 60,
+   "is_timed": false
+  },
+  {
+   "id": "curtsy_lunge",
+   "name": "Curtsy Lunge",
+   "pattern": "lunge",
+   "primary_muscles": [
+    "glutes",
+    "quads"
+   ],
+   "secondary_muscles": [
+    "hips"
+   ],
+   "equipment": [],
+   "difficulty": "beginner",
+   "is_lower_body": true,
+   "instructions": [
+    "Step one leg diagonally behind the other.",
+    "Lower with hips square.",
+    "Return to standing."
+   ],
+   "common_mistakes": [
+    "Twisting the hips",
+    "Front knee collapsing"
+   ],
+   "safety_notes": [
+    "Skip if it strains your knees."
+   ],
+   "contraindications": [
+    "knee:deep_flexion"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 10,
+   "default_reps_max": 12,
+   "default_rest_s": 60,
+   "is_timed": false
+  },
+  {
+   "id": "barbell_reverse_lunge",
+   "name": "Barbell Reverse Lunge",
+   "pattern": "lunge",
+   "primary_muscles": [
+    "quads",
+    "glutes"
+   ],
+   "secondary_muscles": [
+    "core"
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "difficulty": "advanced",
+   "is_lower_body": true,
+   "instructions": [
+    "Bar on your upper back, step back into a lunge.",
+    "Lower under control.",
+    "Drive back to standing."
+   ],
+   "common_mistakes": [
+    "Losing balance sideways",
+    "Rushing reps"
+   ],
+   "safety_notes": [
+    "Use a rack and a moderate weight."
+   ],
+   "contraindications": [
+    "knee:deep_flexion",
+    "lower_back:axial_load"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 6,
+   "default_reps_max": 10,
+   "default_rest_s": 120,
+   "is_timed": false
+  },
+  {
+   "id": "forward_lunge",
+   "name": "Forward Lunge",
+   "pattern": "lunge",
+   "primary_muscles": [
+    "quads",
+    "glutes"
+   ],
+   "secondary_muscles": [
+    "core"
+   ],
+   "equipment": [],
+   "difficulty": "beginner",
+   "is_lower_body": true,
+   "instructions": [
+    "Step forward into a lunge.",
+    "Lower both knees to about 90°.",
+    "Push back to the start."
+   ],
+   "common_mistakes": [
+    "Knee crashing forward",
+    "Short steps"
+   ],
+   "safety_notes": [
+    "Step softly; choose reverse lunges if knees complain."
+   ],
+   "contraindications": [
+    "knee:deep_flexion",
+    "knee:impact"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 10,
+   "default_reps_max": 12,
+   "default_rest_s": 60,
+   "is_timed": false
+  },
+  {
+   "id": "push_up",
+   "name": "Push-Up",
+   "pattern": "horizontalPush",
+   "primary_muscles": [
+    "chest",
+    "triceps"
+   ],
+   "secondary_muscles": [
+    "shoulders",
+    "core"
+   ],
+   "equipment": [],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Hands under shoulders, body in a straight line.",
+    "Lower your chest to just above the floor.",
+    "Press back up."
+   ],
+   "common_mistakes": [
+    "Hips sagging",
+    "Elbows flared straight out"
+   ],
+   "safety_notes": [
+    "Elevate your hands to make it easier."
+   ],
+   "contraindications": [
+    "wrist:loaded_extension"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 8,
+   "default_reps_max": 15,
+   "default_rest_s": 60,
+   "is_timed": false
+  },
+  {
+   "id": "incline_push_up",
+   "name": "Incline Push-Up",
+   "pattern": "horizontalPush",
+   "primary_muscles": [
+    "chest",
+    "triceps"
+   ],
+   "secondary_muscles": [
+    "shoulders"
+   ],
+   "equipment": [],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Place hands on a table, bench or wall.",
+    "Lower your chest toward it, body straight.",
+    "Press away."
+   ],
+   "common_mistakes": [
+    "Head dropping",
+    "Hips piking"
+   ],
+   "safety_notes": [
+    "The higher the hands, the easier it is."
+   ],
+   "contraindications": [
+    "wrist:loaded_extension"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 10,
+   "default_reps_max": 15,
+   "default_rest_s": 60,
+   "is_timed": false
+  },
+  {
+   "id": "knee_push_up",
+   "name": "Knee Push-Up",
+   "pattern": "horizontalPush",
+   "primary_muscles": [
+    "chest",
+    "triceps"
+   ],
+   "secondary_muscles": [
+    "shoulders",
+    "core"
+   ],
+   "equipment": [],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Kneel with hands under shoulders.",
+    "Lower with a straight line from knees to head.",
+    "Press up."
+   ],
+   "common_mistakes": [
+    "Bending at the hips",
+    "Half reps"
+   ],
+   "safety_notes": [
+    "Pad your knees on a mat."
+   ],
+   "contraindications": [
+    "wrist:loaded_extension"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 10,
+   "default_reps_max": 15,
+   "default_rest_s": 45,
+   "is_timed": false
+  },
+  {
+   "id": "diamond_push_up",
+   "name": "Diamond Push-Up",
+   "pattern": "horizontalPush",
+   "primary_muscles": [
+    "triceps",
+    "chest"
+   ],
+   "secondary_muscles": [
+    "shoulders"
+   ],
+   "equipment": [],
+   "difficulty": "intermediate",
+   "is_lower_body": false,
+   "instructions": [
+    "Hands close together under your chest.",
+    "Lower with elbows close to the body.",
+    "Press up fully."
+   ],
+   "common_mistakes": [
+    "Elbows flaring",
+    "Sagging hips"
+   ],
+   "safety_notes": [
+    "Stop if your wrists or elbows hurt."
+   ],
+   "contraindications": [
+    "wrist:loaded_extension",
+    "elbow:loaded_flexion"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 6,
+   "default_reps_max": 12,
+   "default_rest_s": 60,
+   "is_timed": false
+  },
+  {
+   "id": "dumbbell_bench_press",
+   "name": "Dumbbell Bench Press",
+   "pattern": "horizontalPush",
+   "primary_muscles": [
+    "chest",
+    "triceps"
+   ],
+   "secondary_muscles": [
+    "shoulders"
+   ],
+   "equipment": [
+    "dumbbell",
+    "bench"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Lie on a bench, dumbbells above your chest.",
+    "Lower to chest level, elbows at ~45°.",
+    "Press up and slightly together."
+   ],
+   "common_mistakes": [
+    "Bouncing the weights",
+    "Elbows flared at 90°"
+   ],
+   "safety_notes": [
+    "Lower the dumbbells to your chest before sitting up."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 8,
+   "default_reps_max": 12,
+   "default_rest_s": 90,
+   "is_timed": false
+  },
+  {
+   "id": "barbell_bench_press",
+   "name": "Barbell Bench Press",
+   "pattern": "horizontalPush",
+   "primary_muscles": [
+    "chest",
+    "triceps"
+   ],
+   "secondary_muscles": [
+    "shoulders"
+   ],
+   "equipment": [
+    "barbell",
+    "bench"
+   ],
+   "difficulty": "intermediate",
+   "is_lower_body": false,
+   "instructions": [
+    "Lie with eyes under the bar, feet planted.",
+    "Lower the bar to mid-chest.",
+    "Press up and slightly back."
+   ],
+   "common_mistakes": [
+    "Bouncing off the chest",
+    "Lifting the hips"
+   ],
+   "safety_notes": [
+    "Always use a spotter or safety arms."
+   ],
+   "contraindications": [
+    "shoulder:deep_extension"
+   ],
+   "default_sets": 4,
+   "default_reps_min": 5,
+   "default_reps_max": 8,
+   "default_rest_s": 150,
+   "is_timed": false
+  },
+  {
+   "id": "incline_dumbbell_press",
+   "name": "Incline Dumbbell Press",
+   "pattern": "horizontalPush",
+   "primary_muscles": [
+    "chest",
+    "shoulders"
+   ],
+   "secondary_muscles": [
+    "triceps"
+   ],
+   "equipment": [
+    "dumbbell",
+    "bench"
+   ],
+   "difficulty": "intermediate",
+   "is_lower_body": false,
+   "instructions": [
+    "Set the bench to 30–45°.",
+    "Lower dumbbells to upper chest.",
+    "Press up over the shoulders."
+   ],
+   "common_mistakes": [
+    "Bench too steep",
+    "Arching off the bench"
+   ],
+   "safety_notes": [
+    "Use a spotter for heavy sets."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 8,
+   "default_reps_max": 12,
+   "default_rest_s": 90,
+   "is_timed": false
+  },
+  {
+   "id": "machine_chest_press",
+   "name": "Machine Chest Press",
+   "pattern": "horizontalPush",
+   "primary_muscles": [
+    "chest",
+    "triceps"
+   ],
+   "secondary_muscles": [
+    "shoulders"
+   ],
+   "equipment": [
+    "machine"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Adjust the seat so handles are at chest height.",
+    "Press forward without locking elbows.",
+    "Return slowly."
+   ],
+   "common_mistakes": [
+    "Shoulders rolling forward",
+    "Slamming the stack"
+   ],
+   "safety_notes": [
+    "Set the seat height before loading."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 8,
+   "default_reps_max": 12,
+   "default_rest_s": 75,
+   "is_timed": false
+  },
+  {
+   "id": "cable_chest_fly",
+   "name": "Cable Chest Fly",
+   "pattern": "horizontalPush",
+   "primary_muscles": [
+    "chest"
+   ],
+   "secondary_muscles": [
+    "shoulders"
+   ],
+   "equipment": [
+    "cable"
+   ],
+   "difficulty": "intermediate",
+   "is_lower_body": false,
+   "instructions": [
+    "Stand between cables set at chest height.",
+    "Bring handles together in a wide arc.",
+    "Open back up under control."
+   ],
+   "common_mistakes": [
+    "Bending elbows into a press",
+    "Overstretching at the back"
+   ],
+   "safety_notes": [
+    "Keep a soft, fixed bend in the elbows."
+   ],
+   "contraindications": [
+    "shoulder:deep_extension"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 12,
+   "default_reps_max": 15,
+   "default_rest_s": 60,
+   "is_timed": false
+  },
+  {
+   "id": "dumbbell_fly",
+   "name": "Dumbbell Fly",
+   "pattern": "horizontalPush",
+   "primary_muscles": [
+    "chest"
+   ],
+   "secondary_muscles": [
+    "shoulders"
+   ],
+   "equipment": [
+    "dumbbell",
+    "bench"
+   ],
+   "difficulty": "intermediate",
+   "is_lower_body": false,
+   "instructions": [
+    "Lie on a bench, dumbbells above chest, elbows soft.",
+    "Open arms wide until you feel a stretch.",
+    "Bring them back together."
+   ],
+   "common_mistakes": [
+    "Going too deep",
+    "Straight, locked arms"
+   ],
+   "safety_notes": [
+    "Use lighter weights than for presses."
+   ],
+   "contraindications": [
+    "shoulder:deep_extension"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 10,
+   "default_reps_max": 15,
+   "default_rest_s": 60,
+   "is_timed": false
+  },
+  {
+   "id": "dumbbell_floor_press",
+   "name": "Dumbbell Floor Press",
+   "pattern": "horizontalPush",
+   "primary_muscles": [
+    "chest",
+    "triceps"
+   ],
+   "secondary_muscles": [
+    "shoulders"
+   ],
+   "equipment": [
+    "dumbbell"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Lie on the floor, knees bent, dumbbells above chest.",
+    "Lower until upper arms touch the floor.",
+    "Press up."
+   ],
+   "common_mistakes": [
+    "Bouncing elbows off the floor",
+    "Flaring elbows"
+   ],
+   "safety_notes": [
+    "Shoulder-friendly: the floor limits depth."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 8,
+   "default_reps_max": 12,
+   "default_rest_s": 75,
+   "is_timed": false
+  },
+  {
+   "id": "band_chest_press",
+   "name": "Band Chest Press",
+   "pattern": "horizontalPush",
+   "primary_muscles": [
+    "chest",
+    "triceps"
+   ],
+   "secondary_muscles": [
+    "shoulders"
+   ],
+   "equipment": [
+    "band"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Anchor the band behind you at chest height.",
+    "Press handles forward.",
+    "Return slowly against the band."
+   ],
+   "common_mistakes": [
+    "Letting the band snap back",
+    "Shrugging"
+   ],
+   "safety_notes": [
+    "Anchor the band securely."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 12,
+   "default_reps_max": 15,
+   "default_rest_s": 60,
+   "is_timed": false
+  },
+  {
+   "id": "dumbbell_shoulder_press",
+   "name": "Dumbbell Shoulder Press",
+   "pattern": "verticalPush",
+   "primary_muscles": [
+    "shoulders"
+   ],
+   "secondary_muscles": [
+    "triceps",
+    "core"
+   ],
+   "equipment": [
+    "dumbbell"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Hold dumbbells at shoulder height.",
+    "Press overhead until arms are straight.",
+    "Lower to the shoulders."
+   ],
+   "common_mistakes": [
+    "Arching the lower back",
+    "Pressing forward instead of up"
+   ],
+   "safety_notes": [
+    "Squeeze glutes to keep the ribs down."
+   ],
+   "contraindications": [
+    "shoulder:overhead"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 8,
+   "default_reps_max": 12,
+   "default_rest_s": 90,
+   "is_timed": false
+  },
+  {
+   "id": "barbell_overhead_press",
+   "name": "Barbell Overhead Press",
+   "pattern": "verticalPush",
+   "primary_muscles": [
+    "shoulders"
+   ],
+   "secondary_muscles": [
+    "triceps",
+    "core"
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "difficulty": "intermediate",
+   "is_lower_body": false,
+   "instructions": [
+    "Bar at the front of your shoulders, grip just wider.",
+    "Press straight up, moving your head back slightly.",
+    "Lock out overhead, then lower."
+   ],
+   "common_mistakes": [
+    "Leaning back",
+    "Bar path drifting forward"
+   ],
+   "safety_notes": [
+    "Brace hard; do not hyperextend the back."
+   ],
+   "contraindications": [
+    "shoulder:overhead",
+    "lower_back:axial_load"
+   ],
+   "default_sets": 4,
+   "default_reps_min": 5,
+   "default_reps_max": 8,
+   "default_rest_s": 120,
+   "is_timed": false
+  },
+  {
+   "id": "arnold_press",
+   "name": "Arnold Press",
+   "pattern": "verticalPush",
+   "primary_muscles": [
+    "shoulders"
+   ],
+   "secondary_muscles": [
+    "triceps"
+   ],
+   "equipment": [
+    "dumbbell"
+   ],
+   "difficulty": "intermediate",
+   "is_lower_body": false,
+   "instructions": [
+    "Start with palms facing you at shoulder height.",
+    "Rotate palms forward as you press up.",
+    "Reverse the path on the way down."
+   ],
+   "common_mistakes": [
+    "Rushing the rotation",
+    "Arching the back"
+   ],
+   "safety_notes": [
+    "Use a lighter weight than a standard press."
+   ],
+   "contraindications": [
+    "shoulder:overhead"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 8,
+   "default_reps_max": 12,
+   "default_rest_s": 75,
+   "is_timed": false
+  },
+  {
+   "id": "pike_push_up",
+   "name": "Pike Push-Up",
+   "pattern": "verticalPush",
+   "primary_muscles": [
+    "shoulders",
+    "triceps"
+   ],
+   "secondary_muscles": [
+    "core"
+   ],
+   "equipment": [],
+   "difficulty": "intermediate",
+   "is_lower_body": false,
+   "instructions": [
+    "Start in a downward-dog shape, hips high.",
+    "Lower your head toward the floor between your hands.",
+    "Press back up."
+   ],
+   "common_mistakes": [
+    "Elbows flaring",
+    "Hips dropping"
+   ],
+   "safety_notes": [
+    "Lower only as far as you control."
+   ],
+   "contraindications": [
+    "shoulder:overhead",
+    "wrist:loaded_extension"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 6,
+   "default_reps_max": 12,
+   "default_rest_s": 75,
+   "is_timed": false
+  },
+  {
+   "id": "band_overhead_press",
+   "name": "Band Overhead Press",
+   "pattern": "verticalPush",
+   "primary_muscles": [
+    "shoulders"
+   ],
+   "secondary_muscles": [
+    "triceps"
+   ],
+   "equipment": [
+    "band"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Stand on the band, handles at shoulders.",
+    "Press overhead.",
+    "Lower slowly."
+   ],
+   "common_mistakes": [
+    "Leaning back",
+    "Shrugging"
+   ],
+   "safety_notes": [
+    "Keep the band under the middle of your feet."
+   ],
+   "contraindications": [
+    "shoulder:overhead"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 12,
+   "default_reps_max": 15,
+   "default_rest_s": 60,
+   "is_timed": false
+  },
+  {
+   "id": "machine_shoulder_press",
+   "name": "Machine Shoulder Press",
+   "pattern": "verticalPush",
+   "primary_muscles": [
+    "shoulders"
+   ],
+   "secondary_muscles": [
+    "triceps"
+   ],
+   "equipment": [
+    "machine"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Adjust the seat so handles start at shoulder height.",
+    "Press up.",
+    "Lower under control."
+   ],
+   "common_mistakes": [
+    "Seat too low",
+    "Arching off the pad"
+   ],
+   "safety_notes": [
+    "Keep your back on the pad."
+   ],
+   "contraindications": [
+    "shoulder:overhead"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 8,
+   "default_reps_max": 12,
+   "default_rest_s": 75,
+   "is_timed": false
+  },
+  {
+   "id": "half_kneeling_press",
+   "name": "Half-Kneeling Dumbbell Press",
+   "pattern": "verticalPush",
+   "primary_muscles": [
+    "shoulders"
+   ],
+   "secondary_muscles": [
+    "core",
+    "triceps"
+   ],
+   "equipment": [
+    "dumbbell"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Kneel on one knee, dumbbell at the shoulder of the same side.",
+    "Press up, ribs down.",
+    "Lower slowly; switch sides."
+   ],
+   "common_mistakes": [
+    "Leaning sideways",
+    "Arching the back"
+   ],
+   "safety_notes": [
+    "Squeeze the glute of the down knee."
+   ],
+   "contraindications": [
+    "shoulder:overhead"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 8,
+   "default_reps_max": 12,
+   "default_rest_s": 60,
+   "is_timed": false
+  },
+  {
+   "id": "kettlebell_press",
+   "name": "Kettlebell Press",
+   "pattern": "verticalPush",
+   "primary_muscles": [
+    "shoulders"
+   ],
+   "secondary_muscles": [
+    "triceps",
+    "core"
+   ],
+   "equipment": [
+    "kettlebell"
+   ],
+   "difficulty": "intermediate",
+   "is_lower_body": false,
+   "instructions": [
+    "Hold the kettlebell in the rack position.",
+    "Press overhead, wrist straight.",
+    "Lower back to the rack."
+   ],
+   "common_mistakes": [
+    "Bent wrist",
+    "Leaning away"
+   ],
+   "safety_notes": [
+    "Keep the forearm vertical."
+   ],
+   "contraindications": [
+    "shoulder:overhead"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 6,
+   "default_reps_max": 10,
+   "default_rest_s": 75,
+   "is_timed": false
+  },
+  {
+   "id": "dumbbell_row",
+   "name": "One-Arm Dumbbell Row",
+   "pattern": "horizontalPull",
+   "primary_muscles": [
+    "back",
+    "lats"
+   ],
+   "secondary_muscles": [
+    "biceps",
+    "rearDelts"
+   ],
+   "equipment": [
+    "dumbbell",
+    "bench"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Support one hand and knee on a bench.",
+    "Row the dumbbell toward your hip.",
+    "Lower with control."
+   ],
+   "common_mistakes": [
+    "Twisting the torso",
+    "Shrugging up to the ear"
+   ],
+   "safety_notes": [
+    "Keep your back flat like a table."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 8,
+   "default_reps_max": 12,
+   "default_rest_s": 75,
+   "is_timed": false
+  },
+  {
+   "id": "chest_supported_row",
+   "name": "Chest-Supported Dumbbell Row",
+   "pattern": "horizontalPull",
+   "primary_muscles": [
+    "back"
+   ],
+   "secondary_muscles": [
+    "lats",
+    "rearDelts",
+    "biceps"
+   ],
+   "equipment": [
+    "dumbbell",
+    "bench"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Lie face down on an incline bench.",
+    "Row dumbbells up, squeezing shoulder blades.",
+    "Lower slowly."
+   ],
+   "common_mistakes": [
+    "Lifting the chest off the bench",
+    "Using momentum"
+   ],
+   "safety_notes": [
+    "Easy on the lower back."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 8,
+   "default_reps_max": 12,
+   "default_rest_s": 75,
+   "is_timed": false
+  },
+  {
+   "id": "barbell_row",
+   "name": "Barbell Bent-Over Row",
+   "pattern": "horizontalPull",
+   "primary_muscles": [
+    "back",
+    "lats"
+   ],
+   "secondary_muscles": [
+    "biceps",
+    "rearDelts"
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "difficulty": "intermediate",
+   "is_lower_body": false,
+   "instructions": [
+    "Hinge forward with a flat back, bar hanging.",
+    "Row the bar to your lower ribs.",
+    "Lower under control."
+   ],
+   "common_mistakes": [
+    "Standing up as you row",
+    "Rounding the back"
+   ],
+   "safety_notes": [
+    "Keep the hinge angle fixed."
+   ],
+   "contraindications": [
+    "lower_back:loaded_flexion"
+   ],
+   "default_sets": 4,
+   "default_reps_min": 6,
+   "default_reps_max": 10,
+   "default_rest_s": 120,
+   "is_timed": false
+  },
+  {
+   "id": "seated_cable_row",
+   "name": "Seated Cable Row",
+   "pattern": "horizontalPull",
+   "primary_muscles": [
+    "back",
+    "lats"
+   ],
+   "secondary_muscles": [
+    "biceps"
+   ],
+   "equipment": [
+    "cable"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Sit tall, feet on the platform.",
+    "Pull the handle to your stomach.",
+    "Return with arms long, chest up."
+   ],
+   "common_mistakes": [
+    "Leaning far back",
+    "Rounding forward"
+   ],
+   "safety_notes": [
+    "Keep a slight knee bend."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 8,
+   "default_reps_max": 12,
+   "default_rest_s": 75,
+   "is_timed": false
+  },
+  {
+   "id": "machine_row",
+   "name": "Machine Row",
+   "pattern": "horizontalPull",
+   "primary_muscles": [
+    "back",
+    "lats"
+   ],
+   "secondary_muscles": [
+    "biceps"
+   ],
+   "equipment": [
+    "machine"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Set the chest pad so arms reach the handles.",
+    "Row back, squeezing shoulder blades.",
+    "Return slowly."
+   ],
+   "common_mistakes": [
+    "Shrugging",
+    "Jerking the weight"
+   ],
+   "safety_notes": [
+    "Adjust the pad before loading."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 8,
+   "default_reps_max": 12,
+   "default_rest_s": 75,
+   "is_timed": false
+  },
+  {
+   "id": "band_row",
+   "name": "Band Row",
+   "pattern": "horizontalPull",
+   "primary_muscles": [
+    "back",
+    "lats"
+   ],
+   "secondary_muscles": [
+    "biceps",
+    "rearDelts"
+   ],
+   "equipment": [
+    "band"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Anchor the band at chest height.",
+    "Row handles toward your ribs.",
+    "Return slowly."
+   ],
+   "common_mistakes": [
+    "Leaning back",
+    "Shrugging"
+   ],
+   "safety_notes": [
+    "Anchor the band securely."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 12,
+   "default_reps_max": 15,
+   "default_rest_s": 60,
+   "is_timed": false
+  },
+  {
+   "id": "kettlebell_row",
+   "name": "Kettlebell Row",
+   "pattern": "horizontalPull",
+   "primary_muscles": [
+    "back",
+    "lats"
+   ],
+   "secondary_muscles": [
+    "biceps"
+   ],
+   "equipment": [
+    "kettlebell"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Hinge forward, one hand on your knee.",
+    "Row the kettlebell to your hip.",
+    "Lower slowly."
+   ],
+   "common_mistakes": [
+    "Rotating the torso",
+    "Rounding the back"
+   ],
+   "safety_notes": [
+    "Keep the neck in line with your back."
+   ],
+   "contraindications": [
+    "lower_back:loaded_flexion"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 8,
+   "default_reps_max": 12,
+   "default_rest_s": 75,
+   "is_timed": false
+  },
+  {
+   "id": "inverted_row",
+   "name": "Inverted Row",
+   "pattern": "horizontalPull",
+   "primary_muscles": [
+    "back",
+    "lats"
+   ],
+   "secondary_muscles": [
+    "biceps",
+    "core"
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "difficulty": "intermediate",
+   "is_lower_body": false,
+   "instructions": [
+    "Hang under a racked bar, body straight, heels down.",
+    "Pull your chest to the bar.",
+    "Lower slowly."
+   ],
+   "common_mistakes": [
+    "Hips sagging",
+    "Half reps"
+   ],
+   "safety_notes": [
+    "Bend your knees to make it easier."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 6,
+   "default_reps_max": 12,
+   "default_rest_s": 75,
+   "is_timed": false
+  },
+  {
+   "id": "towel_door_row",
+   "name": "Towel Door Row",
+   "pattern": "horizontalPull",
+   "primary_muscles": [
+    "back"
+   ],
+   "secondary_muscles": [
+    "biceps"
+   ],
+   "equipment": [],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Loop a towel around a sturdy door handle, door closed.",
+    "Lean back holding both ends.",
+    "Pull your chest toward the door."
+   ],
+   "common_mistakes": [
+    "Door not fully closed",
+    "Shrugging"
+   ],
+   "safety_notes": [
+    "Only use a door that closes and latches firmly."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 10,
+   "default_reps_max": 15,
+   "default_rest_s": 60,
+   "is_timed": false
+  },
+  {
+   "id": "face_pull",
+   "name": "Cable Face Pull",
+   "pattern": "horizontalPull",
+   "primary_muscles": [
+    "rearDelts",
+    "back"
+   ],
+   "secondary_muscles": [
+    "shoulders"
+   ],
+   "equipment": [
+    "cable"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Set a rope at upper-chest height.",
+    "Pull toward your face, elbows high.",
+    "Return slowly."
+   ],
+   "common_mistakes": [
+    "Pulling to the chest",
+    "Leaning back"
+   ],
+   "safety_notes": [
+    "Great for shoulder health; use light weight."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 12,
+   "default_reps_max": 15,
+   "default_rest_s": 60,
+   "is_timed": false
+  },
+  {
+   "id": "band_face_pull",
+   "name": "Band Face Pull",
+   "pattern": "horizontalPull",
+   "primary_muscles": [
+    "rearDelts",
+    "back"
+   ],
+   "secondary_muscles": [
+    "shoulders"
+   ],
+   "equipment": [
+    "band"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Anchor a band at face height.",
+    "Pull toward your face, hands apart.",
+    "Return slowly."
+   ],
+   "common_mistakes": [
+    "Elbows dropping",
+    "Rushing"
+   ],
+   "safety_notes": [
+    "Keep the movement smooth."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 15,
+   "default_reps_max": 20,
+   "default_rest_s": 45,
+   "is_timed": false
+  },
+  {
+   "id": "renegade_row",
+   "name": "Renegade Row",
+   "pattern": "horizontalPull",
+   "primary_muscles": [
+    "back",
+    "core"
+   ],
+   "secondary_muscles": [
+    "shoulders"
+   ],
+   "equipment": [
+    "dumbbell"
+   ],
+   "difficulty": "advanced",
+   "is_lower_body": false,
+   "instructions": [
+    "Plank on two dumbbells, feet wide.",
+    "Row one dumbbell without twisting.",
+    "Alternate sides."
+   ],
+   "common_mistakes": [
+    "Hips rotating",
+    "Sagging"
+   ],
+   "safety_notes": [
+    "Use hex dumbbells that won’t roll."
+   ],
+   "contraindications": [
+    "wrist:loaded_extension"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 6,
+   "default_reps_max": 10,
+   "default_rest_s": 75,
+   "is_timed": false
+  },
+  {
+   "id": "pull_up",
+   "name": "Pull-Up",
+   "pattern": "verticalPull",
+   "primary_muscles": [
+    "lats",
+    "back"
+   ],
+   "secondary_muscles": [
+    "biceps",
+    "core"
+   ],
+   "equipment": [
+    "pullup_bar"
+   ],
+   "difficulty": "advanced",
+   "is_lower_body": false,
+   "instructions": [
+    "Hang with an overhand grip, hands just wider than shoulders.",
+    "Pull until your chin clears the bar.",
+    "Lower all the way down."
+   ],
+   "common_mistakes": [
+    "Kipping",
+    "Half reps"
+   ],
+   "safety_notes": [
+    "Use bands or negatives until you can do full reps."
+   ],
+   "contraindications": [
+    "shoulder:overhead",
+    "elbow:loaded_flexion"
+   ],
+   "default_sets": 4,
+   "default_reps_min": 4,
+   "default_reps_max": 8,
+   "default_rest_s": 120,
+   "is_timed": false
+  },
+  {
+   "id": "chin_up",
+   "name": "Chin-Up",
+   "pattern": "verticalPull",
+   "primary_muscles": [
+    "lats",
+    "biceps"
+   ],
+   "secondary_muscles": [
+    "back"
+   ],
+   "equipment": [
+    "pullup_bar"
+   ],
+   "difficulty": "intermediate",
+   "is_lower_body": false,
+   "instructions": [
+    "Hang with palms facing you.",
+    "Pull your chest toward the bar.",
+    "Lower slowly."
+   ],
+   "common_mistakes": [
+    "Swinging",
+    "Not reaching full hang"
+   ],
+   "safety_notes": [
+    "Stop if elbows hurt."
+   ],
+   "contraindications": [
+    "shoulder:overhead",
+    "elbow:loaded_flexion"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 4,
+   "default_reps_max": 8,
+   "default_rest_s": 120,
+   "is_timed": false
+  },
+  {
+   "id": "negative_pull_up",
+   "name": "Negative Pull-Up",
+   "pattern": "verticalPull",
+   "primary_muscles": [
+    "lats",
+    "back"
+   ],
+   "secondary_muscles": [
+    "biceps"
+   ],
+   "equipment": [
+    "pullup_bar"
+   ],
+   "difficulty": "intermediate",
+   "is_lower_body": false,
+   "instructions": [
+    "Jump or step up to the top position.",
+    "Lower yourself over 3–5 seconds.",
+    "Reset and repeat."
+   ],
+   "common_mistakes": [
+    "Dropping fast",
+    "Shrugging at the bottom"
+   ],
+   "safety_notes": [
+    "Use a stable box to reach the top."
+   ],
+   "contraindications": [
+    "shoulder:overhead",
+    "elbow:loaded_flexion"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 3,
+   "default_reps_max": 6,
+   "default_rest_s": 90,
+   "is_timed": false
+  },
+  {
+   "id": "band_assisted_pull_up",
+   "name": "Band-Assisted Pull-Up",
+   "pattern": "verticalPull",
+   "primary_muscles": [
+    "lats",
+    "back"
+   ],
+   "secondary_muscles": [
+    "biceps"
+   ],
+   "equipment": [
+    "pullup_bar",
+    "band"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Loop a band over the bar and put a knee or foot in it.",
+    "Pull up until chin clears the bar.",
+    "Lower under control."
+   ],
+   "common_mistakes": [
+    "Bouncing out of the band",
+    "Short reps"
+   ],
+   "safety_notes": [
+    "Check the band is secure before stepping in."
+   ],
+   "contraindications": [
+    "shoulder:overhead"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 5,
+   "default_reps_max": 10,
+   "default_rest_s": 90,
+   "is_timed": false
+  },
+  {
+   "id": "lat_pulldown",
+   "name": "Lat Pulldown",
+   "pattern": "verticalPull",
+   "primary_muscles": [
+    "lats"
+   ],
+   "secondary_muscles": [
+    "back",
+    "biceps"
+   ],
+   "equipment": [
+    "cable"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Sit with thighs under the pad, wide grip.",
+    "Pull the bar to your upper chest.",
+    "Let it rise slowly."
+   ],
+   "common_mistakes": [
+    "Leaning far back",
+    "Pulling behind the neck"
+   ],
+   "safety_notes": [
+    "Always pull to the front."
+   ],
+   "contraindications": [
+    "shoulder:overhead"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 8,
+   "default_reps_max": 12,
+   "default_rest_s": 75,
+   "is_timed": false
+  },
+  {
+   "id": "band_lat_pulldown",
+   "name": "Band Lat Pulldown",
+   "pattern": "verticalPull",
+   "primary_muscles": [
+    "lats"
+   ],
+   "secondary_muscles": [
+    "back",
+    "biceps"
+   ],
+   "equipment": [
+    "band"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Anchor a band high (door top).",
+    "Kneel and pull handles down to shoulders.",
+    "Return slowly."
+   ],
+   "common_mistakes": [
+    "Shrugging",
+    "Rushing"
+   ],
+   "safety_notes": [
+    "Use a proper door anchor."
+   ],
+   "contraindications": [
+    "shoulder:overhead"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 12,
+   "default_reps_max": 15,
+   "default_rest_s": 60,
+   "is_timed": false
+  },
+  {
+   "id": "straight_arm_pulldown",
+   "name": "Straight-Arm Pulldown",
+   "pattern": "verticalPull",
+   "primary_muscles": [
+    "lats"
+   ],
+   "secondary_muscles": [
+    "core"
+   ],
+   "equipment": [
+    "cable"
+   ],
+   "difficulty": "intermediate",
+   "is_lower_body": false,
+   "instructions": [
+    "Face a high cable, arms straight.",
+    "Sweep the bar down to your thighs.",
+    "Return slowly."
+   ],
+   "common_mistakes": [
+    "Bending the elbows",
+    "Leaning over"
+   ],
+   "safety_notes": [
+    "Keep ribs down throughout."
+   ],
+   "contraindications": [
+    "shoulder:overhead"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 12,
+   "default_reps_max": 15,
+   "default_rest_s": 60,
+   "is_timed": false
+  },
+  {
+   "id": "prone_lat_pulldown",
+   "name": "Prone Lat Pulldown (Floor)",
+   "pattern": "verticalPull",
+   "primary_muscles": [
+    "lats",
+    "back"
+   ],
+   "secondary_muscles": [
+    "rearDelts"
+   ],
+   "equipment": [],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Lie face down, arms overhead, thumbs up.",
+    "Pull elbows down to your ribs, lifting chest slightly.",
+    "Reach back out."
+   ],
+   "common_mistakes": [
+    "Craning the neck",
+    "Rushing"
+   ],
+   "safety_notes": [
+    "Keep your gaze down."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 12,
+   "default_reps_max": 15,
+   "default_rest_s": 45,
+   "is_timed": false
+  },
+  {
+   "id": "dumbbell_curl",
+   "name": "Dumbbell Biceps Curl",
+   "pattern": "isolation",
+   "primary_muscles": [
+    "biceps"
+   ],
+   "secondary_muscles": [
+    "forearms"
+   ],
+   "equipment": [
+    "dumbbell"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Stand with dumbbells at your sides, palms forward.",
+    "Curl up without moving the elbows.",
+    "Lower slowly."
+   ],
+   "common_mistakes": [
+    "Swinging the body",
+    "Elbows drifting forward"
+   ],
+   "safety_notes": [
+    "Control the lowering phase."
+   ],
+   "contraindications": [
+    "elbow:loaded_flexion"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 10,
+   "default_reps_max": 15,
+   "default_rest_s": 60,
+   "is_timed": false
+  },
+  {
+   "id": "hammer_curl",
+   "name": "Hammer Curl",
+   "pattern": "isolation",
+   "primary_muscles": [
+    "biceps",
+    "forearms"
+   ],
+   "secondary_muscles": [],
+   "equipment": [
+    "dumbbell"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Hold dumbbells with palms facing each other.",
+    "Curl up, elbows fixed.",
+    "Lower slowly."
+   ],
+   "common_mistakes": [
+    "Swinging",
+    "Shrugging"
+   ],
+   "safety_notes": [
+    "Often easier on the elbows than regular curls."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 10,
+   "default_reps_max": 15,
+   "default_rest_s": 60,
+   "is_timed": false
+  },
+  {
+   "id": "barbell_curl",
+   "name": "Barbell Curl",
+   "pattern": "isolation",
+   "primary_muscles": [
+    "biceps"
+   ],
+   "secondary_muscles": [
+    "forearms"
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Hold the bar at shoulder width, palms up.",
+    "Curl to the shoulders.",
+    "Lower under control."
+   ],
+   "common_mistakes": [
+    "Leaning back",
+    "Partial reps"
+   ],
+   "safety_notes": [
+    "Keep wrists neutral."
+   ],
+   "contraindications": [
+    "elbow:loaded_flexion",
+    "wrist:loaded_extension"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 8,
+   "default_reps_max": 12,
+   "default_rest_s": 60,
+   "is_timed": false
+  },
+  {
+   "id": "cable_curl",
+   "name": "Cable Curl",
+   "pattern": "isolation",
+   "primary_muscles": [
+    "biceps"
+   ],
+   "secondary_muscles": [
+    "forearms"
+   ],
+   "equipment": [
+    "cable"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Face a low cable with a straight bar.",
+    "Curl up, elbows by your sides.",
+    "Lower slowly."
+   ],
+   "common_mistakes": [
+    "Elbows moving",
+    "Leaning back"
+   ],
+   "safety_notes": [
+    "Constant tension: go lighter."
+   ],
+   "contraindications": [
+    "elbow:loaded_flexion"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 10,
+   "default_reps_max": 15,
+   "default_rest_s": 60,
+   "is_timed": false
+  },
+  {
+   "id": "band_curl",
+   "name": "Band Curl",
+   "pattern": "isolation",
+   "primary_muscles": [
+    "biceps"
+   ],
+   "secondary_muscles": [
+    "forearms"
+   ],
+   "equipment": [
+    "band"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Stand on the band, handles in hand.",
+    "Curl up.",
+    "Lower slowly."
+   ],
+   "common_mistakes": [
+    "Elbows drifting",
+    "Snapping back"
+   ],
+   "safety_notes": [
+    "Check the band for wear."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 12,
+   "default_reps_max": 20,
+   "default_rest_s": 45,
+   "is_timed": false
+  },
+  {
+   "id": "triceps_pushdown",
+   "name": "Triceps Pushdown",
+   "pattern": "isolation",
+   "primary_muscles": [
+    "triceps"
+   ],
+   "secondary_muscles": [],
+   "equipment": [
+    "cable"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Face a high cable, elbows by your sides.",
+    "Push down until arms are straight.",
+    "Let it rise slowly."
+   ],
+   "common_mistakes": [
+    "Elbows flaring",
+    "Leaning over the bar"
+   ],
+   "safety_notes": [
+    "Keep upper arms still."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 10,
+   "default_reps_max": 15,
+   "default_rest_s": 60,
+   "is_timed": false
+  },
+  {
+   "id": "band_pushdown",
+   "name": "Band Triceps Pushdown",
+   "pattern": "isolation",
+   "primary_muscles": [
+    "triceps"
+   ],
+   "secondary_muscles": [],
+   "equipment": [
+    "band"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Anchor the band high.",
+    "Push down to straight arms.",
+    "Return slowly."
+   ],
+   "common_mistakes": [
+    "Moving the elbows",
+    "Rushing"
+   ],
+   "safety_notes": [
+    "Anchor the band securely."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 12,
+   "default_reps_max": 20,
+   "default_rest_s": 45,
+   "is_timed": false
+  },
+  {
+   "id": "overhead_triceps_extension",
+   "name": "Overhead Triceps Extension",
+   "pattern": "isolation",
+   "primary_muscles": [
+    "triceps"
+   ],
+   "secondary_muscles": [],
+   "equipment": [
+    "dumbbell"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Hold one dumbbell overhead with both hands.",
+    "Lower it behind your head.",
+    "Extend back up."
+   ],
+   "common_mistakes": [
+    "Elbows flaring wide",
+    "Arching the back"
+   ],
+   "safety_notes": [
+    "Skip if overhead positions bother your shoulders."
+   ],
+   "contraindications": [
+    "shoulder:overhead",
+    "elbow:loaded_flexion"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 10,
+   "default_reps_max": 15,
+   "default_rest_s": 60,
+   "is_timed": false
+  },
+  {
+   "id": "bench_dip",
+   "name": "Bench Dip",
+   "pattern": "isolation",
+   "primary_muscles": [
+    "triceps"
+   ],
+   "secondary_muscles": [
+    "chest",
+    "shoulders"
+   ],
+   "equipment": [
+    "bench"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Hands on a bench behind you, legs out.",
+    "Bend elbows to about 90°.",
+    "Press back up."
+   ],
+   "common_mistakes": [
+    "Going too deep",
+    "Shoulders rolling forward"
+   ],
+   "safety_notes": [
+    "Stop at 90° to protect the shoulders."
+   ],
+   "contraindications": [
+    "shoulder:deep_extension",
+    "wrist:loaded_extension"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 8,
+   "default_reps_max": 15,
+   "default_rest_s": 60,
+   "is_timed": false
+  },
+  {
+   "id": "dumbbell_skull_crusher",
+   "name": "Dumbbell Skull Crusher",
+   "pattern": "isolation",
+   "primary_muscles": [
+    "triceps"
+   ],
+   "secondary_muscles": [],
+   "equipment": [
+    "dumbbell",
+    "bench"
+   ],
+   "difficulty": "intermediate",
+   "is_lower_body": false,
+   "instructions": [
+    "Lie on a bench, dumbbells above your chest.",
+    "Bend elbows to lower beside your head.",
+    "Extend back up."
+   ],
+   "common_mistakes": [
+    "Elbows flaring",
+    "Moving the upper arms"
+   ],
+   "safety_notes": [
+    "Use a weight you control fully."
+   ],
+   "contraindications": [
+    "elbow:loaded_flexion"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 10,
+   "default_reps_max": 12,
+   "default_rest_s": 60,
+   "is_timed": false
+  },
+  {
+   "id": "lateral_raise",
+   "name": "Dumbbell Lateral Raise",
+   "pattern": "isolation",
+   "primary_muscles": [
+    "shoulders"
+   ],
+   "secondary_muscles": [],
+   "equipment": [
+    "dumbbell"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Stand with dumbbells at your sides.",
+    "Raise arms out to shoulder height.",
+    "Lower slowly."
+   ],
+   "common_mistakes": [
+    "Shrugging",
+    "Swinging the weights"
+   ],
+   "safety_notes": [
+    "Light weights, strict form."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 12,
+   "default_reps_max": 15,
+   "default_rest_s": 45,
+   "is_timed": false
+  },
+  {
+   "id": "band_lateral_raise",
+   "name": "Band Lateral Raise",
+   "pattern": "isolation",
+   "primary_muscles": [
+    "shoulders"
+   ],
+   "secondary_muscles": [],
+   "equipment": [
+    "band"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Stand on the band, handles at your sides.",
+    "Raise out to shoulder height.",
+    "Lower slowly."
+   ],
+   "common_mistakes": [
+    "Shrugging",
+    "Bending the elbows a lot"
+   ],
+   "safety_notes": [
+    "Keep the movement slow."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 12,
+   "default_reps_max": 20,
+   "default_rest_s": 45,
+   "is_timed": false
+  },
+  {
+   "id": "rear_delt_fly",
+   "name": "Rear Delt Fly",
+   "pattern": "isolation",
+   "primary_muscles": [
+    "rearDelts"
+   ],
+   "secondary_muscles": [
+    "back"
+   ],
+   "equipment": [
+    "dumbbell"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Hinge forward, dumbbells hanging.",
+    "Raise arms out to the sides.",
+    "Lower slowly."
+   ],
+   "common_mistakes": [
+    "Using momentum",
+    "Rounding the back"
+   ],
+   "safety_notes": [
+    "Support your chest on an incline bench if your back tires."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 12,
+   "default_reps_max": 15,
+   "default_rest_s": 45,
+   "is_timed": false
+  },
+  {
+   "id": "calf_raise",
+   "name": "Standing Calf Raise",
+   "pattern": "isolation",
+   "primary_muscles": [
+    "calves"
+   ],
+   "secondary_muscles": [],
+   "equipment": [],
+   "difficulty": "beginner",
+   "is_lower_body": true,
+   "instructions": [
+    "Stand on the edge of a step, heels hanging.",
+    "Rise onto your toes.",
+    "Lower slowly below the step."
+   ],
+   "common_mistakes": [
+    "Bouncing",
+    "Bending the knees"
+   ],
+   "safety_notes": [
+    "Hold a wall for balance."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 12,
+   "default_reps_max": 20,
+   "default_rest_s": 45,
+   "is_timed": false
+  },
+  {
+   "id": "leg_extension",
+   "name": "Leg Extension",
+   "pattern": "isolation",
+   "primary_muscles": [
+    "quads"
+   ],
+   "secondary_muscles": [],
+   "equipment": [
+    "machine"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": true,
+   "instructions": [
+    "Sit with the pad on your lower shins.",
+    "Extend your knees fully.",
+    "Lower slowly."
+   ],
+   "common_mistakes": [
+    "Swinging the weight",
+    "Lifting the hips"
+   ],
+   "safety_notes": [
+    "Use a moderate weight."
+   ],
+   "contraindications": [
+    "knee:deep_flexion"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 10,
+   "default_reps_max": 15,
+   "default_rest_s": 60,
+   "is_timed": false
+  },
+  {
+   "id": "leg_curl",
+   "name": "Leg Curl",
+   "pattern": "isolation",
+   "primary_muscles": [
+    "hamstrings"
+   ],
+   "secondary_muscles": [
+    "calves"
+   ],
+   "equipment": [
+    "machine"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": true,
+   "instructions": [
+    "Set the pad just above your heels.",
+    "Curl your heels toward your glutes.",
+    "Return slowly."
+   ],
+   "common_mistakes": [
+    "Hips lifting",
+    "Jerking"
+   ],
+   "safety_notes": [
+    "Adjust the machine to your knee joint."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 10,
+   "default_reps_max": 15,
+   "default_rest_s": 60,
+   "is_timed": false
+  },
+  {
+   "id": "band_hip_abduction",
+   "name": "Band Hip Abduction",
+   "pattern": "isolation",
+   "primary_muscles": [
+    "glutes"
+   ],
+   "secondary_muscles": [
+    "hips"
+   ],
+   "equipment": [
+    "band"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": true,
+   "instructions": [
+    "Loop a band above your knees, sit or stand.",
+    "Push knees out against the band.",
+    "Return slowly."
+   ],
+   "common_mistakes": [
+    "Rocking the body",
+    "Rushing"
+   ],
+   "safety_notes": [
+    "Keep the tension the whole time."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 15,
+   "default_reps_max": 20,
+   "default_rest_s": 45,
+   "is_timed": false
+  },
+  {
+   "id": "band_glute_kickback",
+   "name": "Band Glute Kickback",
+   "pattern": "isolation",
+   "primary_muscles": [
+    "glutes"
+   ],
+   "secondary_muscles": [
+    "hamstrings"
+   ],
+   "equipment": [
+    "band"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": true,
+   "instructions": [
+    "On all fours, band around feet or anchored.",
+    "Kick one leg back and up.",
+    "Return slowly; switch sides."
+   ],
+   "common_mistakes": [
+    "Arching the back",
+    "Swinging"
+   ],
+   "safety_notes": [
+    "Keep your core braced."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 12,
+   "default_reps_max": 20,
+   "default_rest_s": 45,
+   "is_timed": false
+  },
+  {
+   "id": "cable_kickback",
+   "name": "Cable Glute Kickback",
+   "pattern": "isolation",
+   "primary_muscles": [
+    "glutes"
+   ],
+   "secondary_muscles": [
+    "hamstrings"
+   ],
+   "equipment": [
+    "cable"
+   ],
+   "difficulty": "intermediate",
+   "is_lower_body": true,
+   "instructions": [
+    "Strap a low cable to one ankle.",
+    "Kick the leg back, hips square.",
+    "Return slowly."
+   ],
+   "common_mistakes": [
+    "Arching the lower back",
+    "Twisting"
+   ],
+   "safety_notes": [
+    "Hold the frame for support."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 12,
+   "default_reps_max": 15,
+   "default_rest_s": 45,
+   "is_timed": false
+  },
+  {
+   "id": "band_pull_apart",
+   "name": "Band Pull-Apart",
+   "pattern": "isolation",
+   "primary_muscles": [
+    "rearDelts",
+    "back"
+   ],
+   "secondary_muscles": [],
+   "equipment": [
+    "band"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Hold a band at shoulder height, arms straight.",
+    "Pull the band apart until it touches your chest.",
+    "Return slowly."
+   ],
+   "common_mistakes": [
+    "Shrugging",
+    "Bending the elbows a lot"
+   ],
+   "safety_notes": [
+    "Use a light band and smooth reps."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 15,
+   "default_reps_max": 20,
+   "default_rest_s": 45,
+   "is_timed": false
+  },
+  {
+   "id": "seated_calf_raise",
+   "name": "Seated Dumbbell Calf Raise",
+   "pattern": "isolation",
+   "primary_muscles": [
+    "calves"
+   ],
+   "secondary_muscles": [],
+   "equipment": [
+    "dumbbell",
+    "bench"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": true,
+   "instructions": [
+    "Sit on a bench, dumbbells resting on your knees.",
+    "Raise your heels as high as you can.",
+    "Lower slowly."
+   ],
+   "common_mistakes": [
+    "Bouncing",
+    "Partial range"
+   ],
+   "safety_notes": [
+    "Place the balls of your feet on a plate for more range."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 12,
+   "default_reps_max": 20,
+   "default_rest_s": 45,
+   "is_timed": false
+  },
+  {
+   "id": "single_leg_calf_raise",
+   "name": "Single-Leg Calf Raise",
+   "pattern": "isolation",
+   "primary_muscles": [
+    "calves"
+   ],
+   "secondary_muscles": [],
+   "equipment": [],
+   "difficulty": "intermediate",
+   "is_lower_body": true,
+   "instructions": [
+    "Stand on one foot on a step edge.",
+    "Rise onto your toes.",
+    "Lower slowly; switch sides."
+   ],
+   "common_mistakes": [
+    "Bending the knee",
+    "Rushing"
+   ],
+   "safety_notes": [
+    "Hold a wall for balance."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 10,
+   "default_reps_max": 15,
+   "default_rest_s": 45,
+   "is_timed": false
+  },
+  {
+   "id": "band_leg_extension",
+   "name": "Band Leg Extension",
+   "pattern": "isolation",
+   "primary_muscles": [
+    "quads"
+   ],
+   "secondary_muscles": [],
+   "equipment": [
+    "band"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": true,
+   "instructions": [
+    "Sit on a chair, band anchored behind and looped on one ankle.",
+    "Straighten the knee against the band.",
+    "Return slowly; switch sides."
+   ],
+   "common_mistakes": [
+    "Lifting the thigh off the chair",
+    "Snapping the knee"
+   ],
+   "safety_notes": [
+    "Keep the movement smooth."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 12,
+   "default_reps_max": 20,
+   "default_rest_s": 45,
+   "is_timed": false
+  },
+  {
+   "id": "band_leg_curl",
+   "name": "Band Leg Curl",
+   "pattern": "isolation",
+   "primary_muscles": [
+    "hamstrings"
+   ],
+   "secondary_muscles": [],
+   "equipment": [
+    "band"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": true,
+   "instructions": [
+    "Lie face down, band anchored at your feet, looped on the ankles.",
+    "Curl heels toward your glutes.",
+    "Return slowly."
+   ],
+   "common_mistakes": [
+    "Hips lifting",
+    "Jerking the band"
+   ],
+   "safety_notes": [
+    "Anchor the band low and secure."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 12,
+   "default_reps_max": 20,
+   "default_rest_s": 45,
+   "is_timed": false
+  },
+  {
+   "id": "plank",
+   "name": "Plank",
+   "pattern": "core",
+   "primary_muscles": [
+    "core"
+   ],
+   "secondary_muscles": [
+    "shoulders"
+   ],
+   "equipment": [],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Forearms under shoulders, body straight.",
+    "Brace your abs and squeeze glutes.",
+    "Hold, breathing steadily."
+   ],
+   "common_mistakes": [
+    "Hips sagging",
+    "Hips piked high"
+   ],
+   "safety_notes": [
+    "Drop to your knees if your back starts to arch."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 20,
+   "default_reps_max": 45,
+   "default_rest_s": 45,
+   "is_timed": true
+  },
+  {
+   "id": "side_plank",
+   "name": "Side Plank",
+   "pattern": "core",
+   "primary_muscles": [
+    "obliques",
+    "core"
+   ],
+   "secondary_muscles": [
+    "shoulders"
+   ],
+   "equipment": [],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Lie on your side, elbow under shoulder.",
+    "Lift hips into a straight line.",
+    "Hold; switch sides."
+   ],
+   "common_mistakes": [
+    "Hips dropping",
+    "Rolling forward"
+   ],
+   "safety_notes": [
+    "Bend the bottom knee to make it easier."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 15,
+   "default_reps_max": 40,
+   "default_rest_s": 45,
+   "is_timed": true
+  },
+  {
+   "id": "dead_bug",
+   "name": "Dead Bug",
+   "pattern": "core",
+   "primary_muscles": [
+    "core"
+   ],
+   "secondary_muscles": [],
+   "equipment": [],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Lie on your back, arms up, knees bent at 90°.",
+    "Lower opposite arm and leg slowly.",
+    "Return and switch sides."
+   ],
+   "common_mistakes": [
+    "Lower back lifting",
+    "Moving too fast"
+   ],
+   "safety_notes": [
+    "Keep the lower back pressed down."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 8,
+   "default_reps_max": 12,
+   "default_rest_s": 45,
+   "is_timed": false
+  },
+  {
+   "id": "bird_dog",
+   "name": "Bird Dog",
+   "pattern": "core",
+   "primary_muscles": [
+    "core"
+   ],
+   "secondary_muscles": [
+    "glutes",
+    "back"
+   ],
+   "equipment": [],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Start on all fours.",
+    "Extend opposite arm and leg.",
+    "Pause, return, switch sides."
+   ],
+   "common_mistakes": [
+    "Hips rotating",
+    "Rushing"
+   ],
+   "safety_notes": [
+    "Move slowly; balance over speed."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 8,
+   "default_reps_max": 12,
+   "default_rest_s": 45,
+   "is_timed": false
+  },
+  {
+   "id": "hollow_hold",
+   "name": "Hollow Hold",
+   "pattern": "core",
+   "primary_muscles": [
+    "core"
+   ],
+   "secondary_muscles": [],
+   "equipment": [],
+   "difficulty": "intermediate",
+   "is_lower_body": false,
+   "instructions": [
+    "Lie on your back, arms overhead.",
+    "Lift shoulders and legs, lower back down.",
+    "Hold."
+   ],
+   "common_mistakes": [
+    "Lower back arching",
+    "Holding the breath"
+   ],
+   "safety_notes": [
+    "Bend knees to make it easier."
+   ],
+   "contraindications": [
+    "neck:loaded"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 15,
+   "default_reps_max": 30,
+   "default_rest_s": 45,
+   "is_timed": true
+  },
+  {
+   "id": "reverse_crunch",
+   "name": "Reverse Crunch",
+   "pattern": "core",
+   "primary_muscles": [
+    "core"
+   ],
+   "secondary_muscles": [],
+   "equipment": [],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Lie down, knees bent, hands by your sides.",
+    "Curl your hips off the floor.",
+    "Lower slowly."
+   ],
+   "common_mistakes": [
+    "Swinging the legs",
+    "Using momentum"
+   ],
+   "safety_notes": [
+    "Move slowly and with control."
+   ],
+   "contraindications": [
+    "lower_back:loaded_flexion"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 10,
+   "default_reps_max": 15,
+   "default_rest_s": 45,
+   "is_timed": false
+  },
+  {
+   "id": "bicycle_crunch",
+   "name": "Bicycle Crunch",
+   "pattern": "core",
+   "primary_muscles": [
+    "obliques",
+    "core"
+   ],
+   "secondary_muscles": [],
+   "equipment": [],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Lie down, hands lightly behind your head.",
+    "Bring opposite elbow toward knee.",
+    "Alternate sides slowly."
+   ],
+   "common_mistakes": [
+    "Pulling on the neck",
+    "Rushing"
+   ],
+   "safety_notes": [
+    "Hands support the head, they don’t pull it."
+   ],
+   "contraindications": [
+    "neck:loaded",
+    "lower_back:loaded_flexion"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 12,
+   "default_reps_max": 20,
+   "default_rest_s": 45,
+   "is_timed": false
+  },
+  {
+   "id": "leg_raise",
+   "name": "Lying Leg Raise",
+   "pattern": "core",
+   "primary_muscles": [
+    "core"
+   ],
+   "secondary_muscles": [
+    "hips"
+   ],
+   "equipment": [],
+   "difficulty": "intermediate",
+   "is_lower_body": false,
+   "instructions": [
+    "Lie flat, legs straight, hands under hips.",
+    "Raise legs to vertical.",
+    "Lower slowly without arching."
+   ],
+   "common_mistakes": [
+    "Lower back arching",
+    "Dropping the legs"
+   ],
+   "safety_notes": [
+    "Bend the knees if your back lifts."
+   ],
+   "contraindications": [
+    "lower_back:loaded_flexion"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 8,
+   "default_reps_max": 12,
+   "default_rest_s": 45,
+   "is_timed": false
+  },
+  {
+   "id": "pallof_press",
+   "name": "Pallof Press",
+   "pattern": "core",
+   "primary_muscles": [
+    "core",
+    "obliques"
+   ],
+   "secondary_muscles": [],
+   "equipment": [
+    "band"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Anchor a band at chest height, stand side-on.",
+    "Press hands straight out, resisting the twist.",
+    "Return to the chest."
+   ],
+   "common_mistakes": [
+    "Rotating toward the anchor",
+    "Leaning away"
+   ],
+   "safety_notes": [
+    "Spine-friendly anti-rotation work."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 10,
+   "default_reps_max": 12,
+   "default_rest_s": 45,
+   "is_timed": false
+  },
+  {
+   "id": "cable_woodchop",
+   "name": "Cable Woodchop",
+   "pattern": "core",
+   "primary_muscles": [
+    "obliques",
+    "core"
+   ],
+   "secondary_muscles": [
+    "shoulders"
+   ],
+   "equipment": [
+    "cable"
+   ],
+   "difficulty": "intermediate",
+   "is_lower_body": false,
+   "instructions": [
+    "Set the cable high, stand side-on.",
+    "Pull diagonally down across your body.",
+    "Return slowly."
+   ],
+   "common_mistakes": [
+    "Twisting from the lower back",
+    "Using arms only"
+   ],
+   "safety_notes": [
+    "Rotate through hips and upper back."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 10,
+   "default_reps_max": 12,
+   "default_rest_s": 45,
+   "is_timed": false
+  },
+  {
+   "id": "hanging_knee_raise",
+   "name": "Hanging Knee Raise",
+   "pattern": "core",
+   "primary_muscles": [
+    "core"
+   ],
+   "secondary_muscles": [
+    "hips",
+    "forearms"
+   ],
+   "equipment": [
+    "pullup_bar"
+   ],
+   "difficulty": "intermediate",
+   "is_lower_body": false,
+   "instructions": [
+    "Hang from a bar.",
+    "Raise knees toward your chest.",
+    "Lower slowly."
+   ],
+   "common_mistakes": [
+    "Swinging",
+    "Dropping fast"
+   ],
+   "safety_notes": [
+    "Stop if your shoulders ache."
+   ],
+   "contraindications": [
+    "shoulder:overhead"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 8,
+   "default_reps_max": 12,
+   "default_rest_s": 60,
+   "is_timed": false
+  },
+  {
+   "id": "bear_hold",
+   "name": "Bear Plank Hold",
+   "pattern": "core",
+   "primary_muscles": [
+    "core"
+   ],
+   "secondary_muscles": [
+    "shoulders",
+    "quads"
+   ],
+   "equipment": [],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "On all fours, lift knees an inch off the floor.",
+    "Keep your back flat.",
+    "Hold, breathing steadily."
+   ],
+   "common_mistakes": [
+    "Hips rising",
+    "Holding the breath"
+   ],
+   "safety_notes": [
+    "Keep the hold short at first."
+   ],
+   "contraindications": [
+    "wrist:loaded_extension"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 20,
+   "default_reps_max": 40,
+   "default_rest_s": 45,
+   "is_timed": true
+  },
+  {
+   "id": "russian_twist",
+   "name": "Russian Twist",
+   "pattern": "core",
+   "primary_muscles": [
+    "obliques"
+   ],
+   "secondary_muscles": [
+    "core"
+   ],
+   "equipment": [],
+   "difficulty": "intermediate",
+   "is_lower_body": false,
+   "instructions": [
+    "Sit leaning back slightly, feet down.",
+    "Rotate side to side with control.",
+    "Keep the chest lifted."
+   ],
+   "common_mistakes": [
+    "Rounding the back",
+    "Twisting only the arms"
+   ],
+   "safety_notes": [
+    "Keep feet on the floor if your back complains."
+   ],
+   "contraindications": [
+    "lower_back:loaded_flexion"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 12,
+   "default_reps_max": 20,
+   "default_rest_s": 45,
+   "is_timed": false
+  },
+  {
+   "id": "farmer_carry",
+   "name": "Farmer Carry",
+   "pattern": "carry",
+   "primary_muscles": [
+    "forearms",
+    "core"
+   ],
+   "secondary_muscles": [
+    "back",
+    "glutes"
+   ],
+   "equipment": [
+    "dumbbell"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Hold heavy dumbbells at your sides.",
+    "Walk tall with short steps.",
+    "Set them down with a flat back."
+   ],
+   "common_mistakes": [
+    "Leaning to one side",
+    "Shrugging"
+   ],
+   "safety_notes": [
+    "Clear a walking path first."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 30,
+   "default_reps_max": 45,
+   "default_rest_s": 60,
+   "is_timed": true
+  },
+  {
+   "id": "suitcase_carry",
+   "name": "Suitcase Carry",
+   "pattern": "carry",
+   "primary_muscles": [
+    "obliques",
+    "core"
+   ],
+   "secondary_muscles": [
+    "forearms"
+   ],
+   "equipment": [
+    "kettlebell"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Hold one kettlebell at your side.",
+    "Walk without leaning.",
+    "Switch hands."
+   ],
+   "common_mistakes": [
+    "Leaning toward the weight",
+    "Fast, sloppy steps"
+   ],
+   "safety_notes": [
+    "Start light; the core does the work."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 20,
+   "default_reps_max": 40,
+   "default_rest_s": 60,
+   "is_timed": true
+  },
+  {
+   "id": "kettlebell_rack_carry",
+   "name": "Kettlebell Rack Carry",
+   "pattern": "carry",
+   "primary_muscles": [
+    "core"
+   ],
+   "secondary_muscles": [
+    "shoulders",
+    "back"
+   ],
+   "equipment": [
+    "kettlebell"
+   ],
+   "difficulty": "intermediate",
+   "is_lower_body": false,
+   "instructions": [
+    "Hold kettlebells in the rack position.",
+    "Walk tall, ribs down.",
+    "Set down carefully."
+   ],
+   "common_mistakes": [
+    "Arching the back",
+    "Elbows drifting out"
+   ],
+   "safety_notes": [
+    "Keep wrists straight."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 30,
+   "default_reps_max": 45,
+   "default_rest_s": 60,
+   "is_timed": true
+  },
+  {
+   "id": "overhead_carry",
+   "name": "Overhead Carry",
+   "pattern": "carry",
+   "primary_muscles": [
+    "shoulders",
+    "core"
+   ],
+   "secondary_muscles": [
+    "triceps"
+   ],
+   "equipment": [
+    "dumbbell"
+   ],
+   "difficulty": "intermediate",
+   "is_lower_body": false,
+   "instructions": [
+    "Press a dumbbell overhead and lock it out.",
+    "Walk with the arm vertical.",
+    "Lower carefully; switch."
+   ],
+   "common_mistakes": [
+    "Arm drifting forward",
+    "Arching the back"
+   ],
+   "safety_notes": [
+    "Use a light weight."
+   ],
+   "contraindications": [
+    "shoulder:overhead"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 20,
+   "default_reps_max": 30,
+   "default_rest_s": 60,
+   "is_timed": true
+  },
+  {
+   "id": "jumping_jacks",
+   "name": "Jumping Jacks",
+   "pattern": "conditioning",
+   "primary_muscles": [
+    "fullBody"
+   ],
+   "secondary_muscles": [
+    "calves",
+    "shoulders"
+   ],
+   "equipment": [],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Jump feet out while raising arms.",
+    "Jump back to the start.",
+    "Keep a steady rhythm."
+   ],
+   "common_mistakes": [
+    "Landing flat-footed",
+    "Holding the breath"
+   ],
+   "safety_notes": [
+    "Swap for step jacks if jumping hurts."
+   ],
+   "contraindications": [
+    "knee:impact",
+    "ankle:impact"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 30,
+   "default_reps_max": 45,
+   "default_rest_s": 30,
+   "is_timed": true
+  },
+  {
+   "id": "step_jacks",
+   "name": "Step Jacks",
+   "pattern": "conditioning",
+   "primary_muscles": [
+    "fullBody"
+   ],
+   "secondary_muscles": [
+    "shoulders"
+   ],
+   "equipment": [],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Step one foot out while raising arms.",
+    "Return and switch sides.",
+    "Keep moving briskly."
+   ],
+   "common_mistakes": [
+    "Stopping between reps",
+    "Slouching"
+   ],
+   "safety_notes": [
+    "Low-impact: no jumping."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 30,
+   "default_reps_max": 60,
+   "default_rest_s": 30,
+   "is_timed": true
+  },
+  {
+   "id": "high_knees",
+   "name": "High Knees",
+   "pattern": "conditioning",
+   "primary_muscles": [
+    "fullBody"
+   ],
+   "secondary_muscles": [
+    "core",
+    "hips"
+   ],
+   "equipment": [],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Jog in place, lifting knees to hip height.",
+    "Pump your arms.",
+    "Stay light on your feet."
+   ],
+   "common_mistakes": [
+    "Leaning back",
+    "Heavy landings"
+   ],
+   "safety_notes": [
+    "March instead if impact bothers you."
+   ],
+   "contraindications": [
+    "knee:impact",
+    "ankle:impact"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 20,
+   "default_reps_max": 40,
+   "default_rest_s": 30,
+   "is_timed": true
+  },
+  {
+   "id": "march_in_place",
+   "name": "Brisk March",
+   "pattern": "conditioning",
+   "primary_muscles": [
+    "fullBody"
+   ],
+   "secondary_muscles": [
+    "hips"
+   ],
+   "equipment": [],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "March in place, knees high.",
+    "Swing your arms.",
+    "Keep a brisk pace."
+   ],
+   "common_mistakes": [
+    "Shuffling",
+    "Slouching"
+   ],
+   "safety_notes": [
+    "Very low impact."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 45,
+   "default_reps_max": 90,
+   "default_rest_s": 30,
+   "is_timed": true
+  },
+  {
+   "id": "mountain_climbers",
+   "name": "Mountain Climbers",
+   "pattern": "conditioning",
+   "primary_muscles": [
+    "core",
+    "fullBody"
+   ],
+   "secondary_muscles": [
+    "shoulders"
+   ],
+   "equipment": [],
+   "difficulty": "intermediate",
+   "is_lower_body": false,
+   "instructions": [
+    "Start in a high plank.",
+    "Drive knees toward your chest, alternating.",
+    "Keep hips low."
+   ],
+   "common_mistakes": [
+    "Hips bouncing high",
+    "Hands drifting"
+   ],
+   "safety_notes": [
+    "Slow it down to keep form."
+   ],
+   "contraindications": [
+    "wrist:loaded_extension"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 20,
+   "default_reps_max": 40,
+   "default_rest_s": 30,
+   "is_timed": true
+  },
+  {
+   "id": "burpee",
+   "name": "Burpee",
+   "pattern": "conditioning",
+   "primary_muscles": [
+    "fullBody"
+   ],
+   "secondary_muscles": [
+    "chest",
+    "quads"
+   ],
+   "equipment": [],
+   "difficulty": "intermediate",
+   "is_lower_body": false,
+   "instructions": [
+    "Squat and place hands down.",
+    "Step or jump back to a plank, then return.",
+    "Stand or jump up."
+   ],
+   "common_mistakes": [
+    "Sagging hips in the plank",
+    "Rushing into sloppy reps"
+   ],
+   "safety_notes": [
+    "Step back instead of jumping to reduce impact."
+   ],
+   "contraindications": [
+    "knee:impact",
+    "wrist:loaded_extension",
+    "ankle:impact"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 20,
+   "default_reps_max": 40,
+   "default_rest_s": 45,
+   "is_timed": true
+  },
+  {
+   "id": "skater_hops",
+   "name": "Skater Hops",
+   "pattern": "conditioning",
+   "primary_muscles": [
+    "glutes",
+    "fullBody"
+   ],
+   "secondary_muscles": [
+    "calves"
+   ],
+   "equipment": [],
+   "difficulty": "intermediate",
+   "is_lower_body": false,
+   "instructions": [
+    "Hop sideways onto one foot.",
+    "Land softly, other leg behind.",
+    "Hop back the other way."
+   ],
+   "common_mistakes": [
+    "Stiff landings",
+    "Knee caving in"
+   ],
+   "safety_notes": [
+    "Make it a step instead of a hop for lower impact."
+   ],
+   "contraindications": [
+    "knee:impact",
+    "ankle:impact"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 20,
+   "default_reps_max": 40,
+   "default_rest_s": 30,
+   "is_timed": true
+  },
+  {
+   "id": "shadow_boxing",
+   "name": "Shadow Boxing",
+   "pattern": "conditioning",
+   "primary_muscles": [
+    "fullBody",
+    "shoulders"
+   ],
+   "secondary_muscles": [
+    "core"
+   ],
+   "equipment": [],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Stand in a boxing stance.",
+    "Throw light, fast punches.",
+    "Stay on the balls of your feet."
+   ],
+   "common_mistakes": [
+    "Locking elbows on punches",
+    "Dropping your guard"
+   ],
+   "safety_notes": [
+    "Never fully snap the elbows."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 30,
+   "default_reps_max": 60,
+   "default_rest_s": 30,
+   "is_timed": true
+  },
+  {
+   "id": "squat_to_reach",
+   "name": "Squat to Overhead Reach",
+   "pattern": "conditioning",
+   "primary_muscles": [
+    "fullBody"
+   ],
+   "secondary_muscles": [
+    "quads",
+    "shoulders"
+   ],
+   "equipment": [],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Squat down, hands toward the floor.",
+    "Stand and reach overhead.",
+    "Keep a steady pace."
+   ],
+   "common_mistakes": [
+    "Rounding at the bottom",
+    "Rushing"
+   ],
+   "safety_notes": [
+    "Low impact conditioning."
+   ],
+   "contraindications": [
+    "knee:deep_flexion"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 30,
+   "default_reps_max": 45,
+   "default_rest_s": 30,
+   "is_timed": true
+  },
+  {
+   "id": "rowing_machine",
+   "name": "Rowing Machine Intervals",
+   "pattern": "conditioning",
+   "primary_muscles": [
+    "fullBody"
+   ],
+   "secondary_muscles": [
+    "back",
+    "quads"
+   ],
+   "equipment": [
+    "machine"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Push with the legs, then lean back, then pull.",
+    "Return arms, body, then legs.",
+    "Keep a steady rhythm."
+   ],
+   "common_mistakes": [
+    "Pulling with arms first",
+    "Rounding the back"
+   ],
+   "safety_notes": [
+    "Keep the damper moderate."
+   ],
+   "contraindications": [
+    "lower_back:loaded_flexion"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 60,
+   "default_reps_max": 120,
+   "default_rest_s": 60,
+   "is_timed": true
+  },
+  {
+   "id": "bike_intervals",
+   "name": "Stationary Bike Intervals",
+   "pattern": "conditioning",
+   "primary_muscles": [
+    "fullBody"
+   ],
+   "secondary_muscles": [
+    "quads"
+   ],
+   "equipment": [
+    "machine"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Set the seat so the knee is slightly bent at the bottom.",
+    "Alternate hard and easy pedalling.",
+    "Keep shoulders relaxed."
+   ],
+   "common_mistakes": [
+    "Seat too low",
+    "Bouncing in the saddle"
+   ],
+   "safety_notes": [
+    "Knee-friendly cardio."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 60,
+   "default_reps_max": 120,
+   "default_rest_s": 60,
+   "is_timed": true
+  },
+  {
+   "id": "incline_walk",
+   "name": "Incline Treadmill Walk",
+   "pattern": "conditioning",
+   "primary_muscles": [
+    "fullBody"
+   ],
+   "secondary_muscles": [
+    "glutes",
+    "calves"
+   ],
+   "equipment": [
+    "machine"
+   ],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Set a moderate incline.",
+    "Walk briskly without holding the rails.",
+    "Keep an upright posture."
+   ],
+   "common_mistakes": [
+    "Leaning on the rails",
+    "Overstriding"
+   ],
+   "safety_notes": [
+    "Low-impact steady cardio."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 120,
+   "default_reps_max": 300,
+   "default_rest_s": 60,
+   "is_timed": true
+  },
+  {
+   "id": "cat_cow",
+   "name": "Cat-Cow",
+   "pattern": "mobility",
+   "primary_muscles": [
+    "back"
+   ],
+   "secondary_muscles": [
+    "core"
+   ],
+   "equipment": [],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "On all fours, round your back up.",
+    "Then let your belly drop and look forward.",
+    "Move slowly with your breath."
+   ],
+   "common_mistakes": [
+    "Moving only the neck",
+    "Rushing"
+   ],
+   "safety_notes": [
+    "Move within a comfortable range."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 30,
+   "default_reps_max": 45,
+   "default_rest_s": 15,
+   "is_timed": true
+  },
+  {
+   "id": "worlds_greatest_stretch",
+   "name": "World’s Greatest Stretch",
+   "pattern": "mobility",
+   "primary_muscles": [
+    "hips"
+   ],
+   "secondary_muscles": [
+    "hamstrings",
+    "back"
+   ],
+   "equipment": [],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Step into a long lunge, hands down.",
+    "Rotate, reaching one arm to the ceiling.",
+    "Switch sides."
+   ],
+   "common_mistakes": [
+    "Back knee collapsing",
+    "Holding the breath"
+   ],
+   "safety_notes": [
+    "Keep the movement gentle."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 30,
+   "default_reps_max": 45,
+   "default_rest_s": 15,
+   "is_timed": true
+  },
+  {
+   "id": "hip_flexor_stretch",
+   "name": "Half-Kneeling Hip Flexor Stretch",
+   "pattern": "mobility",
+   "primary_muscles": [
+    "hips"
+   ],
+   "secondary_muscles": [
+    "quads"
+   ],
+   "equipment": [],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Kneel on one knee, other foot forward.",
+    "Tuck the pelvis and shift forward gently.",
+    "Hold; switch sides."
+   ],
+   "common_mistakes": [
+    "Arching the back",
+    "Leaning too far"
+   ],
+   "safety_notes": [
+    "Pad the knee."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 30,
+   "default_reps_max": 45,
+   "default_rest_s": 15,
+   "is_timed": true
+  },
+  {
+   "id": "hamstring_stretch",
+   "name": "Standing Hamstring Stretch",
+   "pattern": "mobility",
+   "primary_muscles": [
+    "hamstrings"
+   ],
+   "secondary_muscles": [],
+   "equipment": [],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Place one heel on a low step, leg straight.",
+    "Hinge forward with a flat back.",
+    "Hold; switch sides."
+   ],
+   "common_mistakes": [
+    "Rounding the back",
+    "Bouncing"
+   ],
+   "safety_notes": [
+    "Stretch to mild tension, never pain."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 30,
+   "default_reps_max": 45,
+   "default_rest_s": 15,
+   "is_timed": true
+  },
+  {
+   "id": "thoracic_rotation",
+   "name": "Open-Book Rotation",
+   "pattern": "mobility",
+   "primary_muscles": [
+    "back"
+   ],
+   "secondary_muscles": [
+    "chest"
+   ],
+   "equipment": [],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Lie on your side, knees bent, arms together.",
+    "Open the top arm across to the other side.",
+    "Follow it with your eyes; switch."
+   ],
+   "common_mistakes": [
+    "Knees lifting",
+    "Forcing the range"
+   ],
+   "safety_notes": [
+    "Move slowly."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 30,
+   "default_reps_max": 45,
+   "default_rest_s": 15,
+   "is_timed": true
+  },
+  {
+   "id": "childs_pose",
+   "name": "Child’s Pose",
+   "pattern": "mobility",
+   "primary_muscles": [
+    "back"
+   ],
+   "secondary_muscles": [
+    "hips"
+   ],
+   "equipment": [],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Kneel and sit back on your heels.",
+    "Reach your arms forward on the floor.",
+    "Breathe slowly."
+   ],
+   "common_mistakes": [
+    "Holding tension in the shoulders",
+    "Holding the breath"
+   ],
+   "safety_notes": [
+    "Widen your knees if your hips feel tight."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 30,
+   "default_reps_max": 60,
+   "default_rest_s": 15,
+   "is_timed": true
+  },
+  {
+   "id": "hip_90_90",
+   "name": "90/90 Hip Switch",
+   "pattern": "mobility",
+   "primary_muscles": [
+    "hips"
+   ],
+   "secondary_muscles": [
+    "glutes"
+   ],
+   "equipment": [],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Sit with both knees bent at 90°, one in front, one to the side.",
+    "Rotate both knees to the other side.",
+    "Keep the chest tall."
+   ],
+   "common_mistakes": [
+    "Using hands to force it",
+    "Rushing"
+   ],
+   "safety_notes": [
+    "Lean back on your hands at first."
+   ],
+   "contraindications": [
+    "hip:deep_flexion"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 30,
+   "default_reps_max": 45,
+   "default_rest_s": 15,
+   "is_timed": true
+  },
+  {
+   "id": "ankle_rocks",
+   "name": "Knee-to-Wall Ankle Rocks",
+   "pattern": "mobility",
+   "primary_muscles": [
+    "calves"
+   ],
+   "secondary_muscles": [],
+   "equipment": [],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Face a wall in a half-kneel, front foot near it.",
+    "Drive the knee toward the wall, heel down.",
+    "Rock back; switch sides."
+   ],
+   "common_mistakes": [
+    "Heel lifting",
+    "Knee caving in"
+   ],
+   "safety_notes": [
+    "Gentle, controlled reps."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 30,
+   "default_reps_max": 45,
+   "default_rest_s": 15,
+   "is_timed": true
+  },
+  {
+   "id": "doorway_chest_stretch",
+   "name": "Doorway Chest Stretch",
+   "pattern": "mobility",
+   "primary_muscles": [
+    "chest"
+   ],
+   "secondary_muscles": [
+    "shoulders"
+   ],
+   "equipment": [],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Place forearms on a door frame.",
+    "Step forward until you feel a stretch.",
+    "Hold, breathing slowly."
+   ],
+   "common_mistakes": [
+    "Arching the back",
+    "Shrugging"
+   ],
+   "safety_notes": [
+    "Stop at a mild stretch."
+   ],
+   "contraindications": [
+    "shoulder:deep_extension"
+   ],
+   "default_sets": 3,
+   "default_reps_min": 30,
+   "default_reps_max": 45,
+   "default_rest_s": 15,
+   "is_timed": true
+  },
+  {
+   "id": "glute_stretch",
+   "name": "Supine Figure-4 Stretch",
+   "pattern": "mobility",
+   "primary_muscles": [
+    "glutes"
+   ],
+   "secondary_muscles": [
+    "hips"
+   ],
+   "equipment": [],
+   "difficulty": "beginner",
+   "is_lower_body": false,
+   "instructions": [
+    "Lie down, cross one ankle over the other knee.",
+    "Pull the lower leg toward you.",
+    "Hold; switch sides."
+   ],
+   "common_mistakes": [
+    "Lifting the head",
+    "Forcing the knee"
+   ],
+   "safety_notes": [
+    "Keep it comfortable."
+   ],
+   "contraindications": [],
+   "default_sets": 3,
+   "default_reps_min": 30,
+   "default_reps_max": 45,
+   "default_rest_s": 15,
+   "is_timed": true
+  }
+ ]
+}

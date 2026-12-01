@@ -304,3 +304,15 @@ Nutrition, allergens and diet flags are **derived** from `recipe_items` (compute
 | 3 | 5 | `water_logs`, `body_measurements` (weight only for now; `measured_on` stored as `yyyy-mm-dd`). |
 | 4 | 6 | `workout_plans`, `workout_days`, `workout_exercises`, `workout_sessions` (+ `title`, `paused_at`, `current_index` for resume after an app kill), `set_logs` (+ `workout_exercise_id` for overload), `personal_records` (`session_id` instead of `set_log_id`). Training content (`exercises`, `exercise_alternatives`, `program_templates`) ships as typed Dart data in `features/workout/data/`; alternatives are computed from pattern + primary muscles. |
 | 5 | 7 | `nutrition_plans`, `meals` (recipe + scale + computed macros; ingredients derived from recipe × scale, so `meal_items` isn't stored), `food_logs` (+ `name` snapshot), `custom_foods` (the user's `foods` rows), `grocery_checks`. Seed `foods` and `recipes` ship as Dart data in `features/nutrition/data/`. |
+
+## Server storage (as built, Phase 8)
+| Table | Purpose |
+|---|---|
+| `users` | id, email (unique, lower-case), argon2id `password_hash`, status (`active` / `pending_deletion`), `sync_seq` (per-user change counter) |
+| `refresh_tokens` | SHA-256 of each refresh token, `family_id` for rotation and reuse detection, expiry, revocation |
+| `password_resets` | SHA-256 of reset tokens, 30-min expiry, single use |
+| `sync_records` | One row per synced device row: `(user_id, table_name, record_id)` unique, `data` JSONB (validated by the table's schema in `app/sync_schemas.py`), client `updated_at` for last-write-wins, `deleted` tombstone flag, `seq` for pull cursors |
+
+The device tables (sections 1–5, marked **D**) are therefore mirrored on the server as validated
+documents rather than one relational table each. Relational server tables for analytics or AI can
+be projected from `sync_records` when a feature needs joins.

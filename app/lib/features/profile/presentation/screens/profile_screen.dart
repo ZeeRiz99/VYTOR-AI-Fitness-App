@@ -17,6 +17,7 @@ import 'package:vytor_ai/core/widgets/v_screen.dart';
 import 'package:vytor_ai/core/widgets/v_segmented.dart';
 import 'package:vytor_ai/core/widgets/v_split_toggle.dart';
 import 'package:vytor_ai/core/widgets/v_theme_toggle.dart';
+import 'package:vytor_ai/features/account/application/account_controller.dart';
 import 'package:vytor_ai/features/onboarding/application/onboarding_controller.dart';
 import 'package:vytor_ai/features/onboarding/application/onboarding_status.dart';
 import 'package:vytor_ai/features/profile/data/profile_repository.dart';
@@ -173,6 +174,15 @@ class ProfileScreen extends ConsumerWidget {
           ),
         ),
         const VSectionHeader('Privacy and data'),
+        _Tile(
+          icon: LucideIcons.cloud,
+          title: 'Account and sync',
+          subtitle:
+              ref.watch(accountControllerProvider).email ??
+              'Optional backup across your phones',
+          onTap: () => unawaited(context.push<void>(Routes.account)),
+        ),
+        SizedBox(height: s.sm),
         _Tile(
           icon: LucideIcons.shieldCheck,
           title: 'Consents',

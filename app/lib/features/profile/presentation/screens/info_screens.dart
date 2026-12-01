@@ -73,10 +73,10 @@ class AboutScreen extends StatelessWidget {
         'dark.',
       ),
       _Para(
-        'Works offline first: your data lives on this device. Online sync '
-        'and the AI assistant are optional and arrive in later versions.',
+        'Works offline first: your data lives on this device. An account '
+        '(for backup and sync) and the AI coach are optional.',
       ),
-      _Para('Version 0.5.0 (development build).'),
+      _Para('Version 1.0.0.'),
     ],
   );
 }

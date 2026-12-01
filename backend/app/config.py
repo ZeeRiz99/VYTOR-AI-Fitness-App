@@ -10,7 +10,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     env: str = Field(default="dev", pattern="^(dev|test|prod)$")
-    version: str = "0.10.0"
+    version: str = "1.0.0"
     database_url: str = "postgresql+psycopg://vytor:vytor@localhost:5432/vytor"
 
     # Must be set (≥ 32 chars) outside dev/test; never commit a real one.

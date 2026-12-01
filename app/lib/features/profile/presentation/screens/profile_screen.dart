@@ -231,7 +231,7 @@ class ProfileScreen extends ConsumerWidget {
           onTap: () => showLicensePage(
             context: context,
             applicationName: 'VYTOR AI',
-            applicationVersion: '0.5.0',
+            applicationVersion: '1.0.0',
           ),
         ),
         SizedBox(height: s.sm),

@@ -41,3 +41,7 @@ Recipes are original to this project; their nutrition is computed from the foods
 
 ## Illustrations, Lottie
 _None yet._ One row per file: file · author · source URL · licence.
+
+## App icon and splash
+The VYTOR "V" mark (icon, adaptive icon, splash, `docs/brand/icon-512.png`) is original work,
+drawn in code by `app/test/tool/make_icons_test.dart`. No third-party artwork.

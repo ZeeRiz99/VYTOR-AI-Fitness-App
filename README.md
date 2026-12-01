@@ -7,7 +7,10 @@ weekly workout program and diet plan, tracks progress, and gives AI-assisted gui
 signature feature is **Split Mode**: two tailored experiences, Men ("Carbon Volt") and Women
 ("Coral Bloom"), each in dark and light, with a circular colour-reveal transition.
 
-> Status: **Phase 3 of 12 complete** (project setup and 4-theme system). See [docs/CHECKLIST.md](docs/CHECKLIST.md).
+> Status: **v1.0.0, all 12 phases complete.** 218 app tests + 41 backend tests. See
+> [docs/CHECKLIST.md](docs/CHECKLIST.md) and the [case study](docs/CASE_STUDY.md).
+
+![VYTOR AI](docs/portfolio/1-hero.png)
 
 ## Highlights
 - **4 hand-tuned themes** (Men/Women × Dark/Light), all WCAG AA (68/68 contrast checks pass)
@@ -22,17 +25,19 @@ signature feature is **Split Mode**: two tailored experiences, Men ("Carbon Volt
 | Layer | Tech |
 |---|---|
 | App | Flutter 3.50 · Dart 3.14 · Material 3 · Riverpod · go_router · Drift (SQLite) · dio · freezed |
-| UI | fl_chart · flutter_animate · Lottie · Sora + Inter · Lucide icons |
+| UI | fl_chart · flutter_animate · Sora + Inter · Lucide icons |
+| Device | image_picker (private progress photos) · flutter_local_notifications + timezone (reminders) · flutter_secure_storage |
 | Backend | FastAPI · PostgreSQL 16 · SQLAlchemy 2 · Pydantic v2 · Alembic · JWT + argon2id |
-| AI | Google Gemini behind a provider interface (backend only) |
+| AI | Google Gemini (REST) behind a provider interface, backend only, every answer validated |
 | DevOps | GitHub Actions (analyze, test, APK, ruff, pytest) · Docker Compose |
 
 ## Repository layout
 ```
-app/        Flutter app (from Phase 3)
-backend/    FastAPI service (from Phase 8)
-docs/       requirements, design system, architecture, database, API, checklist, backlog
-scripts/    tooling: contrast_check.py
+app/        Flutter app
+backend/    FastAPI service (auth, sync, AI coach, content)
+docs/       requirements, design, architecture, database, API, release guide, case study
+docs/portfolio/   framed portfolio images · docs/screenshots/ all screens × 4 themes
+scripts/    tooling: contrast_check.py, build_food_seed.py (USDA FoodData Central)
 ```
 
 ## Documentation
@@ -45,10 +50,14 @@ scripts/    tooling: contrast_check.py
 | [API.md](docs/API.md) | REST API outline (`/v1`) |
 | [CHECKLIST.md](docs/CHECKLIST.md) | Phase-by-phase progress |
 | [BACKLOG.md](docs/BACKLOG.md) | Known limits and post-MVP features |
+| [RELEASE.md](docs/RELEASE.md) | Signing, APK/AAB, Play checklist, iOS build, demo video |
+| [CASE_STUDY.md](docs/CASE_STUDY.md) | Portfolio case study |
+| [BUILD_LOG.md](docs/BUILD_LOG.md) | Build time per phase |
+| [CREDITS.md](docs/CREDITS.md) | Fonts, icons, photos, USDA food data |
 
 ## Development setup (Windows)
 Requirements: Flutter 3.50+ (stable), Android SDK with cmdline-tools, JDK 21 (the one bundled with
-Android Studio is fine), Python 3.12+ and Docker (backend, from Phase 8).
+Android Studio is fine), Python 3.12+ and PostgreSQL 16 (or Docker) for the backend.
 
 ```powershell
 # from D:\Projects\Fitness App
@@ -65,7 +74,7 @@ flutter run --flavor dev -t lib/main_dev.dart        # dev build ("VYTOR AI Dev"
 flutter run --flavor prod -t lib/main_prod.dart      # prod build ("VYTOR AI", com.vytor.ai)
 ```
 In VS Code, use the **VYTOR AI (dev)** / **VYTOR AI (prod)** launch configurations.
-On a physical phone, pass the laptop's LAN address once the backend exists:
+On a physical phone, pass the laptop's LAN address for the backend:
 `--dart-define=API_BASE_URL=http://192.168.x.x:8000`.
 
 ### Quality checks (also run in CI)
@@ -76,6 +85,18 @@ flutter analyze                                      # must report "No issues fo
 flutter test                                         # unit + widget tests (all 4 themes)
 flutter build apk --debug --flavor dev -t lib/main_dev.dart
 ```
+
+### Run the backend
+```powershell
+# from D:\Projects\Fitness App\backend (see backend/README.md)
+pip install -r requirements-dev.txt
+alembic upgrade head
+uvicorn app.main:app --reload        # without GEMINI_API_KEY the coach answers with labelled demo text
+pytest -q
+```
+
+### Release builds
+See [docs/RELEASE.md](docs/RELEASE.md): signed APK + AAB with the upload key kept outside the repo.
 
 ## Disclaimer
 VYTOR AI provides general fitness and nutrition information. It is not medical advice and does

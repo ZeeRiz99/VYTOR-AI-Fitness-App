@@ -142,10 +142,10 @@ Each phase ends with a session report and the owner's go-ahead before the next p
 - [ ] Performance profile (60 fps) on the phone (owner): `flutter run --profile` with the phone connected by USB
 
 ## Phase 12: Release and portfolio
-- [ ] App icon, native splash
-- [ ] Release signing (key outside the repo), APK + AAB
-- [ ] iOS build instructions
-- [ ] Screenshots: every key screen × 4 themes, framed for the portfolio
-- [ ] Demo video incl. the Split toggle reveal
-- [ ] README, architecture + API docs, portfolio case study
-- [ ] `docs/BACKLOG.md` known limits fixed or documented
+- [x] App icon (original "V" mark in the Men lime + Women pink; Android legacy + adaptive + monochrome, iOS set, 512 px) and native splash (Android 12+ system splash + pre-12 launch screen), all without extra packages
+- [x] Release signing: upload key in `D:\dev\keys` (outside the repo, git-ignored `key.properties`), verified `CN=VYTOR AI`; signed prod APK (25 MB arm64) + AAB (66 MB) in `D:\Projects\Releases\VYTOR-AI`; version 1.0.0
+- [x] iOS build instructions (`docs/RELEASE.md`); iOS icons and photo permission texts already in the project
+- [x] Screenshots: every key screen × 4 themes across `docs/screenshots/phase3…phase10`, plus framed portfolio images in `docs/portfolio/` (hero, Split Mode themes, feature tour)
+- [ ] Demo video incl. the Split toggle reveal: needs a phone screen recording (owner); script and commands in `docs/RELEASE.md`
+- [x] README, release guide, portfolio case study (`docs/CASE_STUDY.md`), credits
+- [x] `docs/BACKLOG.md`: every known limit is either fixed (Closed table) or documented with a next step

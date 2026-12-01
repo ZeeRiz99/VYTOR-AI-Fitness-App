@@ -144,6 +144,12 @@ class WaterLogRow(SyncRow):
 class BodyMeasurementRow(SyncRow):
     measured_on: DateStr
     weight_kg: Annotated[float, Field(ge=30, le=300)] | None = None
+    # Phase 10: tape measurements (cm), all optional.
+    waist_cm: Annotated[float, Field(ge=30, le=250)] | None = None
+    hip_cm: Annotated[float, Field(ge=30, le=250)] | None = None
+    chest_cm: Annotated[float, Field(ge=30, le=250)] | None = None
+    arm_cm: Annotated[float, Field(ge=10, le=100)] | None = None
+    thigh_cm: Annotated[float, Field(ge=20, le=150)] | None = None
     source: Literal["manual", "health_connect", "apple_health"] = "manual"
 
 

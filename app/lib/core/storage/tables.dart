@@ -231,6 +231,18 @@ class BodyMeasurements extends Table with SyncColumns {
   TextColumn get measuredOn => text()();
   RealColumn get weightKg =>
       real().nullable().check(weightKg.isBetweenValues(30, 300))();
+
+  /// Tape measurements in cm (schema v6), all optional.
+  RealColumn get waistCm =>
+      real().nullable().check(waistCm.isBetweenValues(30, 250))();
+  RealColumn get hipCm =>
+      real().nullable().check(hipCm.isBetweenValues(30, 250))();
+  RealColumn get chestCm =>
+      real().nullable().check(chestCm.isBetweenValues(30, 250))();
+  RealColumn get armCm =>
+      real().nullable().check(armCm.isBetweenValues(10, 100))();
+  RealColumn get thighCm =>
+      real().nullable().check(thighCm.isBetweenValues(20, 150))();
   TextColumn get source => text()
       .withDefault(const Constant('manual'))
       .check(source.isIn(const ['manual', 'health_connect', 'apple_health']))();

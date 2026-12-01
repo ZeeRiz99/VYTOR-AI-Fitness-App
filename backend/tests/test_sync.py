@@ -253,3 +253,21 @@ def test_content_routes(client: TestClient) -> None:
     foods = client.get("/v1/nutrition/foods", params={"q": "lentil"}, headers=h).json()
     assert any(f["source_id"] for f in foods["items"])
     assert len(client.get("/v1/programs", headers=h).json()) == 8
+
+
+def test_tape_measurements_sync_and_are_range_checked(client: TestClient) -> None:
+    h = auth(register(client))
+    row = {
+        "id": "m1",
+        "updated_at": iso(T0),
+        "measured_on": "2026-12-01",
+        "weight_kg": 68,
+        "waist_cm": 79.5,
+        "hip_cm": 99,
+    }
+    bad = {**row, "id": "m2", "waist_cm": 5}
+    res = push(client, h, {"body_measurements": [row, bad]})
+    assert [a["id"] for a in res["accepted"]] == ["m1"]
+    assert res["rejected"][0]["id"] == "m2"
+    pulled = client.get("/v1/sync/pull", headers=h).json()
+    assert pulled["changes"]["body_measurements"][0]["waist_cm"] == 79.5

@@ -5095,6 +5095,62 @@ class $BodyMeasurementsTable extends BodyMeasurements
     type: DriftSqlType.double,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _waistCmMeta = const VerificationMeta(
+    'waistCm',
+  );
+  @override
+  late final GeneratedColumn<double> waistCm = GeneratedColumn<double>(
+    'waist_cm',
+    aliasedName,
+    true,
+    check: () => ComparableExpr(waistCm).isBetweenValues(30, 250),
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _hipCmMeta = const VerificationMeta('hipCm');
+  @override
+  late final GeneratedColumn<double> hipCm = GeneratedColumn<double>(
+    'hip_cm',
+    aliasedName,
+    true,
+    check: () => ComparableExpr(hipCm).isBetweenValues(30, 250),
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _chestCmMeta = const VerificationMeta(
+    'chestCm',
+  );
+  @override
+  late final GeneratedColumn<double> chestCm = GeneratedColumn<double>(
+    'chest_cm',
+    aliasedName,
+    true,
+    check: () => ComparableExpr(chestCm).isBetweenValues(30, 250),
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _armCmMeta = const VerificationMeta('armCm');
+  @override
+  late final GeneratedColumn<double> armCm = GeneratedColumn<double>(
+    'arm_cm',
+    aliasedName,
+    true,
+    check: () => ComparableExpr(armCm).isBetweenValues(10, 100),
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _thighCmMeta = const VerificationMeta(
+    'thighCm',
+  );
+  @override
+  late final GeneratedColumn<double> thighCm = GeneratedColumn<double>(
+    'thigh_cm',
+    aliasedName,
+    true,
+    check: () => ComparableExpr(thighCm).isBetweenValues(20, 150),
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _sourceMeta = const VerificationMeta('source');
   @override
   late final GeneratedColumn<String> source = GeneratedColumn<String>(
@@ -5116,6 +5172,11 @@ class $BodyMeasurementsTable extends BodyMeasurements
     id,
     measuredOn,
     weightKg,
+    waistCm,
+    hipCm,
+    chestCm,
+    armCm,
+    thighCm,
     source,
   ];
   @override
@@ -5173,6 +5234,36 @@ class $BodyMeasurementsTable extends BodyMeasurements
         weightKg.isAcceptableOrUnknown(data['weight_kg']!, _weightKgMeta),
       );
     }
+    if (data.containsKey('waist_cm')) {
+      context.handle(
+        _waistCmMeta,
+        waistCm.isAcceptableOrUnknown(data['waist_cm']!, _waistCmMeta),
+      );
+    }
+    if (data.containsKey('hip_cm')) {
+      context.handle(
+        _hipCmMeta,
+        hipCm.isAcceptableOrUnknown(data['hip_cm']!, _hipCmMeta),
+      );
+    }
+    if (data.containsKey('chest_cm')) {
+      context.handle(
+        _chestCmMeta,
+        chestCm.isAcceptableOrUnknown(data['chest_cm']!, _chestCmMeta),
+      );
+    }
+    if (data.containsKey('arm_cm')) {
+      context.handle(
+        _armCmMeta,
+        armCm.isAcceptableOrUnknown(data['arm_cm']!, _armCmMeta),
+      );
+    }
+    if (data.containsKey('thigh_cm')) {
+      context.handle(
+        _thighCmMeta,
+        thighCm.isAcceptableOrUnknown(data['thigh_cm']!, _thighCmMeta),
+      );
+    }
     if (data.containsKey('source')) {
       context.handle(
         _sourceMeta,
@@ -5216,6 +5307,26 @@ class $BodyMeasurementsTable extends BodyMeasurements
         DriftSqlType.double,
         data['${effectivePrefix}weight_kg'],
       ),
+      waistCm: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}waist_cm'],
+      ),
+      hipCm: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}hip_cm'],
+      ),
+      chestCm: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}chest_cm'],
+      ),
+      armCm: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}arm_cm'],
+      ),
+      thighCm: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}thigh_cm'],
+      ),
       source: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}source'],
@@ -5240,6 +5351,13 @@ class BodyMeasurementRow extends DataClass
   /// Local calendar date, stored as `yyyy-mm-dd`.
   final String measuredOn;
   final double? weightKg;
+
+  /// Tape measurements in cm (schema v6), all optional.
+  final double? waistCm;
+  final double? hipCm;
+  final double? chestCm;
+  final double? armCm;
+  final double? thighCm;
   final String source;
   const BodyMeasurementRow({
     required this.createdAt,
@@ -5249,6 +5367,11 @@ class BodyMeasurementRow extends DataClass
     required this.id,
     required this.measuredOn,
     this.weightKg,
+    this.waistCm,
+    this.hipCm,
+    this.chestCm,
+    this.armCm,
+    this.thighCm,
     required this.source,
   });
   @override
@@ -5264,6 +5387,21 @@ class BodyMeasurementRow extends DataClass
     map['measured_on'] = Variable<String>(measuredOn);
     if (!nullToAbsent || weightKg != null) {
       map['weight_kg'] = Variable<double>(weightKg);
+    }
+    if (!nullToAbsent || waistCm != null) {
+      map['waist_cm'] = Variable<double>(waistCm);
+    }
+    if (!nullToAbsent || hipCm != null) {
+      map['hip_cm'] = Variable<double>(hipCm);
+    }
+    if (!nullToAbsent || chestCm != null) {
+      map['chest_cm'] = Variable<double>(chestCm);
+    }
+    if (!nullToAbsent || armCm != null) {
+      map['arm_cm'] = Variable<double>(armCm);
+    }
+    if (!nullToAbsent || thighCm != null) {
+      map['thigh_cm'] = Variable<double>(thighCm);
     }
     map['source'] = Variable<String>(source);
     return map;
@@ -5282,6 +5420,21 @@ class BodyMeasurementRow extends DataClass
       weightKg: weightKg == null && nullToAbsent
           ? const Value.absent()
           : Value(weightKg),
+      waistCm: waistCm == null && nullToAbsent
+          ? const Value.absent()
+          : Value(waistCm),
+      hipCm: hipCm == null && nullToAbsent
+          ? const Value.absent()
+          : Value(hipCm),
+      chestCm: chestCm == null && nullToAbsent
+          ? const Value.absent()
+          : Value(chestCm),
+      armCm: armCm == null && nullToAbsent
+          ? const Value.absent()
+          : Value(armCm),
+      thighCm: thighCm == null && nullToAbsent
+          ? const Value.absent()
+          : Value(thighCm),
       source: Value(source),
     );
   }
@@ -5299,6 +5452,11 @@ class BodyMeasurementRow extends DataClass
       id: serializer.fromJson<String>(json['id']),
       measuredOn: serializer.fromJson<String>(json['measuredOn']),
       weightKg: serializer.fromJson<double?>(json['weightKg']),
+      waistCm: serializer.fromJson<double?>(json['waistCm']),
+      hipCm: serializer.fromJson<double?>(json['hipCm']),
+      chestCm: serializer.fromJson<double?>(json['chestCm']),
+      armCm: serializer.fromJson<double?>(json['armCm']),
+      thighCm: serializer.fromJson<double?>(json['thighCm']),
       source: serializer.fromJson<String>(json['source']),
     );
   }
@@ -5313,6 +5471,11 @@ class BodyMeasurementRow extends DataClass
       'id': serializer.toJson<String>(id),
       'measuredOn': serializer.toJson<String>(measuredOn),
       'weightKg': serializer.toJson<double?>(weightKg),
+      'waistCm': serializer.toJson<double?>(waistCm),
+      'hipCm': serializer.toJson<double?>(hipCm),
+      'chestCm': serializer.toJson<double?>(chestCm),
+      'armCm': serializer.toJson<double?>(armCm),
+      'thighCm': serializer.toJson<double?>(thighCm),
       'source': serializer.toJson<String>(source),
     };
   }
@@ -5325,6 +5488,11 @@ class BodyMeasurementRow extends DataClass
     String? id,
     String? measuredOn,
     Value<double?> weightKg = const Value.absent(),
+    Value<double?> waistCm = const Value.absent(),
+    Value<double?> hipCm = const Value.absent(),
+    Value<double?> chestCm = const Value.absent(),
+    Value<double?> armCm = const Value.absent(),
+    Value<double?> thighCm = const Value.absent(),
     String? source,
   }) => BodyMeasurementRow(
     createdAt: createdAt ?? this.createdAt,
@@ -5334,6 +5502,11 @@ class BodyMeasurementRow extends DataClass
     id: id ?? this.id,
     measuredOn: measuredOn ?? this.measuredOn,
     weightKg: weightKg.present ? weightKg.value : this.weightKg,
+    waistCm: waistCm.present ? waistCm.value : this.waistCm,
+    hipCm: hipCm.present ? hipCm.value : this.hipCm,
+    chestCm: chestCm.present ? chestCm.value : this.chestCm,
+    armCm: armCm.present ? armCm.value : this.armCm,
+    thighCm: thighCm.present ? thighCm.value : this.thighCm,
     source: source ?? this.source,
   );
   BodyMeasurementRow copyWithCompanion(BodyMeasurementsCompanion data) {
@@ -5347,6 +5520,11 @@ class BodyMeasurementRow extends DataClass
           ? data.measuredOn.value
           : this.measuredOn,
       weightKg: data.weightKg.present ? data.weightKg.value : this.weightKg,
+      waistCm: data.waistCm.present ? data.waistCm.value : this.waistCm,
+      hipCm: data.hipCm.present ? data.hipCm.value : this.hipCm,
+      chestCm: data.chestCm.present ? data.chestCm.value : this.chestCm,
+      armCm: data.armCm.present ? data.armCm.value : this.armCm,
+      thighCm: data.thighCm.present ? data.thighCm.value : this.thighCm,
       source: data.source.present ? data.source.value : this.source,
     );
   }
@@ -5361,6 +5539,11 @@ class BodyMeasurementRow extends DataClass
           ..write('id: $id, ')
           ..write('measuredOn: $measuredOn, ')
           ..write('weightKg: $weightKg, ')
+          ..write('waistCm: $waistCm, ')
+          ..write('hipCm: $hipCm, ')
+          ..write('chestCm: $chestCm, ')
+          ..write('armCm: $armCm, ')
+          ..write('thighCm: $thighCm, ')
           ..write('source: $source')
           ..write(')'))
         .toString();
@@ -5375,6 +5558,11 @@ class BodyMeasurementRow extends DataClass
     id,
     measuredOn,
     weightKg,
+    waistCm,
+    hipCm,
+    chestCm,
+    armCm,
+    thighCm,
     source,
   );
   @override
@@ -5388,6 +5576,11 @@ class BodyMeasurementRow extends DataClass
           other.id == this.id &&
           other.measuredOn == this.measuredOn &&
           other.weightKg == this.weightKg &&
+          other.waistCm == this.waistCm &&
+          other.hipCm == this.hipCm &&
+          other.chestCm == this.chestCm &&
+          other.armCm == this.armCm &&
+          other.thighCm == this.thighCm &&
           other.source == this.source);
 }
 
@@ -5399,6 +5592,11 @@ class BodyMeasurementsCompanion extends UpdateCompanion<BodyMeasurementRow> {
   final Value<String> id;
   final Value<String> measuredOn;
   final Value<double?> weightKg;
+  final Value<double?> waistCm;
+  final Value<double?> hipCm;
+  final Value<double?> chestCm;
+  final Value<double?> armCm;
+  final Value<double?> thighCm;
   final Value<String> source;
   final Value<int> rowid;
   const BodyMeasurementsCompanion({
@@ -5409,6 +5607,11 @@ class BodyMeasurementsCompanion extends UpdateCompanion<BodyMeasurementRow> {
     this.id = const Value.absent(),
     this.measuredOn = const Value.absent(),
     this.weightKg = const Value.absent(),
+    this.waistCm = const Value.absent(),
+    this.hipCm = const Value.absent(),
+    this.chestCm = const Value.absent(),
+    this.armCm = const Value.absent(),
+    this.thighCm = const Value.absent(),
     this.source = const Value.absent(),
     this.rowid = const Value.absent(),
   });
@@ -5420,6 +5623,11 @@ class BodyMeasurementsCompanion extends UpdateCompanion<BodyMeasurementRow> {
     required String id,
     required String measuredOn,
     this.weightKg = const Value.absent(),
+    this.waistCm = const Value.absent(),
+    this.hipCm = const Value.absent(),
+    this.chestCm = const Value.absent(),
+    this.armCm = const Value.absent(),
+    this.thighCm = const Value.absent(),
     this.source = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
@@ -5432,6 +5640,11 @@ class BodyMeasurementsCompanion extends UpdateCompanion<BodyMeasurementRow> {
     Expression<String>? id,
     Expression<String>? measuredOn,
     Expression<double>? weightKg,
+    Expression<double>? waistCm,
+    Expression<double>? hipCm,
+    Expression<double>? chestCm,
+    Expression<double>? armCm,
+    Expression<double>? thighCm,
     Expression<String>? source,
     Expression<int>? rowid,
   }) {
@@ -5443,6 +5656,11 @@ class BodyMeasurementsCompanion extends UpdateCompanion<BodyMeasurementRow> {
       if (id != null) 'id': id,
       if (measuredOn != null) 'measured_on': measuredOn,
       if (weightKg != null) 'weight_kg': weightKg,
+      if (waistCm != null) 'waist_cm': waistCm,
+      if (hipCm != null) 'hip_cm': hipCm,
+      if (chestCm != null) 'chest_cm': chestCm,
+      if (armCm != null) 'arm_cm': armCm,
+      if (thighCm != null) 'thigh_cm': thighCm,
       if (source != null) 'source': source,
       if (rowid != null) 'rowid': rowid,
     });
@@ -5456,6 +5674,11 @@ class BodyMeasurementsCompanion extends UpdateCompanion<BodyMeasurementRow> {
     Value<String>? id,
     Value<String>? measuredOn,
     Value<double?>? weightKg,
+    Value<double?>? waistCm,
+    Value<double?>? hipCm,
+    Value<double?>? chestCm,
+    Value<double?>? armCm,
+    Value<double?>? thighCm,
     Value<String>? source,
     Value<int>? rowid,
   }) {
@@ -5467,6 +5690,11 @@ class BodyMeasurementsCompanion extends UpdateCompanion<BodyMeasurementRow> {
       id: id ?? this.id,
       measuredOn: measuredOn ?? this.measuredOn,
       weightKg: weightKg ?? this.weightKg,
+      waistCm: waistCm ?? this.waistCm,
+      hipCm: hipCm ?? this.hipCm,
+      chestCm: chestCm ?? this.chestCm,
+      armCm: armCm ?? this.armCm,
+      thighCm: thighCm ?? this.thighCm,
       source: source ?? this.source,
       rowid: rowid ?? this.rowid,
     );
@@ -5496,6 +5724,21 @@ class BodyMeasurementsCompanion extends UpdateCompanion<BodyMeasurementRow> {
     if (weightKg.present) {
       map['weight_kg'] = Variable<double>(weightKg.value);
     }
+    if (waistCm.present) {
+      map['waist_cm'] = Variable<double>(waistCm.value);
+    }
+    if (hipCm.present) {
+      map['hip_cm'] = Variable<double>(hipCm.value);
+    }
+    if (chestCm.present) {
+      map['chest_cm'] = Variable<double>(chestCm.value);
+    }
+    if (armCm.present) {
+      map['arm_cm'] = Variable<double>(armCm.value);
+    }
+    if (thighCm.present) {
+      map['thigh_cm'] = Variable<double>(thighCm.value);
+    }
     if (source.present) {
       map['source'] = Variable<String>(source.value);
     }
@@ -5515,6 +5758,11 @@ class BodyMeasurementsCompanion extends UpdateCompanion<BodyMeasurementRow> {
           ..write('id: $id, ')
           ..write('measuredOn: $measuredOn, ')
           ..write('weightKg: $weightKg, ')
+          ..write('waistCm: $waistCm, ')
+          ..write('hipCm: $hipCm, ')
+          ..write('chestCm: $chestCm, ')
+          ..write('armCm: $armCm, ')
+          ..write('thighCm: $thighCm, ')
           ..write('source: $source, ')
           ..write('rowid: $rowid')
           ..write(')'))
@@ -16129,6 +16377,11 @@ typedef $$BodyMeasurementsTableCreateCompanionBuilder =
       required String id,
       required String measuredOn,
       Value<double?> weightKg,
+      Value<double?> waistCm,
+      Value<double?> hipCm,
+      Value<double?> chestCm,
+      Value<double?> armCm,
+      Value<double?> thighCm,
       Value<String> source,
       Value<int> rowid,
     });
@@ -16141,6 +16394,11 @@ typedef $$BodyMeasurementsTableUpdateCompanionBuilder =
       Value<String> id,
       Value<String> measuredOn,
       Value<double?> weightKg,
+      Value<double?> waistCm,
+      Value<double?> hipCm,
+      Value<double?> chestCm,
+      Value<double?> armCm,
+      Value<double?> thighCm,
       Value<String> source,
       Value<int> rowid,
     });
@@ -16186,6 +16444,31 @@ class $$BodyMeasurementsTableFilterComposer
 
   ColumnFilters<double> get weightKg => $composableBuilder(
     column: $table.weightKg,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get waistCm => $composableBuilder(
+    column: $table.waistCm,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get hipCm => $composableBuilder(
+    column: $table.hipCm,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get chestCm => $composableBuilder(
+    column: $table.chestCm,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get armCm => $composableBuilder(
+    column: $table.armCm,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get thighCm => $composableBuilder(
+    column: $table.thighCm,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -16239,6 +16522,31 @@ class $$BodyMeasurementsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<double> get waistCm => $composableBuilder(
+    column: $table.waistCm,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get hipCm => $composableBuilder(
+    column: $table.hipCm,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get chestCm => $composableBuilder(
+    column: $table.chestCm,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get armCm => $composableBuilder(
+    column: $table.armCm,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get thighCm => $composableBuilder(
+    column: $table.thighCm,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get source => $composableBuilder(
     column: $table.source,
     builder: (column) => ColumnOrderings(column),
@@ -16276,6 +16584,21 @@ class $$BodyMeasurementsTableAnnotationComposer
 
   GeneratedColumn<double> get weightKg =>
       $composableBuilder(column: $table.weightKg, builder: (column) => column);
+
+  GeneratedColumn<double> get waistCm =>
+      $composableBuilder(column: $table.waistCm, builder: (column) => column);
+
+  GeneratedColumn<double> get hipCm =>
+      $composableBuilder(column: $table.hipCm, builder: (column) => column);
+
+  GeneratedColumn<double> get chestCm =>
+      $composableBuilder(column: $table.chestCm, builder: (column) => column);
+
+  GeneratedColumn<double> get armCm =>
+      $composableBuilder(column: $table.armCm, builder: (column) => column);
+
+  GeneratedColumn<double> get thighCm =>
+      $composableBuilder(column: $table.thighCm, builder: (column) => column);
 
   GeneratedColumn<String> get source =>
       $composableBuilder(column: $table.source, builder: (column) => column);
@@ -16325,6 +16648,11 @@ class $$BodyMeasurementsTableTableManager
                 Value<String> id = const Value.absent(),
                 Value<String> measuredOn = const Value.absent(),
                 Value<double?> weightKg = const Value.absent(),
+                Value<double?> waistCm = const Value.absent(),
+                Value<double?> hipCm = const Value.absent(),
+                Value<double?> chestCm = const Value.absent(),
+                Value<double?> armCm = const Value.absent(),
+                Value<double?> thighCm = const Value.absent(),
                 Value<String> source = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => BodyMeasurementsCompanion(
@@ -16335,6 +16663,11 @@ class $$BodyMeasurementsTableTableManager
                 id: id,
                 measuredOn: measuredOn,
                 weightKg: weightKg,
+                waistCm: waistCm,
+                hipCm: hipCm,
+                chestCm: chestCm,
+                armCm: armCm,
+                thighCm: thighCm,
                 source: source,
                 rowid: rowid,
               ),
@@ -16347,6 +16680,11 @@ class $$BodyMeasurementsTableTableManager
                 required String id,
                 required String measuredOn,
                 Value<double?> weightKg = const Value.absent(),
+                Value<double?> waistCm = const Value.absent(),
+                Value<double?> hipCm = const Value.absent(),
+                Value<double?> chestCm = const Value.absent(),
+                Value<double?> armCm = const Value.absent(),
+                Value<double?> thighCm = const Value.absent(),
                 Value<String> source = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => BodyMeasurementsCompanion.insert(
@@ -16357,6 +16695,11 @@ class $$BodyMeasurementsTableTableManager
                 id: id,
                 measuredOn: measuredOn,
                 weightKg: weightKg,
+                waistCm: waistCm,
+                hipCm: hipCm,
+                chestCm: chestCm,
+                armCm: armCm,
+                thighCm: thighCm,
                 source: source,
                 rowid: rowid,
               ),

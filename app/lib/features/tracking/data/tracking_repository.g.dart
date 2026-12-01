@@ -128,3 +128,42 @@ final class WeighInsProvider
 }
 
 String _$weighInsHash() => r'f74356e553fe699b39feb8ec5ccb30b8952fe034';
+
+@ProviderFor(tapeEntries)
+final tapeEntriesProvider = TapeEntriesProvider._();
+
+final class TapeEntriesProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<TapeEntry>>,
+          List<TapeEntry>,
+          Stream<List<TapeEntry>>
+        >
+    with $FutureModifier<List<TapeEntry>>, $StreamProvider<List<TapeEntry>> {
+  TapeEntriesProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'tapeEntriesProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$tapeEntriesHash();
+
+  @$internal
+  @override
+  $StreamProviderElement<List<TapeEntry>> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<List<TapeEntry>> create(Ref ref) {
+    return tapeEntries(ref);
+  }
+}
+
+String _$tapeEntriesHash() => r'cc2f847e24f343a4a88ff24eb1ae4eef5fc85eb3';

@@ -41,8 +41,9 @@ class AppDatabase extends _$AppDatabase {
   /// 3. Water and weight logs (Phase 5).
   /// 4. Workout plans, sessions, set logs, personal records (Phase 6).
   /// 5. Nutrition plans, meals, food logs, custom foods, grocery (Phase 7).
+  /// 6. Tape measurements on `body_measurements` (Phase 10).
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -74,6 +75,14 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(foodLogs);
         await m.createTable(customFoods);
         await m.createTable(groceryChecks);
+      }
+      // A table created above (from < 3) already has these columns.
+      if (from >= 3 && from < 6) {
+        await m.addColumn(bodyMeasurements, bodyMeasurements.waistCm);
+        await m.addColumn(bodyMeasurements, bodyMeasurements.hipCm);
+        await m.addColumn(bodyMeasurements, bodyMeasurements.chestCm);
+        await m.addColumn(bodyMeasurements, bodyMeasurements.armCm);
+        await m.addColumn(bodyMeasurements, bodyMeasurements.thighCm);
       }
     },
     beforeOpen: (details) async {

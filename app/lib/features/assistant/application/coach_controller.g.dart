@@ -86,7 +86,7 @@ final class CoachControllerProvider
   }
 }
 
-String _$coachControllerHash() => r'f141d671e02c8a5016f1540a6e137ed41f6bf464';
+String _$coachControllerHash() => r'0aff5e7730b66d684870b6316857c6a143650b11';
 
 /// One chat thread for this app session. History lives on the server
 /// (deleted with the account, included in the export).

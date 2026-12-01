@@ -107,9 +107,8 @@ void main() {
           final image = await boundary.toImage(pixelRatio: 3);
           final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
           image.dispose();
-          File(
-            '${outDir.path}/$name.png',
-          ).writeAsBytesSync(bytes!.buffer.asUint8List());
+          File('${outDir.path}/$name.png')
+              .writeAsBytesSync(bytes!.buffer.asUint8List());
         });
       });
     }

@@ -41,6 +41,7 @@ void main() {
       await ProfileRepository(dbA).saveOnboarding(j1, deficitPct: 15);
       await TrackingRepository(dbA).addWater();
       await TrackingRepository(dbA).logWeight(67.5);
+      await TrackingRepository(dbA).logTape({Tape.waist: 80.5});
       final workouts = WorkoutRepository(dbA);
       await workouts.ensureCurrentPlan();
       await NutritionRepository(dbA).ensureCurrentPlan();
@@ -79,6 +80,13 @@ void main() {
       expect(profileB, isNotNull);
       expect(profileB!.weightKg, 67.5, reason: 'weigh-in updated the profile');
       expect(profileB.bmrFormula, 'female');
+      final tapeB = await TrackingRepository(dbB).watchTape().first;
+      expect(tapeB.single.values[Tape.waist], 80.5, reason: 'tape syncs');
+      expect(
+        (await TrackingRepository(dbB).watchWeighIns().first).single.kg,
+        67.5,
+        reason: 'same-day weight kept with the tape',
+      );
       final draftB = (await ProfileRepository(dbB).loadDraft())!;
       expect(draftB.intolerances, j1.intolerances, reason: 'lists survive');
       expect(draftB.limitations, j1.limitations);

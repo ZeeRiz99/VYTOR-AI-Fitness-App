@@ -117,11 +117,15 @@ Each phase ends with a session report and the owner's go-ahead before the next p
 - [x] Screenshots: `docs/screenshots/phase9/` (12 images)
 
 ## Phase 10: Progress analytics, notifications, integrations
-- [ ] Charts: weight, measurements, frequency, strength per exercise, training time, adherence
-- [ ] Milestones
-- [ ] Progress photos (consent, on-device, optional cloud)
-- [ ] Local notifications: workout, water, meals
-- [ ] Optional: Health Connect (steps) behind consent
+- [x] Charts (fl_chart): weight with 7-day average + each weigh-in, workouts or minutes per week (8 weeks), strength per exercise (estimated 1RM, Epley, labelled), consistency (planned workouts done, logged days within 10 % of calories)
+- [x] Measurements: waist, hips, chest, upper arm, thigh (schema v6, cm or inches), change since first; weight and tape share one row per day without overwriting each other; synced and range-checked on the server
+- [x] Milestones from logged data only (workouts, 4-week streak, first PR, tracking habit, weight lost/gained toward the goal) with progress bars
+- [x] Honest empty states for every section (no zero-filled fake charts)
+- [x] Tests: 7 analytics/milestone unit tests, same-day merge + v5→v6 migration, 6 Progress widget tests (4 themes, 360 dp, 1.3× text), backend tape sync test, live two-device e2e with tape
+- [x] Screenshots: `docs/screenshots/phase10/` (12 images)
+- [ ] Progress photos (consent, on-device, optional cloud): needs `image_picker` (not in the brief's package list) → waiting for owner approval
+- [ ] Local notifications: workout, water, meals: `flutter_local_notifications` is approved, but scheduling at a chosen time needs `timezone` (not listed) → waiting for owner approval
+- [ ] Optional: Health Connect (steps) behind consent: needs the `health` package → post-MVP unless approved
 
 ## Phase 11: Testing
 - [ ] Unit coverage of all engines ≥ 90%

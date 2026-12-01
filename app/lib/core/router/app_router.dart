@@ -19,6 +19,7 @@ import 'package:vytor_ai/features/onboarding/presentation/screens/welcome_screen
 import 'package:vytor_ai/features/profile/presentation/screens/consents_screen.dart';
 import 'package:vytor_ai/features/profile/presentation/screens/info_screens.dart';
 import 'package:vytor_ai/features/profile/presentation/screens/profile_screen.dart';
+import 'package:vytor_ai/features/reminders/presentation/reminders_screen.dart';
 import 'package:vytor_ai/features/settings/presentation/screens/gallery_screen.dart';
 import 'package:vytor_ai/features/tracking/presentation/progress_screen.dart';
 import 'package:vytor_ai/features/workout/presentation/screens/active_workout_screen.dart';
@@ -232,6 +233,12 @@ GoRouter appRouter(Ref ref) {
                     parentNavigatorKey: rootNavigatorKey,
                     pageBuilder: (c, s) =>
                         sharedAxisPage(s, const AccountScreen()),
+                  ),
+                  GoRoute(
+                    path: 'reminders',
+                    parentNavigatorKey: rootNavigatorKey,
+                    pageBuilder: (c, s) =>
+                        sharedAxisPage(s, const RemindersScreen()),
                   ),
                   GoRoute(
                     path: 'consents',

@@ -6,12 +6,16 @@ plugins {
 
 android {
     namespace = "com.vytor.ai"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications 23 / androidx.core 1.19 need compileSdk 37.
+    // targetSdk (runtime behaviour) stays Flutter's default.
+    compileSdk = maxOf(37, flutter.compileSdkVersion)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+        // flutter_local_notifications needs Java 8+ APIs on older Android.
+        isCoreLibraryDesugaringEnabled = true
     }
 
     defaultConfig {
@@ -60,4 +64,8 @@ kotlin {
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }

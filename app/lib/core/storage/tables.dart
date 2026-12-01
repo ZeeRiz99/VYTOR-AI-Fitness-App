@@ -450,3 +450,38 @@ class GroceryChecks extends Table with SyncColumns {
   @override
   Set<Column> get primaryKey => {weekStart, foodId};
 }
+
+/// Progress photos (schema v7). The image file stays in the app's private
+/// folder on this phone; only the row's metadata is here. Not synced:
+/// cloud upload needs its own consent (`cloud_photo_upload`), not built yet.
+@DataClassName('ProgressPhotoRow')
+class ProgressPhotos extends Table {
+  TextColumn get id => text()();
+  TextColumn get takenOn => text()();
+  TextColumn get pose =>
+      text().check(pose.isIn(const ['front', 'side', 'back']))();
+
+  /// File name inside the private photos folder (never a full path).
+  TextColumn get fileName => text()();
+  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// Reminder settings (schema v7), one row per kind. Device-only: the
+/// schedule belongs to this phone.
+@DataClassName('ReminderRow')
+class Reminders extends Table {
+  TextColumn get kind => text().check(
+    kind.isIn(const ['workout', 'water', 'breakfast', 'lunch', 'dinner']),
+  )();
+  BoolColumn get enabled => boolean().withDefault(const Constant(false))();
+
+  /// Minutes after midnight, local time.
+  IntColumn get minuteOfDay =>
+      integer().check(minuteOfDay.isBetweenValues(0, 1439))();
+
+  @override
+  Set<Column> get primaryKey => {kind};
+}

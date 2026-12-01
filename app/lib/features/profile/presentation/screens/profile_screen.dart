@@ -22,6 +22,8 @@ import 'package:vytor_ai/features/onboarding/application/onboarding_controller.d
 import 'package:vytor_ai/features/onboarding/application/onboarding_status.dart';
 import 'package:vytor_ai/features/profile/data/profile_repository.dart';
 import 'package:vytor_ai/features/profile/domain/profile_options.dart';
+import 'package:vytor_ai/features/progress/data/photo_repository.dart';
+import 'package:vytor_ai/features/reminders/data/reminder_repository.dart';
 import 'package:vytor_ai/features/settings/data/data_repository.dart';
 import 'package:vytor_ai/features/settings/data/settings_repository.dart';
 
@@ -172,6 +174,12 @@ class ProfileScreen extends ConsumerWidget {
               ],
             ],
           ),
+        ),
+        _Tile(
+          icon: LucideIcons.bell,
+          title: 'Reminders',
+          subtitle: 'Workout, water and meals',
+          onTap: () => unawaited(context.push<void>(Routes.reminders)),
         ),
         const VSectionHeader('Privacy and data'),
         _Tile(
@@ -354,6 +362,13 @@ class ProfileScreen extends ConsumerWidget {
 /// sends the user to Welcome.
 Future<void> wipeAndReset(WidgetRef ref) async {
   await ref.read(dataRepositoryProvider).wipeAll();
+  // Photo files live outside the database.
+  try {
+    await ref.read(photoRepositoryProvider).deleteAll();
+    await ref.read(reminderRepositoryProvider).reschedule();
+  } on Object catch (_) {
+    // No file system or plugin (tests): rows are already gone.
+  }
   await ref.read(settingsRepositoryProvider).loadThemeSettings();
   final theme = ref.read(themeControllerProvider.notifier);
   await theme.setSplit(ThemeSettings.defaults.split);

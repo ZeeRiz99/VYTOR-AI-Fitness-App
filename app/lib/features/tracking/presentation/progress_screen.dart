@@ -15,6 +15,7 @@ import 'package:vytor_ai/features/home/domain/dashboard.dart';
 import 'package:vytor_ai/features/progress/data/progress_repository.dart';
 import 'package:vytor_ai/features/progress/domain/analytics.dart';
 import 'package:vytor_ai/features/progress/domain/milestones.dart';
+import 'package:vytor_ai/features/progress/presentation/photos_section.dart';
 import 'package:vytor_ai/features/progress/presentation/progress_charts.dart';
 import 'package:vytor_ai/features/settings/data/settings_repository.dart';
 import 'package:vytor_ai/features/tracking/data/tracking_repository.dart';
@@ -65,6 +66,7 @@ class ProgressScreen extends ConsumerWidget {
         },
         SizedBox(height: s.md),
         const _TapeCard(),
+        const PhotosSection(),
         if (data != null) ...[
           _TrainingCard(data: data),
           _StrengthCard(data: data),

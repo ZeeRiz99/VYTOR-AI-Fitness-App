@@ -10,6 +10,7 @@ import 'package:vytor_ai/core/theme/motion.dart';
 import 'package:vytor_ai/core/theme/theme_controller.dart';
 import 'package:vytor_ai/core/theme/theme_reveal.dart';
 import 'package:vytor_ai/features/account/application/account_controller.dart';
+import 'package:vytor_ai/features/reminders/data/reminder_repository.dart';
 
 class VytorApp extends ConsumerWidget {
   const VytorApp({super.key});
@@ -18,8 +19,11 @@ class VytorApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final settings = ref.watch(themeControllerProvider);
     final router = ref.watch(appRouterProvider);
-    // Starts optional account sync (no-op when signed out).
-    ref.read(accountControllerProvider);
+    // Starts optional account sync (no-op when signed out), and re-plans
+    // reminders (a new week may have new training days).
+    ref
+      ..read(accountControllerProvider)
+      ..read(reminderStartupProvider);
     return MaterialApp.router(
       title: 'VYTOR AI',
       debugShowCheckedModeBanner: false,

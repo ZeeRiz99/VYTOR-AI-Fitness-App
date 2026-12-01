@@ -40,10 +40,12 @@ the last build phase (Phase 12), per the owner's working rule.
 | 36 | P9 | Real Gemini not yet called: no API key on this machine. Demo provider answers are labelled "Demo AI" | Owner adds `GEMINI_API_KEY` to `backend/.env`; run one live chat and the e2e test |
 | 37 | P9 | Chat history is per app session on the phone (server keeps every thread); no thread list screen yet | Add a history sheet using `GET /ai/conversations` |
 | 38 | P9 | Text safety filters are keyword based (banned advice, daily kcal below floor, symptom words) | Review wording against real Gemini output; add cases as found |
-| 39 | P10 | Progress photos and reminders wait on package approval (`image_picker`, `timezone`) | Owner decides; build right after approval |
 | 40 | P10 | "Planned workouts done" uses the plan days' completion; sessions started outside the plan count in Training but not in consistency | By design; revisit if users train off-plan a lot |
 | 41 | P10 | Health Connect (steps) not started | Post-MVP, or with the `health` package if approved |
 | 42 | P10 | `workout_repository_test` "week rollover" failed once in a full run under load, passes alone and on rerun (flaky, pre-existing) | Find the timing dependency in Phase 11 |
+| 43 | P10 | Reminders are scheduled at a fixed UTC time (the device's zone name needs another package, `flutter_timezone`). Correct in zones without daylight saving (e.g. Pakistan); would drift by 1 h across a DST change | Add `flutter_timezone` if the app ships to DST countries |
+| 44 | P10 | Progress photos are device-only; the `cloud_photo_upload` consent exists but upload isn't built | Build with storage (S3/GCS) after launch, behind that consent |
+| 45 | P10 | Android compileSdk raised to 37 (needed by flutter_local_notifications 23); targetSdk unchanged | Check Flutter's default before release (Phase 12) |
 
 ## Post-MVP (section 13 of the brief)
 Health Connect / Apple Health, wearables, push notifications, barcode scanning, food photo

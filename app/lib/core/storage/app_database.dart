@@ -29,6 +29,8 @@ part 'app_database.g.dart';
     FoodLogs,
     CustomFoods,
     GroceryChecks,
+    ProgressPhotos,
+    Reminders,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -42,8 +44,9 @@ class AppDatabase extends _$AppDatabase {
   /// 4. Workout plans, sessions, set logs, personal records (Phase 6).
   /// 5. Nutrition plans, meals, food logs, custom foods, grocery (Phase 7).
   /// 6. Tape measurements on `body_measurements` (Phase 10).
+  /// 7. `progress_photos`, `reminders` (device-only, Phase 10).
   @override
-  int get schemaVersion => 6;
+  int get schemaVersion => 7;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -83,6 +86,10 @@ class AppDatabase extends _$AppDatabase {
         await m.addColumn(bodyMeasurements, bodyMeasurements.chestCm);
         await m.addColumn(bodyMeasurements, bodyMeasurements.armCm);
         await m.addColumn(bodyMeasurements, bodyMeasurements.thighCm);
+      }
+      if (from < 7) {
+        await m.createTable(progressPhotos);
+        await m.createTable(reminders);
       }
     },
     beforeOpen: (details) async {

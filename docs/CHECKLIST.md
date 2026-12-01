@@ -123,8 +123,10 @@ Each phase ends with a session report and the owner's go-ahead before the next p
 - [x] Honest empty states for every section (no zero-filled fake charts)
 - [x] Tests: 7 analytics/milestone unit tests, same-day merge + v5→v6 migration, 6 Progress widget tests (4 themes, 360 dp, 1.3× text), backend tape sync test, live two-device e2e with tape
 - [x] Screenshots: `docs/screenshots/phase10/` (12 images)
-- [ ] Progress photos (consent, on-device, optional cloud): needs `image_picker` (not in the brief's package list) → waiting for owner approval
-- [ ] Local notifications: workout, water, meals: `flutter_local_notifications` is approved, but scheduling at a chosen time needs `timezone` (not listed) → waiting for owner approval
+- [x] Progress photos (owner approved `image_picker` 2026-12-01): front/side/back, camera or gallery, resized to 1600 px, stored in the app's private folder (not the gallery, never uploaded), behind the `progress_photos` consent; thumbnails, full view with delete, first-vs-latest compare; deleted by "Delete my data". Optional cloud upload stays in the backlog (#44)
+- [x] Local reminders (owner approved `timezone` 2026-12-01, with `flutter_local_notifications`): workout on the plan's training days, water (3 nudges, 3 h apart), breakfast/lunch/dinner; all off by default; permission asked when the first one is turned on; re-planned at app start and after "Delete my data". Profile → Reminders
+- [x] Tests: reminder planning + repository with a fake scheduler, Reminders screen (360 dp, 1.3× text), photo storage in a temp folder, photo section with and without consent. **205 app tests passing**
+- [x] Screenshots: `docs/screenshots/phase10/` now 20 images (Reminders and photo consent added)
 - [ ] Optional: Health Connect (steps) behind consent: needs the `health` package → post-MVP unless approved
 
 ## Phase 11: Testing

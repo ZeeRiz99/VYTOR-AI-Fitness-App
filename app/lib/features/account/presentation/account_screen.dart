@@ -50,6 +50,57 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
             style: context.type.body.copyWith(color: c.muted),
           ),
           SizedBox(height: s.lg),
+          if (state.signedIn && state.switchingFrom != null) ...[
+            VCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Icon(LucideIcons.users, color: c.primary, size: 28),
+                  SizedBox(height: s.sm),
+                  Text(
+                    'This phone has data from another account',
+                    style: context.type.title,
+                  ),
+                  SizedBox(height: s.xs),
+                  Text(
+                    'The data here was synced with ${state.switchingFrom}. '
+                    'Choose what happens before syncing with ${state.email}.',
+                    style: context.type.body.copyWith(color: c.muted),
+                  ),
+                  SizedBox(height: s.md),
+                  VButton(
+                    label: 'Use the new account’s data',
+                    icon: LucideIcons.cloudDownload,
+                    loading: state.busy,
+                    onPressed: state.busy
+                        ? null
+                        : () => unawaited(ctrl.resolveSwitch(keepLocal: false)),
+                  ),
+                  SizedBox(height: s.xs),
+                  Text(
+                    "Replaces this phone's profile, plans and logs with the "
+                    "new account's. The other account's data stays safe on "
+                    'the server.',
+                    style: context.type.caption,
+                  ),
+                  SizedBox(height: s.md),
+                  VButton.secondary(
+                    label: 'Keep this phone’s data',
+                    icon: LucideIcons.cloudUpload,
+                    onPressed: state.busy
+                        ? null
+                        : () => unawaited(ctrl.resolveSwitch(keepLocal: true)),
+                  ),
+                  SizedBox(height: s.xs),
+                  Text(
+                    "Copies this phone's data into ${state.email}.",
+                    style: context.type.caption,
+                  ),
+                ],
+              ),
+            ),
+            SizedBox(height: s.md),
+          ],
           if (state.signedIn) ...[
             VCard(
               child: Column(

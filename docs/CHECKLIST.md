@@ -130,11 +130,16 @@ Each phase ends with a session report and the owner's go-ahead before the next p
 - [ ] Optional: Health Connect (steps) behind consent: needs the `health` package → post-MVP unless approved
 
 ## Phase 11: Testing
-- [ ] Unit coverage of all engines ≥ 90%
-- [ ] Widget/golden tests for key screens in all 4 themes
-- [ ] API tests, auth, privacy (export/delete), AI failure, offline/poor network
-- [ ] Screen sizes 360 dp → tablet; text scale 1.3×; TalkBack pass
-- [ ] Performance profile (60 fps) on the phone
+- [x] Unit coverage of all engines ≥ 90%: **97.4 %** of domain code (737/757 lines; lowest file 89 %), measured with `flutter test --coverage`
+- [x] Widget tests for key screens in all 4 themes (no overflow at 360 dp, 1.3× text) plus portfolio screenshot tests per phase. Pixel goldens not added: they break across machines/fonts; the screenshot suites cover the visual record
+- [x] API tests: auth (rotation, reuse, rate limits, reset, log redaction), privacy (export, delete, purge incl. AI chats), AI failure (invalid JSON, timeout, unsafe, fallback), sync rules. **41 backend tests**
+- [x] Offline / poor network (app): retry with backoff for idempotent requests, POST not retried, single-flight token refresh, refresh refused → signed out, error mapping, offline message
+- [x] Screen sizes: phone and tablet (800 × 1280) for all 5 tabs; Flutter accessibility guidelines (tap targets ≥ 48 dp, labelled tap targets, text contrast) pass on every tab in light and dark (Profile's segmented pill is excluded from the pixel contrast check, which misreads it; colour pairs are verified by scripts/contrast_check.py)
+- [x] Fixed a real progression bug found by the flaky test (#42): an exercise planned on two days lost its overload if the untrained day was read last
+- [x] Account switch (#33): signing into a different account asks "use the new account's data" or "keep this phone's data" before any sync
+- [x] **218 app tests passing**
+- [ ] TalkBack pass on the phone (owner): every screen reads in order, buttons are announced
+- [ ] Performance profile (60 fps) on the phone (owner): `flutter run --profile` with the phone connected by USB
 
 ## Phase 12: Release and portfolio
 - [ ] App icon, native splash

@@ -1,4 +1,5 @@
 import 'package:drift/drift.dart';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:vytor_ai/core/storage/app_database.dart';
 import 'package:vytor_ai/core/storage/database_provider.dart';
@@ -219,12 +220,21 @@ class WorkoutRepository {
     return planId;
   }
 
+  /// Next week's target weight per exercise from [planId]'s logs (for
+  /// tests of the carry-over rules).
+  @visibleForTesting
+  Future<Map<String, double?>> nextTargetsFrom(String planId) async => {
+    for (final e in (await _carryFrom(planId)).entries)
+      e.key: e.value.next.targetWeightKg,
+  };
+
   /// Next prescriptions from last week's logs and ratings, per exercise.
   Future<Map<String, _Carry>> _carryFrom(String planId) async {
     final days = await (_db.select(
       _db.workoutDays,
     )..where((t) => t.planId.equals(planId) & t.deletedAt.isNull())).get();
     final out = <String, _Carry>{};
+    final trained = <String>{};
     for (final day in days) {
       final exercises = await (_db.select(
         _db.workoutExercises,
@@ -276,7 +286,12 @@ class WorkoutRepository {
             plannedSets: we.sets,
           );
         }
-        out[we.exerciseId] = _Carry(current, next);
+        // The same exercise can be planned on two days. A day that was
+        // trained wins over one that wasn't, so its progress isn't lost.
+        if (session != null || !trained.contains(we.exerciseId)) {
+          out[we.exerciseId] = _Carry(current, next);
+        }
+        if (session != null) trained.add(we.exerciseId);
       }
     }
     return out;

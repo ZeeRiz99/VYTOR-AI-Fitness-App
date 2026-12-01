@@ -34,7 +34,6 @@ the last build phase (Phase 12), per the owner's working rule.
 | 30 | P8 | Password-reset emails aren't sent yet (tokens are created and work; no mail provider) | Pick a provider at deploy time (Phase 12) |
 | 31 | P8 | Rate limiter is in-memory (one API process) | Redis when running more than one instance |
 | 32 | P8 | Server-side plan generation, grocery, progress summary and photo routes from API.md aren't built; the device generates plans and syncs them | Build where the AI needs them (Phase 9) or with analytics (Phase 10) |
-| 33 | P8 | Signing into a different account on the same phone merges that account with the local data | Ask "keep or replace local data" on account switch (Phase 11) |
 | 34 | P8 | Docker Compose stack not run locally (RAM); the same API + Postgres 16 is verified with portable Postgres and in CI | Run `docker compose up` once at deploy time |
 | 35 | P9 | AI `meal-substitutions`, `weekly-summary` and `schedule-adjust` routes not built; the app UI uses chat only (meal ideas, alternatives and explain exist as API routes) | Wire into meal/exercise screens in Phase 10, or after the owner tries chat |
 | 36 | P9 | Real Gemini not yet called: no API key on this machine. Demo provider answers are labelled "Demo AI" | Owner adds `GEMINI_API_KEY` to `backend/.env`; run one live chat and the e2e test |
@@ -42,7 +41,6 @@ the last build phase (Phase 12), per the owner's working rule.
 | 38 | P9 | Text safety filters are keyword based (banned advice, daily kcal below floor, symptom words) | Review wording against real Gemini output; add cases as found |
 | 40 | P10 | "Planned workouts done" uses the plan days' completion; sessions started outside the plan count in Training but not in consistency | By design; revisit if users train off-plan a lot |
 | 41 | P10 | Health Connect (steps) not started | Post-MVP, or with the `health` package if approved |
-| 42 | P10 | `workout_repository_test` "week rollover" failed once in a full run under load, passes alone and on rerun (flaky, pre-existing) | Find the timing dependency in Phase 11 |
 | 43 | P10 | Reminders are scheduled at a fixed UTC time (the device's zone name needs another package, `flutter_timezone`). Correct in zones without daylight saving (e.g. Pakistan); would drift by 1 h across a DST change | Add `flutter_timezone` if the app ships to DST countries |
 | 44 | P10 | Progress photos are device-only; the `cloud_photo_upload` consent exists but upload isn't built | Build with storage (S3/GCS) after launch, behind that consent |
 | 45 | P10 | Android compileSdk raised to 37 (needed by flutter_local_notifications 23); targetSdk unchanged | Check Flutter's default before release (Phase 12) |
@@ -54,6 +52,8 @@ recognition, exercise videos, opt-in cycle-aware insights, home-screen widgets, 
 ## Closed
 | # | Limit | Resolution |
 |---|---|---|
+| 33 | Signing into a different account on the same phone merges that account with the local data | Phase 11: the Account screen asks keep or replace before the first sync with a different account; tested both ways |
+| 42 | `workout_repository_test` "week rollover" failed once in a full run under load, passes alone and on rerun (flaky, pre-existing) | Phase 11: not timing. The carry-over let an untrained duplicate of an exercise overwrite the trained one's progress; fixed, regression test added, 8/8 reruns green |
 | 20 | Server export and delete | Phase 8: `GET /v1/users/me/export`, `DELETE /v1/users/me` (24 h purge) |
 | 3 | Food values from USDA FDC with source ids | Phase 7: 165 foods generated from SR Legacy with FDC ids; energy sanity test in CI |
 | 19 | Daily ring without meals | Phase 7: calories eaten count in `dailyProgress` |

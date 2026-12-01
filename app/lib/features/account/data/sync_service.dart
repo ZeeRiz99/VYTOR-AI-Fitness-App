@@ -68,6 +68,26 @@ class SyncService {
   bool _isGrocery(TableInfo<Table, dynamic> t) =>
       t.actualTableName == db.groceryChecks.actualTableName;
 
+  /// Before the first sync with a different account than this phone's data
+  /// came from: [keepLocal] uploads this phone's data to the new account
+  /// (every row marked to send); otherwise the synced data on this phone
+  /// is removed and the new account's data is downloaded.
+  Future<void> prepareForNewAccount({required bool keepLocal}) async {
+    await db.transaction(() async {
+      for (final t in syncedTables) {
+        if (keepLocal) {
+          await db.customUpdate(
+            "UPDATE ${t.actualTableName} SET sync_state = 'dirty'",
+            updates: {t},
+          );
+        } else {
+          await db.delete(t).go();
+        }
+      }
+    });
+    await store.setCursor('0');
+  }
+
   /// Pull first (so another device's newer rows land), then push.
   Future<SyncReport> run() async {
     final pulled = await _pull();

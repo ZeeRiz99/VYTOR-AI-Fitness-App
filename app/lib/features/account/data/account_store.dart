@@ -62,6 +62,7 @@ class AccountStore {
   static const _cursor = 'sync.cursor';
   static const _lastSync = 'sync.last';
   static const _server = 'api.server';
+  static const _owner = 'sync.owner';
 
   Future<AccountSession?> session() async {
     final email = await _kv.read(_email);
@@ -103,6 +104,11 @@ class AccountStore {
 
   Future<void> setLastSync(DateTime t) =>
       _kv.write(_lastSync, t.toUtc().toIso8601String());
+
+  /// The account this phone's data was last synced with. Kept after sign
+  /// out, so signing into a *different* account can ask before mixing data.
+  Future<String?> dataOwner() => _kv.read(_owner);
+  Future<void> setDataOwner(String email) => _kv.write(_owner, email);
 
   /// Dev builds can point at a laptop on the LAN; null = flavor default.
   Future<String?> serverUrl() => _kv.read(_server);

@@ -89,7 +89,7 @@ final class AccountControllerProvider
   }
 }
 
-String _$accountControllerHash() => r'd2706a5b94b745fca99335948c3b344c8c360ed2';
+String _$accountControllerHash() => r'f52ceb9035adfef5fe00add0e64fbc8b35f18a16';
 
 /// Optional account + sync. Signing in never blocks the offline app.
 

@@ -292,3 +292,23 @@ def test_export_includes_conversations(client: TestClient) -> None:
     client.post("/v1/ai/chat", json={"message": "hello coach"}, headers=h)
     data = client.get("/v1/users/me/export", headers=h).json()
     assert data["ai_conversations"][0]["messages"][0]["content"] == "hello coach"
+
+
+def test_account_purge_removes_conversations(client: TestClient) -> None:
+    from datetime import timedelta
+
+    from sqlalchemy import func, select
+    from sqlalchemy.orm import Session
+
+    from app.db import get_engine
+    from app.models import AIConversation, AIMessage
+    from app.services import account_service
+
+    h = setup_user(client)
+    client.post("/v1/ai/chat", json={"message": "hello"}, headers=h)
+    assert client.delete("/v1/users/me", headers=h).status_code == 202
+    with Session(get_engine()) as db:
+        later = datetime.now(UTC) + timedelta(hours=25)
+        assert account_service.purge_due_deletions(db, now=later) == 1
+        assert db.scalar(select(func.count()).select_from(AIConversation)) == 0
+        assert db.scalar(select(func.count()).select_from(AIMessage)) == 0

@@ -18,7 +18,12 @@ class AccountState {
     this.message,
     this.error,
     this.serverUrl,
+    this.switchingFrom,
   });
+
+  /// Set when the signed-in account differs from the one this phone's data
+  /// belongs to; sync waits until the user chooses keep or replace.
+  final String? switchingFrom;
 
   /// Signed-in email, or null when signed out (the app works offline).
   final String? email;
@@ -39,8 +44,10 @@ class AccountState {
     String? message,
     String? error,
     String? serverUrl,
+    String? switchingFrom,
     bool clearEmail = false,
     bool clearMessages = false,
+    bool clearSwitch = false,
   }) => AccountState(
     email: clearEmail ? null : (email ?? this.email),
     lastSync: clearEmail ? null : (lastSync ?? this.lastSync),
@@ -48,6 +55,9 @@ class AccountState {
     message: clearMessages ? null : (message ?? this.message),
     error: clearMessages ? null : (error ?? this.error),
     serverUrl: serverUrl ?? this.serverUrl,
+    switchingFrom: clearSwitch || clearEmail
+        ? null
+        : (switchingFrom ?? this.switchingFrom),
   );
 }
 
@@ -69,10 +79,15 @@ class AccountController extends _$AccountController {
   Future<void> _load() async {
     try {
       final session = await _store.session();
+      final owner = await _store.dataOwner();
       state = state.copyWith(
         email: session?.email,
         lastSync: await _store.lastSync(),
         serverUrl: await _store.serverUrl(),
+        switchingFrom:
+            session != null && owner != null && owner != session.email
+            ? owner
+            : null,
       );
       // Signed in: sync once at start-up, quietly in the background.
       if (session != null && ref.read(syncOnStartProvider)) {
@@ -104,6 +119,16 @@ class AccountController extends _$AccountController {
     try {
       final client = await _client();
       final s = await client.authenticate(email, password, create: create);
+      final owner = await _store.dataOwner();
+      if (owner != null && owner != s.email) {
+        // Data on this phone belongs to another account: ask first.
+        state = state.copyWith(
+          email: s.email,
+          busy: false,
+          switchingFrom: owner,
+        );
+        return true;
+      }
       state = state.copyWith(email: s.email, busy: false);
       // First sign-in on this device uploads everything saved so far.
       await syncNow();
@@ -114,8 +139,35 @@ class AccountController extends _$AccountController {
     }
   }
 
+  /// The user's answer when switching accounts: keep this phone's data
+  /// (and add it to the new account) or replace it with the new account's.
+  Future<void> resolveSwitch({required bool keepLocal}) async {
+    if (state.switchingFrom == null) return;
+    state = state.copyWith(busy: true, clearMessages: true);
+    try {
+      await SyncService(
+        ref.read(appDatabaseProvider),
+        await _client(),
+        _store,
+      ).prepareForNewAccount(keepLocal: keepLocal);
+      state = state.copyWith(busy: false, clearSwitch: true);
+      await syncNow();
+    } on Object catch (e, s) {
+      developer.log(
+        'account switch failed',
+        name: 'sync',
+        error: e,
+        stackTrace: s,
+      );
+      state = state.copyWith(
+        busy: false,
+        error: 'Something went wrong. Try again.',
+      );
+    }
+  }
+
   Future<void> syncNow() async {
-    if (!state.signedIn) return;
+    if (!state.signedIn || state.switchingFrom != null) return;
     state = state.copyWith(busy: true, clearMessages: true);
     try {
       final client = await _client();
@@ -133,6 +185,7 @@ class AccountController extends _$AccountController {
         );
         return;
       }
+      await _store.setDataOwner(session.email);
       state = state.copyWith(
         busy: false,
         lastSync: report.at,

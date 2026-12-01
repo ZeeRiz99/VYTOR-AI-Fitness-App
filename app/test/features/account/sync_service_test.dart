@@ -182,3 +182,13 @@ void main() {
     },
   );
 }
+
+/// The same phone ([db], [store]) talking to another account's server.
+SyncService sameDeviceOn(AppDatabase db, AccountStore store, FakeServer s) {
+  final dio = Dio(BaseOptions(baseUrl: 'http://fake'))..httpClientAdapter = s;
+  return SyncService(
+    db,
+    ApiClient(baseUrl: 'http://fake', store: store, dio: dio),
+    store,
+  );
+}

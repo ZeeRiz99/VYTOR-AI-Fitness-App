@@ -151,18 +151,74 @@ void main() {
       (await repo.ensureCurrentPlan(now: nextMonday))!,
     ))!;
     expect(week2.plan.weekIndex, 1);
+    // Overload carries to occurrences with the same rep range (the plan is
+    // seeded by the random profile id, so which ones exist varies).
     final same = week2.days
         .expand((d) => d.exercises)
-        .where((e) => e.exerciseId == ex.id)
-        .firstOrNull;
-    if (same != null) {
-      expect(same.targetWeightKg, 50 + (ex.isLowerBody ? 5 : 2.5));
+        .where(
+          (e) =>
+              e.exerciseId == ex.id &&
+              e.repsMax - e.repsMin == weighted.repsMax - weighted.repsMin,
+        )
+        .toList();
+    for (final e in same) {
+      expect(e.targetWeightKg, 50 + (ex.isLowerBody ? 5 : 2.5));
     }
     final old = await (db.select(
       db.workoutPlans,
     )..where((t) => t.id.equals(week1.plan.id))).getSingle();
     expect(old.status, 'archived');
   });
+
+  test(
+    'an exercise on two days: the trained day wins (regression #42)',
+    () async {
+      final week1 = (await repo.loadPlan(
+        (await repo.ensureCurrentPlan(now: monday))!,
+      ))!;
+      final training = week1.days.where((d) => d.isTraining).toList();
+      final day = training.first;
+      final weighted = day.exercises.firstWhere(
+        (e) =>
+            !exerciseById[e.exerciseId]!.isBodyweight &&
+            !exerciseById[e.exerciseId]!.isTimed,
+      );
+      // The same exercise also planned on a later training day, never done.
+      await db
+          .into(db.workoutExercises)
+          .insert(
+            WorkoutExercisesCompanion.insert(
+              id: 'dup',
+              dayId: training.last.row.id,
+              exerciseId: weighted.exerciseId,
+              slotId: 'dup',
+              orderIndex: 99,
+              priority: 3,
+              sets: weighted.sets,
+              repsMin: weighted.repsMin,
+              repsMax: weighted.repsMax,
+              restS: weighted.restS,
+            ),
+          );
+      final s = await repo.startSession(dayId: day.row.id, title: 'w1');
+      for (var i = 0; i < weighted.sets; i++) {
+        await repo.logSet(
+          sessionId: s,
+          exerciseId: weighted.exerciseId,
+          workoutExerciseId: weighted.id,
+          setIndex: i,
+          reps: weighted.repsMax,
+          weightKg: 50,
+        );
+      }
+      await repo.finishSession(s);
+      await repo.rateSession(s, SessionRating.right);
+
+      final ex = exerciseById[weighted.exerciseId]!;
+      final next = await repo.nextTargetsFrom(week1.plan.id);
+      expect(next[ex.id], 50 + (ex.isLowerBody ? 5 : 2.5));
+    },
+  );
 
   test('swap, reorder and program change', () async {
     final id = (await repo.ensureCurrentPlan(now: monday))!;

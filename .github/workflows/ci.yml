@@ -14,8 +14,8 @@ jobs:
     name: Design tokens (WCAG AA)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: python scripts/contrast_check.py
@@ -27,9 +27,9 @@ jobs:
       run:
         working-directory: app
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "21"
@@ -58,13 +58,11 @@ jobs:
       - name: Build debug APK (dev flavor)
         run: flutter build apk --debug --flavor dev -t lib/main_dev.dart
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: vytor-ai-dev-debug-apk
           path: app/build/app/outputs/flutter-apk/app-dev-debug.apk
           retention-days: 14
-
-  # backend (ruff + pytest against Postgres) is added in Phase 8.
 
   backend:
     runs-on: ubuntu-latest
@@ -87,8 +85,8 @@ jobs:
       TEST_DATABASE_URL: postgresql+psycopg://vytor:vytor@localhost:5432/vytor_test
       JWT_SECRET: ci-secret-0123456789-0123456789-0123456789
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: pip install -r requirements-dev.txt

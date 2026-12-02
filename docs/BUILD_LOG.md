@@ -19,4 +19,6 @@ between phases is **not** counted. Phases 1–2 were reconstructed from file and
 | 11 Testing | 2026-12-01 20:09 | 2026-12-01 20:42 | 0 h 33 min | see git log | Coverage 97.4 % of engines, accessibility guideline tests (phone + tablet, light + dark), API client network tests, account-switch choice (#33), real overload bug behind the flaky test (#42); 218 app + 41 backend tests. TalkBack and 60 fps check need the phone |
 | 12 Release and portfolio | 2026-12-01 23:51 | 2026-12-02 00:08 | 0 h 17 min | see git log | Icon + splash drawn in code, upload key + signed prod APK/AAB, version 1.0.0, iOS permission texts, RELEASE.md, CASE_STUDY.md, README, 3 portfolio images. Demo video left to the owner (no recorder on this PC) |
 
-**Total build time:** 22 h 13 min (all 12 phases). The photo work between Phases 3 and 4 (~1 h 30 min, 00:21–02:55 with gaps) is not counted in any phase.
+| After release: GitHub | 2026-12-02 09:05 | 2026-12-02 13:10 | ~0 h 45 min (estimate) | `60a159a`, `3a9c0bb` | Public repo VYTOR-AI-Fitness-App, v1.0.0 release with the APK, CI actions moved to Node 24, Phase 11 and 12 screenshots. Time waiting for GitHub sign-in and CI runs is not counted; the active time is estimated, not clocked |
+
+**Total build time:** 22 h 13 min (all 12 phases), about 22 h 58 min with the GitHub work after release. The photo work between Phases 3 and 4 (~1 h 30 min, 00:21–02:55 with gaps) is not counted in any phase.
